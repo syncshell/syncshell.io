@@ -2,21 +2,21 @@
 
 Focused interfaces for Syncthing, starting with your desktop shell and browser.
 
-**[Visit syncshell.ai](https://syncshell.ai)** ·
-[Documentation](https://syncshell.ai/docs/) ·
+**[Visit syncshell.io](https://syncshell.io)** ·
+[Documentation](https://syncshell.io/docs/) ·
 [Application source](https://github.com/omarchy-QOL/syncshell)
 
-- [Omarchy plugin](https://syncshell.ai/docs/plugin/): activity and quick
+- [Omarchy plugin](https://syncshell.io/docs/plugin/): activity and quick
   controls in the bar. Available.
-- [Web UI](https://syncshell.ai/docs/web/): folder and device management.
+- [Web UI](https://syncshell.io/docs/web/): folder and device management.
   Included with the plugin.
-- [Terminal](https://syncshell.ai/docs/tui/): keyboard workflows and SSH.
+- [Terminal](https://syncshell.io/docs/tui/): keyboard workflows and SSH.
   Planned.
-- [Desktop](https://syncshell.ai/docs/desktop/): a dedicated desktop
+- [Desktop](https://syncshell.io/docs/desktop/): a dedicated desktop
   application. Planned.
 
 Syncthing remains responsible for synchronizing your files. See the
-[interface guides](https://syncshell.ai/docs/) for installation, current
+[interface guides](https://syncshell.io/docs/) for installation, current
 availability, and limitations.
 
 This repository contains the **website and documentation**. Report application

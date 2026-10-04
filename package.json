@@ -15,7 +15,7 @@
     "check": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "site:check": "node scripts/check-site.mjs",
+    "site:check": "node scripts/check-site.mjs && node scripts/check-worker.mjs",
     "verify": "npm run format:check && npm run check && npm run build && npm run site:check",
     "deploy": "wrangler deploy",
     "brand:build": "node scripts/build-social.mjs"

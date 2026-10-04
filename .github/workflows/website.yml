@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://syncshell.ai
+      url: https://syncshell.io
     concurrency:
       group: website-production
       cancel-in-progress: false
