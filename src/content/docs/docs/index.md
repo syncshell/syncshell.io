@@ -30,9 +30,8 @@ understand and its everyday controls easier to reach.
 
 The Web UI is currently included with the plugin's source installation. A
 separately downloadable package is being prepared. The latest tagged plugin
-release is
-[v0.1.7](https://github.com/syncshell/syncshell/releases/tag/v0.1.7); current
-source development is for 0.1.8. Check the
+release is [v0.1.7](https://github.com/syncshell/syncshell/releases/tag/v0.1.7);
+current source development is for 0.1.8. Check the
 [repository](https://github.com/syncshell/syncshell) for release status.
 
 ## What comes next
