@@ -10,8 +10,8 @@ availability: Available
 statusNote:
   "Latest tag: v0.1.7. The current source installation contains 0.1.8
   development work. Videos below were recorded with v0.1.7."
-sourceUrl: https://github.com/omarchy-QOL/syncshell
-releaseUrl: https://github.com/omarchy-QOL/syncshell/releases
+sourceUrl: https://github.com/syncshell/syncshell
+releaseUrl: https://github.com/syncshell/syncshell/releases
 videos:
   - src: /media/plugin/activity-v0.1.7.mp4
     poster: /media/plugin/activity-v0.1.7.webp
@@ -38,13 +38,13 @@ adapters and architectures are future work. This command installs from the
 repository; it does not pin a tagged release.
 
 ```bash
-omarchy plugin add https://github.com/omarchy-QOL/syncshell.git --enable
+omarchy plugin add https://github.com/syncshell/syncshell.git --enable
 ```
 
 Open the widget and expand **More**. Existing Syncthing installations are
 detected. If Syncthing is missing, **Install Syncthing** installs the package
 and starts the user service. Review the
-[README](https://github.com/omarchy-QOL/syncshell#readme) for current support.
+[README](https://github.com/syncshell/syncshell#readme) for current support.
 
 ## Everyday controls
 

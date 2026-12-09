@@ -10,7 +10,7 @@ availability: Included
 statusNote:
   Included with the plugin's current 0.1.8 source. A standalone release archive
   is planned. Screenshots show the 0.1.8 development preview.
-sourceUrl: https://github.com/omarchy-QOL/syncshell/tree/main/webui
+sourceUrl: https://github.com/syncshell/syncshell/tree/main/webui
 screenshots:
   - src: /media/web/overview-v0.1.8-preview.png
     alt:
@@ -58,7 +58,7 @@ configuration options and user as the instance you want to customize. The
 `STGUIASSETS` environment variable can select another asset root.
 
 For a source build, follow the
-[Web UI source instructions](https://github.com/omarchy-QOL/syncshell/blob/main/webui/UPSTREAM.md).
+[Web UI source instructions](https://github.com/syncshell/syncshell/blob/main/webui/UPSTREAM.md).
 The current build commands, run from that checkout's `webui/` directory, are:
 
 ```bash
