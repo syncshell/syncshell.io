@@ -31,9 +31,9 @@ understand and its everyday controls easier to reach.
 The Web UI is currently included with the plugin's source installation. A
 separately downloadable package is being prepared. The latest tagged plugin
 release is
-[v0.1.7](https://github.com/omarchy-QOL/syncshell/releases/tag/v0.1.7); current
+[v0.1.7](https://github.com/syncshell/syncshell/releases/tag/v0.1.7); current
 source development is for 0.1.8. Check the
-[repository](https://github.com/omarchy-QOL/syncshell) for release status.
+[repository](https://github.com/syncshell/syncshell) for release status.
 
 ## What comes next
 
@@ -50,4 +50,4 @@ connections, and your files. Use the
 concepts and troubleshooting the engine itself.
 
 For Syncshell questions, bug reports, and contributions, visit
-[GitHub](https://github.com/omarchy-QOL/syncshell).
+[GitHub](https://github.com/syncshell/syncshell).

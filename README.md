@@ -4,7 +4,7 @@ Focused interfaces for Syncthing, starting with your desktop shell and browser.
 
 **[Visit syncshell.io](https://syncshell.io)** ·
 [Documentation](https://syncshell.io/docs/) ·
-[Application source](https://github.com/omarchy-QOL/syncshell)
+[Application source](https://github.com/syncshell/syncshell)
 
 - [Omarchy plugin](https://syncshell.io/docs/plugin/): activity and quick
   controls in the bar. Available.
@@ -21,7 +21,7 @@ availability, and limitations.
 
 This repository contains the **website and documentation**. Report application
 bugs in the
-[Syncshell application repository](https://github.com/omarchy-QOL/syncshell/issues).
+[Syncshell application repository](https://github.com/syncshell/syncshell/issues).
 Website corrections and contributions are welcome here.
 
 ## Working on the website
