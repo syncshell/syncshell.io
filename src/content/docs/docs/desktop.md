@@ -7,7 +7,8 @@ summary:
 order: 4
 availability: Beta
 statusNote:
-  In beta, for Linux. The pictures show invented data in the Nord theme.
+  In beta, for Linux, macOS, and Windows. The pictures show invented data in the
+  Nord theme.
 sourceUrl: https://github.com/syncshell/syncshell-gui
 releaseUrl: https://github.com/syncshell/syncshell-gui/releases
 screenshots:
@@ -63,8 +64,8 @@ other interfaces. On Omarchy, its colors follow the active theme. It opens the
 
 ## Get it
 
-The app is a single file for Linux. It needs WebKitGTK 6 and an existing
-Syncthing on the same computer. The
+The app is a single file for Linux, macOS, or Windows. It needs an existing
+Syncthing on the same computer and, on Linux, WebKitGTK 6. The
 [README](https://github.com/syncshell/syncshell-gui#install) shows how to
 install and remove it.
 
@@ -77,7 +78,6 @@ the
 
 ## Where it stands
 
-The app is developed and tested on Linux with x86_64. The build for aarch64 has
-not been tried on a real machine yet. Builds for Windows and macOS are not
-released, because nobody has tried them there. The [project overview](/docs/)
-lists all interfaces.
+Every release is started on six Linux systems, macOS, and Windows beside a real
+Syncthing. Only Linux on x86_64 is in daily use so far. The
+[project overview](/docs/) lists all interfaces.
