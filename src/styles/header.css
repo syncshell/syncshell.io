@@ -32,14 +32,10 @@
 }
 
 .brand-symbol-primary {
-  stroke: var(--foreground);
+  fill: var(--foreground);
 }
 
 .brand-symbol-accent {
-  stroke: var(--brand-accent);
-}
-
-.brand-symbol-arrow {
   fill: var(--brand-accent);
 }
 
@@ -47,6 +43,8 @@
   color: var(--foreground);
   font: 600 1.5rem/1 var(--font-mono);
   letter-spacing: -0.07em;
+  /* centers the capitals, not the line box, on the symbol */
+  transform: translateY(-0.024em);
 }
 .brand-wordmark span {
   color: var(--brand-accent);
