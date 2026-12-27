@@ -13,34 +13,36 @@ sourceUrl: https://github.com/syncshell/syncshell-gui
 releaseUrl: https://github.com/syncshell/syncshell-gui/releases
 screenshots:
   - src: /media/desktop/file-tree.png
-    alt: Syncshell GUI file tree with the local and the global version of a file
+    alt:
+      Syncshell Desktop file tree with the local and the global version of a
+      file
     caption: File Tree
     width: 1200
     height: 760
   - src: /media/desktop/folders.png
-    alt: Syncshell GUI list of folders and the details of one
+    alt: Syncshell Desktop list of folders and the details of one
     caption: Folders
     width: 1200
     height: 760
   - src: /media/desktop/devices.png
-    alt: Syncshell GUI list of devices and the folders shared with one
+    alt: Syncshell Desktop list of devices and the folders shared with one
     caption: Devices
     width: 1200
     height: 760
   - src: /media/desktop/activity.png
-    alt: Syncshell GUI with a running download and recent changes
+    alt: Syncshell Desktop with a running download and recent changes
     caption: Activity
     width: 1200
     height: 760
   - src: /media/desktop/conflicts.png
-    alt: Syncshell GUI with two files that have conflict copies
+    alt: Syncshell Desktop with two files that have conflict copies
     caption: Conflicts
     width: 1200
     height: 760
   - src: /media/desktop/notifications.png
     alt:
-      Syncshell GUI with a device that wants to connect, an offered folder, and
-      an error
+      Syncshell Desktop with a device that wants to connect, an offered folder,
+      and an error
     caption: Notifications
     width: 1200
     height: 760
