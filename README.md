@@ -1,17 +1,18 @@
 # Syncshell
 
-Focused interfaces for Syncthing, starting with your desktop shell and browser.
+Interfaces for controlling Syncthing from the shell, browser, terminal, and
+desktop.
 
 **[Visit syncshell.io](https://syncshell.io)** ·
 [Documentation](https://syncshell.io/docs/) ·
 [Application source](https://github.com/syncshell/syncshell)
 
-- [Omarchy plugin](https://syncshell.io/docs/plugin/): activity and quick
-  controls in the bar. Available.
+- [Shell plugin](https://syncshell.io/docs/plugin/): activity and quick controls
+  in the bar. Available for Omarchy, in beta for five more shells.
 - [Web UI](https://syncshell.io/docs/web/): folder and device management.
-  Included with the plugin.
+  Available on its own and with the plugin.
 - [Terminal](https://syncshell.io/docs/tui/): keyboard workflows and SSH.
-  Planned.
+  Available.
 - [Desktop](https://syncshell.io/docs/desktop/): a small desktop application. In
   beta.
 

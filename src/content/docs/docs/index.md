@@ -4,10 +4,9 @@ description: One Syncthing. Focused interfaces for the places you work.
 ---
 
 Syncshell is a small family of interfaces around
-[Syncthing](https://syncthing.net/). Start with the Omarchy plugin for quick
-controls in your desktop shell, or use its Web UI for a fuller view of folders
-and devices. A desktop application is in beta, a terminal application is
-planned.
+[Syncthing](https://syncthing.net/). Start with the plugin for quick controls in
+your desktop shell, the Web UI for a fuller view of folders and devices, or the
+TUI if you live in a terminal. A desktop application is in beta.
 
 ## The idea
 
@@ -15,31 +14,28 @@ Syncthing keeps your files in sync. Syncshell makes its activity easier to
 understand and its everyday controls easier to reach.
 
 - **One engine.** Each interface works with your existing Syncthing instance.
-- **Independent interfaces.** Each product is intended to be installable on its
-  own. The standalone Web release is the next step toward that goal.
+- **Independent interfaces.** Each one installs on its own. None needs another.
 - **Consistent actions.** Status and controls should mean the same thing in the
   shell, browser, terminal, and desktop application.
 
 ## Find your interface
 
-| Interface                       | For                          | Status    |
-| ------------------------------- | ---------------------------- | --------- |
-| [Omarchy plugin](/docs/plugin/) | Activity and quick controls  | Available |
-| [Web UI](/docs/web/)            | Folder and device management | Included  |
-| [Terminal](/docs/tui/)          | Keyboard workflows and SSH   | Planned   |
-| [Desktop](/docs/desktop/)       | A window of its own          | Beta      |
+| Interface                     | For                          | Status    | Latest |
+| ----------------------------- | ---------------------------- | --------- | ------ |
+| [Shell plugin](/docs/plugin/) | Activity and quick controls  | Available | 0.2.5  |
+| [Web UI](/docs/web/)          | Folder and device management | Available | 0.1.4  |
+| [Terminal](/docs/tui/)        | Keyboard workflows and SSH   | Available | 0.1.3  |
+| [Desktop](/docs/desktop/)     | A window of its own          | Beta      | 0.1.3  |
 
-The Web UI is currently included with the plugin's source installation. A
-separately downloadable package is being prepared. The latest tagged plugin
-release is [v0.1.7](https://github.com/syncshell/syncshell/releases/tag/v0.1.7);
-current source development is for 0.1.8. Check the
-[repository](https://github.com/syncshell/syncshell) for release status.
+The plugin is stable on Omarchy and in beta on Dux Shell (DMS), Illogical
+Impulse, Caelestia, Noctalia, and Waybar. It brings the Web UI along, which is
+also available as a download of its own.
 
 ## What comes next
 
-The immediate focus is the 0.1.8 plugin release and independently installable
-Web UI assets. The desktop application is in beta, and the terminal interface
-follows. There is no release date for the terminal interface.
+Stable plugin versions for the five shells in beta, and the desktop application
+out of beta. There are no dates. New versions appear on
+[GitHub](https://github.com/syncshell).
 
 ## Built around Syncthing
 

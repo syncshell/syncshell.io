@@ -6,41 +6,44 @@ summary:
   Manage folders and devices in a redesigned interface served by Syncthing
   itself.
 order: 2
-availability: Included
+availability: Available
 statusNote:
-  Included with the plugin's current 0.1.8 source. A standalone release archive
-  is planned. Screenshots show the 0.1.8 development preview.
-sourceUrl: https://github.com/syncshell/syncshell/tree/main/webui
+  Latest version 0.1.4, as a download of its own and included with the plugin.
+  The pictures show invented data in the Nord theme.
+sourceUrl: https://github.com/syncshell/syncshell-webui
+releaseUrl: https://github.com/syncshell/syncshell-webui/releases
 screenshots:
-  - src: /media/web/overview-v0.1.8-preview.png
+  - src: /media/web/overview-v0.1.4.png
     alt:
-      Syncshell Web UI with folder activity, local device information, and
-      remote devices in the Nord theme
-    caption: Folder and device overview. Nord theme, v0.1.8 development preview.
-    width: 1908
-    height: 1162
-  - src: /media/web/notifications-v0.1.8-preview.png
-    alt: Syncshell Web UI notifications view
-    caption: Notifications. v0.1.8 development preview.
-    width: 1908
-    height: 1162
-  - src: /media/web/conflicts-v0.1.8-preview.png
+      Syncshell Web UI with three folders, the details of this device, and two
+      remote devices
+    caption: Folders and devices
+    width: 1920
+    height: 1170
+  - src: /media/web/notifications-v0.1.4.png
     alt:
-      Syncshell Web UI conflict review with current and conflicting file entries
-    caption: Conflict review remains beta. v0.1.8 development preview.
-    width: 1908
-    height: 1019
+      Syncshell Web UI notifications with an offered folder and a hint to set a
+      password
+    caption: Notifications
+    width: 1920
+    height: 1170
+  - src: /media/web/conflicts-v0.1.4.png
+    alt:
+      Syncshell Web UI conflict review with current files and their conflict
+      copies
+    caption: Conflict review (beta)
+    width: 1920
+    height: 1170
 ---
 
-## Use it today
+## Two ways to get it
 
-Install the [Omarchy plugin](/docs/plugin/), then select **Web UI**. Its Modern
-and Omarchy profiles use the same interface; the Omarchy profile follows your
-desktop palette. Syncthing continues to serve the page and authenticate access.
+- **With the plugin:** install the [shell plugin](/docs/plugin/) and select
+  **Web UI**. The Omarchy profile follows your desktop colors.
+- **On its own:** download it and add it to any Syncthing, see
+  [below](#install-it-on-its-own).
 
-The current source includes the redesigned Preact interface. The latest 0.1.7
-tag predates this port. A standalone Web archive will have its own release and
-installation instructions when published.
+Either way Syncthing itself serves the page and handles the login.
 
 ## What it shows
 
@@ -50,40 +53,38 @@ installation instructions when published.
 - **Conflict review (beta):** discover conflict files in Syncthing's index and
   recheck folders. File actions need the optional desktop connection.
 
-## Install custom GUI assets
+## Install it on its own
 
-Syncthing supports a complete replacement GUI through its **GUI override
-directory**. Find that directory using `syncthing --paths`, with the same
-configuration options and user as the instance you want to customize. The
-`STGUIASSETS` environment variable can select another asset root.
-
-For a source build, follow the
-[Web UI source instructions](https://github.com/syncshell/syncshell/blob/main/webui/UPSTREAM.md).
-The current build commands, run from that checkout's `webui/` directory, are:
+Syncthing can use a complete replacement for its interface from its **GUI
+override directory**. Download the archive and its checksum from the
+[releases](https://github.com/syncshell/syncshell-webui/releases), then:
 
 ```bash
-npm ci
-npm run build
+sha256sum --check syncshell-webui-v0.1.4.tar.gz.sha256
+tar -xzf syncshell-webui-v0.1.4.tar.gz
+syncthing paths
+bash syncshell-webui-v0.1.4/install.sh /absolute/gui-override-directory
 ```
 
-Copy the contents of `dist/` into a named directory such as `syncshell-modern/`
-beneath your instance's GUI override directory. The result must have
-`syncshell-modern/index.html`, alongside its assets and license files. Avoid
-overwriting another installer's existing profile.
+`syncthing paths` prints the GUI override directory. Use the same user and
+configuration options as for the instance you want to change. If it uses
+`STGUIASSETS`, that directory counts instead.
 
-Restart your Syncthing instance after first installation so the theme selector
-lists the new profile. Select **syncshell-modern** in Syncthing's GUI theme
-setting. Open your usual Syncthing address; no separate web server is needed.
-See [Syncthing's GUI documentation](https://docs.syncthing.net/dev/web.html) and
-[custom GUI support](https://docs.syncthing.net/users/faq.html#i-don-t-like-the-gui-or-the-theme-can-it-be-changed).
+Restart Syncthing once and choose **syncshell-modern** as the GUI theme in its
+settings. The address stays the same, and no other web server is needed.
+
+The installer needs Bash. On other systems copy `gui/syncshell-modern/` from the
+archive into the GUI override directory. The
+[README](https://github.com/syncshell/syncshell-webui#readme) also shows how to
+build it from source.
 
 ## Update or remove
 
 For a plugin-managed profile, update or remove it through the plugin. For a
-manually installed profile, replace its assets with your next verified build. To
-remove it, select Syncthing's default theme first, then remove only the profile
-directory you installed. Your synchronization configuration and files are
-independent of the GUI assets.
+standalone installation, run the installer of the new version and reload the
+page. To remove it, select Syncthing's default theme first, then remove only the
+profile directory you installed. Your synchronization configuration and files
+are independent of the GUI assets.
 
 ## Local file actions
 

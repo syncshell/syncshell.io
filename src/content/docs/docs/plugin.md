@@ -1,15 +1,15 @@
 ---
-title: Omarchy plugin
+title: Shell plugin
 description:
   Syncthing activity and everyday folder controls in your desktop shell.
 summary:
-  Follow file activity, manage folders, and open the Web UI from the Omarchy
-  bar.
+  Follow file activity, manage folders, and open the Web UI from your bar.
+  Stable on Omarchy, in beta on five more shells.
 order: 1
 availability: Available
 statusNote:
-  "Latest tag: v0.1.7. The current source installation contains 0.1.8
-  development work. Videos below were recorded with v0.1.7."
+  "Latest version: 0.2.5. The videos were recorded with 0.1.7, so the panel
+  looks a little different today."
 sourceUrl: https://github.com/syncshell/syncshell
 releaseUrl: https://github.com/syncshell/syncshell/releases
 videos:
@@ -33,9 +33,8 @@ videos:
 
 ## Install
 
-The current 0.1.8 source targets **Omarchy on Linux x86_64**. Other shell
-adapters and architectures are future work. This command installs from the
-repository; it does not pin a tagged release.
+On **Omarchy**, for x86_64 and aarch64. That includes Apple Silicon Macs with
+Omarchy 4.5 or later.
 
 ```bash
 omarchy plugin add https://github.com/syncshell/syncshell.git --enable
@@ -44,7 +43,22 @@ omarchy plugin add https://github.com/syncshell/syncshell.git --enable
 Open the widget and expand **More**. Existing Syncthing installations are
 detected. If Syncthing is missing, **Install Syncthing** installs the package
 and starts the user service. Review the
-[README](https://github.com/syncshell/syncshell#readme) for current support.
+[README](https://github.com/syncshell/syncshell#readme) for details.
+
+## Other shells
+
+| Shell             | Status  |
+| ----------------- | ------- |
+| Omarchy           | Stable  |
+| Dux Shell (DMS)   | Beta    |
+| Illogical Impulse | Beta    |
+| Caelestia         | Beta    |
+| Noctalia          | Beta    |
+| Waybar            | Beta    |
+| Ambxst, iNiR      | Planned |
+
+The beta adapters are installed by hand from the
+[source](https://github.com/syncshell/syncshell/tree/main/hosts).
 
 ## Everyday controls
 
@@ -66,8 +80,9 @@ Open settings with the gear or `s`. The plugin supports branded or themed icons,
 Syncthing's default GUI, the Modern Web UI, and the same Web UI with Omarchy
 colors. The Omarchy profile follows theme changes.
 
-Settings live in `~/.config/omarchy/ilyazar.syncthing/settings.toml`. The 0.1.8
-source validates edits and offers migration for older settings.
+On Omarchy, settings live in
+`~/.config/omarchy/ilyazar.syncthing/settings.toml`. Edits are checked, and
+older settings can be migrated.
 
 ## Update
 
