@@ -53,6 +53,9 @@ screenshots:
 - **Conflicts:** conflict copies in all folders.
 - **Notifications:** devices that want to connect, offered folders, and errors.
 
+It can be used without a mouse, with arrows or with the keys of Neovim. Press
+`?` in the app for the list.
+
 The app uses your existing Syncthing instance and says and does the same as the
 other interfaces. On Omarchy, its colors follow the active theme. It opens the
 [Web UI](/docs/web/) for everything else.
