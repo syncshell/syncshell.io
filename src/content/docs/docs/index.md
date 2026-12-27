@@ -6,7 +6,8 @@ description: One Syncthing. Focused interfaces for the places you work.
 Syncshell is a small family of interfaces around
 [Syncthing](https://syncthing.net/). Start with the Omarchy plugin for quick
 controls in your desktop shell, or use its Web UI for a fuller view of folders
-and devices. Terminal and desktop applications are planned.
+and devices. A desktop application is in beta, a terminal application is
+planned.
 
 ## The idea
 
@@ -21,12 +22,12 @@ understand and its everyday controls easier to reach.
 
 ## Find your interface
 
-| Interface                       | For                            | Status    |
-| ------------------------------- | ------------------------------ | --------- |
-| [Omarchy plugin](/docs/plugin/) | Activity and quick controls    | Available |
-| [Web UI](/docs/web/)            | Folder and device management   | Included  |
-| [Terminal](/docs/tui/)          | Keyboard workflows and SSH     | Planned   |
-| [Desktop](/docs/desktop/)       | A dedicated desktop experience | Planned   |
+| Interface                       | For                          | Status    |
+| ------------------------------- | ---------------------------- | --------- |
+| [Omarchy plugin](/docs/plugin/) | Activity and quick controls  | Available |
+| [Web UI](/docs/web/)            | Folder and device management | Included  |
+| [Terminal](/docs/tui/)          | Keyboard workflows and SSH   | Planned   |
+| [Desktop](/docs/desktop/)       | A window of its own          | Beta      |
 
 The Web UI is currently included with the plugin's source installation. A
 separately downloadable package is being prepared. The latest tagged plugin
@@ -37,8 +38,8 @@ current source development is for 0.1.8. Check the
 ## What comes next
 
 The immediate focus is the 0.1.8 plugin release and independently installable
-Web UI assets. The terminal interface follows, with a desktop application
-planned after that. There are no release dates for the planned interfaces.
+Web UI assets. The desktop application is in beta, and the terminal interface
+follows. There are no release dates for these two.
 
 ## Built around Syncthing
 

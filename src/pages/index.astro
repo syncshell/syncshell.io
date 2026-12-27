@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from "astro:content"
 import type { InterfaceData } from "../content.config"
 import Screenshot from "../components/media/Screenshot.astro"
+import ScreenshotGrid from "../components/media/ScreenshotGrid.astro"
 import Video from "../components/media/Video.astro"
 import SiteHeader from "../components/SiteHeader.astro"
 import SiteFooter from "../components/SiteFooter.astro"
@@ -13,10 +14,13 @@ const interfaces = docs
   .sort((a, b) => a.data.order - b.data.order)
 const video = interfaces.find((page) => page.id === "docs/plugin")?.data.videos?.[0]
 const screenshot = interfaces.find((page) => page.id === "docs/web")?.data.screenshots?.[0]
-if (!video || !screenshot) throw new Error("The homepage requires a plugin video and a Web UI screenshot")
+const desktop = interfaces.find((page) => page.id === "docs/desktop")?.data.screenshots
+if (!video || !screenshot || !desktop)
+  throw new Error("The homepage requires a plugin video, a Web UI screenshot and desktop screenshots")
 const availability = {
   Available: "Available for Omarchy",
   Included: "Included with the plugin",
+  Beta: "In beta",
   Planned: "Planned",
 }
 ---
@@ -31,8 +35,8 @@ const availability = {
             <p class="eyebrow">One engine. Different interfaces.</p>
             <h1 class="landing-heading" id="hero-title">Syncthing, where you work.</h1>
             <p class="hero-description">
-              Syncshell brings Syncthing controls to your desktop shell and browser.<br class="desktop-break" /> Terminal
-              and desktop applications are planned.
+              Syncshell brings Syncthing controls to your desktop shell and browser.<br class="desktop-break" /> A desktop
+              application is in beta, a terminal application is planned.
             </p>
             <a class="hero-link" href="/docs/">Explore the project <span aria-hidden="true">&#8599;</span></a>
           </div>
@@ -60,6 +64,13 @@ const availability = {
               </figcaption>
             </figure>
           </div>
+        </section>
+        <section class="section-block" aria-labelledby="desktop-title">
+          <div class="section-heading landing-demo-heading">
+            <h2 id="desktop-title"><a href="/docs/desktop/">Desktop app</a></h2>
+            <span class="section-note">In beta, no release yet</span>
+          </div>
+          <ScreenshotGrid images={desktop} />
         </section>
         <section class="section-block" aria-labelledby="interfaces-title">
           <div class="section-heading">

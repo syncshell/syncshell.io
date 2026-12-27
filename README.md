@@ -12,8 +12,8 @@ Focused interfaces for Syncthing, starting with your desktop shell and browser.
   Included with the plugin.
 - [Terminal](https://syncshell.io/docs/tui/): keyboard workflows and SSH.
   Planned.
-- [Desktop](https://syncshell.io/docs/desktop/): a dedicated desktop
-  application. Planned.
+- [Desktop](https://syncshell.io/docs/desktop/): a small desktop application. In
+  beta.
 
 Syncthing remains responsible for synchronizing your files. See the
 [interface guides](https://syncshell.io/docs/) for installation, current

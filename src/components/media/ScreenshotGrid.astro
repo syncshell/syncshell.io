@@ -1,0 +1,19 @@
+---
+import type { Screenshot as Image } from "../../content.config"
+import Screenshot from "./Screenshot.astro"
+interface Props {
+  images: Image[]
+}
+const { images } = Astro.props
+---
+
+<div class:list={["demo-screenshot-grid", { "is-threes": images.length === 6 }]}>
+  {
+    images.map((image) => (
+      <figure class="demo-figure">
+        <Screenshot image={image} />
+        <figcaption>{image.caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>

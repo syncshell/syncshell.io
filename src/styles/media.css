@@ -12,6 +12,14 @@
   grid-column: 1 / -1;
 }
 
+.demo-screenshot-grid.is-threes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.demo-screenshot-grid.is-threes .demo-figure:first-child {
+  grid-column: auto;
+}
+
 .demo-video-grid .demo-figure:only-child {
   grid-column: 1 / -1;
 }
@@ -76,6 +84,7 @@
 
 @media (max-width: 48rem) {
   .demo-screenshot-grid,
+  .demo-screenshot-grid.is-threes,
   .demo-video-grid {
     grid-template-columns: 1fr;
   }

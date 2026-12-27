@@ -1,6 +1,6 @@
 ---
 import type { InterfaceData } from "../content.config"
-import Screenshot from "./media/Screenshot.astro"
+import ScreenshotGrid from "./media/ScreenshotGrid.astro"
 import Video from "./media/Video.astro"
 type Props = InterfaceData
 const { availability, statusNote, sourceUrl, releaseUrl, screenshots = [], videos = [] } = Astro.props
@@ -12,18 +12,7 @@ const { availability, statusNote, sourceUrl, releaseUrl, screenshots = [], video
   {releaseUrl && <a href={releaseUrl}>Tagged releases</a>}
 </div>
 {statusNote && <p class="status-note">{statusNote}</p>}
-{
-  screenshots.length > 0 && (
-    <div class="demo-screenshot-grid">
-      {screenshots.map((shot) => (
-        <figure class="demo-figure">
-          <Screenshot image={shot} />
-          <figcaption>{shot.caption}</figcaption>
-        </figure>
-      ))}
-    </div>
-  )
-}
+{screenshots.length > 0 && <ScreenshotGrid images={screenshots} />}
 {
   videos.length > 0 && (
     <div class="demo-video-grid">

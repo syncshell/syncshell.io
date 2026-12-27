@@ -35,7 +35,7 @@ export default defineConfig({
             { label: "Omarchy plugin", slug: "docs/plugin" },
             { label: "Web UI", slug: "docs/web" },
             { label: "Terminal (TUI)", slug: "docs/tui", badge: { text: "Planned", variant: "note" } },
-            { label: "Desktop (GUI)", slug: "docs/desktop", badge: { text: "Planned", variant: "note" } },
+            { label: "Desktop (GUI)", slug: "docs/desktop", badge: { text: "Beta", variant: "tip" } },
           ],
         },
       ],

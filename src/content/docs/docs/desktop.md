@@ -1,30 +1,67 @@
 ---
 title: Desktop (GUI)
-description: A dedicated desktop application for working with Syncthing.
+description: A small desktop application for working with Syncthing.
 summary:
-  A standalone application with desktop integration and familiar Syncthing
-  controls.
+  Folders, devices, files and conflicts in a window of their own, with the state
+  of every file.
 order: 4
-availability: Planned
-statusNote: There is no installable Syncshell Desktop release yet.
+availability: Beta
+statusNote:
+  In beta and without a release yet. The pictures show the development version
+  with invented data, in the Nord theme.
+screenshots:
+  - src: /media/desktop/file-tree.png
+    alt: Syncshell GUI file tree with the local and the global version of a file
+    caption: File Tree
+    width: 1200
+    height: 760
+  - src: /media/desktop/folders.png
+    alt: Syncshell GUI list of folders and the details of one
+    caption: Folders
+    width: 1200
+    height: 760
+  - src: /media/desktop/devices.png
+    alt: Syncshell GUI list of devices and the folders shared with one
+    caption: Devices
+    width: 1200
+    height: 760
+  - src: /media/desktop/activity.png
+    alt: Syncshell GUI with a running download and recent changes
+    caption: Activity
+    width: 1200
+    height: 760
+  - src: /media/desktop/conflicts.png
+    alt: Syncshell GUI with two files that have conflict copies
+    caption: Conflicts
+    width: 1200
+    height: 760
+  - src: /media/desktop/notifications.png
+    alt:
+      Syncshell GUI with a device that wants to connect, an offered folder, and
+      an error
+    caption: Notifications
+    width: 1200
+    height: 760
 ---
 
-## The intended experience
+## What it shows
 
-A dedicated window for Syncthing, with desktop conveniences such as native
-folder pickers, notifications, and secure credential handling. The application
-is intended to work independently of any particular shell or plugin.
+- **File Tree:** what is in sync, down to the single file. Hover over a dot to
+  read what it means.
+- **Folders and devices:** add, share, pause, and remove them.
+- **Activity:** running downloads and the latest changes.
+- **Conflicts:** conflict copies in all folders.
+- **Notifications:** devices that want to connect, offered folders, and errors.
 
-It will use your existing Syncthing instance. The desktop application should add
-useful local workflows while keeping the same status and action meanings as the
-shell, browser, and terminal interfaces.
+The app uses your existing Syncthing instance and says and does the same as the
+other interfaces. On Omarchy, its colors follow the active theme. It opens the
+[Web UI](/docs/web/) for everything else.
 
 ## Where it stands
 
-Desktop is a later step, after the terminal interface establishes shared
-behavior. Supported operating systems and the first feature set have not been
-committed to a release. There is no download or release date yet.
+The app is developed and tested on Linux. Builds for Windows and macOS exist,
+but nobody has tried them on a real machine yet. There is no download or release
+date yet.
 
-The [Web UI](/docs/web/) already offers folder and device management in your
-browser. Read the [project overview](/docs/) for the planned family of
-interfaces.
+Until then, the [Omarchy plugin](/docs/plugin/) and its [Web UI](/docs/web/) are
+ready to use. The [project overview](/docs/) lists all interfaces.

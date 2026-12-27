@@ -21,7 +21,7 @@ const video = z.object({
 const interfaceFields = z.object({
   order: z.number().int(),
   summary: z.string(),
-  availability: z.enum(["Available", "Included", "Planned"]),
+  availability: z.enum(["Available", "Included", "Beta", "Planned"]),
   statusNote: z.string().optional(),
   sourceUrl: z.url().optional(),
   releaseUrl: z.url().optional(),

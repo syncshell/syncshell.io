@@ -3,7 +3,10 @@
 Plugin recordings and posters show Syncshell v0.1.7. Web screenshots show
 Syncshell's v0.1.8 development preview in the Nord theme.
 
-These files are reused from the owner's public Syncshell project and QOL
+The desktop pictures show the development version of Syncshell GUI with invented
+data. They are made by `make shots` in its repository.
+
+The recordings and Web screenshots are reused from the owner's public Syncshell project and QOL
 website. The original product media is available at:
 
 - https://github.com/syncshell/syncshell/tree/main/assets
