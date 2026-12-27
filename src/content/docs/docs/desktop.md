@@ -7,8 +7,9 @@ summary:
 order: 4
 availability: Beta
 statusNote:
-  In beta and without a release yet. The pictures show the development version
-  with invented data, in the Nord theme.
+  In beta, for Linux. The pictures show invented data in the Nord theme.
+sourceUrl: https://github.com/syncshell/syncshell-gui
+releaseUrl: https://github.com/syncshell/syncshell-gui/releases
 screenshots:
   - src: /media/desktop/file-tree.png
     alt: Syncshell GUI file tree with the local and the global version of a file
@@ -60,11 +61,23 @@ The app uses your existing Syncthing instance and says and does the same as the
 other interfaces. On Omarchy, its colors follow the active theme. It opens the
 [Web UI](/docs/web/) for everything else.
 
+## Get it
+
+The app is a single file for Linux. It needs WebKitGTK 6 and an existing
+Syncthing on the same computer. The
+[README](https://github.com/syncshell/syncshell-gui#install) shows how to
+install and remove it.
+
+## Bring your own TUI or Web UI
+
+**Open TUI** and **Open Web UI** are not tied to Syncshell. Choose any terminal
+application, or any Web UI that your Syncthing serves, including your own. See
+the
+[README](https://github.com/syncshell/syncshell-gui#bring-your-own-tui-or-web-ui).
+
 ## Where it stands
 
-The app is developed and tested on Linux. Builds for Windows and macOS exist,
-but nobody has tried them on a real machine yet. There is no download or release
-date yet.
-
-Until then, the [Omarchy plugin](/docs/plugin/) and its [Web UI](/docs/web/) are
-ready to use. The [project overview](/docs/) lists all interfaces.
+The app is developed and tested on Linux with x86_64. The build for aarch64 has
+not been tried on a real machine yet. Builds for Windows and macOS are not
+released, because nobody has tried them there. The [project overview](/docs/)
+lists all interfaces.

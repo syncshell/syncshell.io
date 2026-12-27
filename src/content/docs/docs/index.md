@@ -39,7 +39,7 @@ current source development is for 0.1.8. Check the
 
 The immediate focus is the 0.1.8 plugin release and independently installable
 Web UI assets. The desktop application is in beta, and the terminal interface
-follows. There are no release dates for these two.
+follows. There is no release date for the terminal interface.
 
 ## Built around Syncthing
 
