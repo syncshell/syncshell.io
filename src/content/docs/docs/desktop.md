@@ -13,36 +13,32 @@ sourceUrl: https://github.com/syncshell/syncshell-gui
 releaseUrl: https://github.com/syncshell/syncshell-gui/releases
 screenshots:
   - src: /media/desktop/file-tree.png
-    alt:
-      Syncshell Desktop file tree with the local and the global version of a
-      file
+    alt: File tree with the local and the global version of a file
     caption: File Tree
     width: 1200
     height: 760
   - src: /media/desktop/folders.png
-    alt: Syncshell Desktop list of folders and the details of one
+    alt: List of folders and the details of one
     caption: Folders
     width: 1200
     height: 760
   - src: /media/desktop/devices.png
-    alt: Syncshell Desktop list of devices and the folders shared with one
+    alt: List of devices and the folders shared with one
     caption: Devices
     width: 1200
     height: 760
   - src: /media/desktop/activity.png
-    alt: Syncshell Desktop with a running download and recent changes
+    alt: A running download and recent changes
     caption: Activity
     width: 1200
     height: 760
   - src: /media/desktop/conflicts.png
-    alt: Syncshell Desktop with two files that have conflict copies
+    alt: Two files that have conflict copies
     caption: Conflicts
     width: 1200
     height: 760
   - src: /media/desktop/notifications.png
-    alt:
-      Syncshell Desktop with a device that wants to connect, an offered folder,
-      and an error
+    alt: A device that wants to connect, an offered folder, and an error
     caption: Notifications
     width: 1200
     height: 760
@@ -67,7 +63,7 @@ other interfaces. On Omarchy, its colors follow the active theme. It opens the
 ## Get it
 
 The app is a single file for Linux, macOS, or Windows. It needs an existing
-Syncthing on the same computer and, on Linux, WebKitGTK 6. The
+Syncthing on the same computer and, on Linux, WebKitGTK. The
 [README](https://github.com/syncshell/syncshell-gui#install) shows how to
 install and remove it.
 
