@@ -7,7 +7,7 @@ summary:
 order: 3
 availability: Available
 statusNote:
-  Latest version 0.1.4, for Linux, macOS, Windows, and FreeBSD. The pictures
+  Latest version 0.1.5, for Linux, macOS, Windows, and FreeBSD. The pictures
   show invented data.
 sourceUrl: https://github.com/syncshell/syncshell-tui
 releaseUrl: https://github.com/syncshell/syncshell-tui/releases
