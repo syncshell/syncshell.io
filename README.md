@@ -11,7 +11,7 @@ Focused interfaces for Syncthing, starting with your desktop shell and browser.
 - [Web UI](https://syncshell.io/docs/web/): folder and device management.
   Included with the plugin.
 - [Terminal](https://syncshell.io/docs/tui/): keyboard workflows and SSH.
-  Planned.
+  Available.
 - [Desktop](https://syncshell.io/docs/desktop/): a small desktop application. In
   beta.
 

@@ -6,8 +6,8 @@ description: One Syncthing. Focused interfaces for the places you work.
 Syncshell is a small family of interfaces around
 [Syncthing](https://syncthing.net/). Start with the Omarchy plugin for quick
 controls in your desktop shell, or use its Web UI for a fuller view of folders
-and devices. A desktop application is in beta, a terminal application is
-planned.
+and devices. If you live in a terminal, there is a TUI. A desktop application is
+in beta.
 
 ## The idea
 
@@ -26,7 +26,7 @@ understand and its everyday controls easier to reach.
 | ------------------------------- | ---------------------------- | --------- |
 | [Omarchy plugin](/docs/plugin/) | Activity and quick controls  | Available |
 | [Web UI](/docs/web/)            | Folder and device management | Included  |
-| [Terminal](/docs/tui/)          | Keyboard workflows and SSH   | Planned   |
+| [Terminal](/docs/tui/)          | Keyboard workflows and SSH   | Available |
 | [Desktop](/docs/desktop/)       | A window of its own          | Beta      |
 
 The Web UI is currently included with the plugin's source installation. A
@@ -38,8 +38,7 @@ current source development is for 0.1.8. Check the
 ## What comes next
 
 The immediate focus is the 0.1.8 plugin release and independently installable
-Web UI assets. The desktop application is in beta, and the terminal interface
-follows. There is no release date for the terminal interface.
+Web UI assets. The desktop application is in beta.
 
 ## Built around Syncthing
 
