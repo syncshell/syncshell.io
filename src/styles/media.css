@@ -64,10 +64,12 @@
   object-fit: contain;
 }
 
+/* above the picture */
 .demo-figure figcaption {
+  order: -1;
   flex: 1;
   padding: 0.65rem 0.75rem;
-  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   color: var(--text-weak);
   font-family: var(--font-mono);
   font-size: 0.68rem;
