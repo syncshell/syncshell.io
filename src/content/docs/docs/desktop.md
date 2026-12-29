@@ -59,9 +59,6 @@ screenshots:
 - **Conflicts:** conflict copies in all folders.
 - **Notifications:** devices that want to connect, offered folders, and errors.
 
-It can be used without a mouse, with arrows or with the keys of Neovim. Press
-`?` in the app for the list. It speaks 17 languages.
-
 The app talks to the Syncthing you already have. On Omarchy, its colors follow
 your theme. For everything else it opens the [Web UI](/docs/web/).
 
@@ -105,16 +102,54 @@ chmod +x syncshell-gui && ./syncshell-gui
 [latest release](https://github.com/syncshell/syncshell-gui/releases/latest) and
 start it.
 
-The app is not signed by Apple or Microsoft. Windows warns before the first
-start, and macOS refuses it if you download it with a browser instead of `curl`.
-
 It finds your Syncthing by itself. If none has ever run, it offers to start it.
 The [README](https://github.com/syncshell/syncshell-gui#install) also shows how
 to install the single file by hand.
 
-## Bring your own TUI or Web UI
+## How to use it
+
+Select a folder for its details. Its name or a double click leads to its files,
+and `Ctrl` with a click opens it in your file browser.
+
+It also works without a mouse, with arrows or with the keys of Neovim:
+
+| Key             | What it does                       |
+| --------------- | ---------------------------------- |
+| `h` `j` `k` `l` | move                               |
+| `Return`        | open, with `Ctrl` in the file app  |
+| `/`             | search on this page                |
+| `Ctrl+K`        | search files, folders, and devices |
+| `Ctrl+1` to `6` | the pages                          |
+| `Ctrl+B`        | hide or show the sidebar           |
+| `?`             | the full list                      |
+
+## Settings
+
+The menu at the top left opens the settings of Syncthing and of the app: the
+language, and what **Open TUI** and **Open Web UI** open.
 
 **Open TUI** and **Open Web UI** are not tied to Syncshell. Choose any terminal
 application, or any Web UI that your Syncthing serves, including your own. See
 the
 [README](https://github.com/syncshell/syncshell-gui#bring-your-own-tui-or-web-ui).
+
+## Update or remove
+
+On Debian and Ubuntu, `apt` keeps it up to date and removes it. With mise:
+
+```bash
+mise upgrade github:syncshell/syncshell-gui
+mise unuse -g github:syncshell/syncshell-gui
+```
+
+On macOS and Windows, download the new version over the old one. To remove the
+app, delete the file and the directory `syncshell-gui` in your configuration
+directory. Syncthing and your files are not touched.
+
+## Good to know
+
+The app is not signed by Apple or Microsoft. Windows warns before the first
+start, and macOS refuses it if you download it with a browser instead of `curl`.
+
+It speaks 17 languages. `syncshell-gui -read-only` starts it without the right
+to change anything, to look around first.

@@ -103,7 +103,7 @@ scoop install syncshell-tui
 Single files for every system, FreeBSD included, are in the
 [releases](https://github.com/syncshell/syncshell-tui/releases).
 
-## Start
+## How to use it
 
 ```bash
 syncshell-tui
@@ -112,7 +112,7 @@ syncshell-tui
 It finds a local Syncthing by itself. If none has ever run, it offers to start
 it. The terminal needs at least 44 columns and 16 rows.
 
-## The keys to know
+The keys to know:
 
 | Key          | What it does                        |
 | ------------ | ----------------------------------- |
@@ -151,6 +151,29 @@ mode. This writes one with every setting explained:
 mkdir -p ~/.config/syncshell
 syncshell-tui -default-config > ~/.config/syncshell/tui.toml
 ```
+
+## Update or remove
+
+With `apt` and `dnf`, updates come with those of the system. Otherwise:
+
+```bash
+mise upgrade github:syncshell/syncshell-tui
+brew upgrade syncshell-tui
+scoop update syncshell-tui
+```
+
+To remove it, use the line for how you installed it:
+
+```bash
+mise unuse -g github:syncshell/syncshell-tui
+sudo apt remove syncshell-tui
+sudo dnf remove syncshell-tui
+brew uninstall syncshell-tui
+scoop uninstall syncshell-tui
+```
+
+Your settings stay in `~/.config/syncshell`, delete them if you like. Syncthing
+and your files are not touched.
 
 ## Good to know
 

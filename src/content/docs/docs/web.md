@@ -48,15 +48,6 @@ screenshots:
     height: 1240
 ---
 
-## Two ways to get it
-
-- **On its own:** download it and add it to any Syncthing, see
-  [below](#install-it-on-its-own).
-- **With the plugin:** install a [Quickshell plugin](/docs/plugin/) and select
-  **Web UI**.
-
-Either way Syncthing itself serves the page and handles the login.
-
 ## What it shows
 
 - **Files and folders:** every file with its state, live. Open one to see the
@@ -68,19 +59,20 @@ Either way Syncthing itself serves the page and handles the login.
 - **Resolve sync conflicts (beta):** current files beside their conflict copies.
   Open it through the plugin to act on them.
 
-It comes in 17 languages, with dark and light themes.
+## Install
 
-## Install it on its own
+**With the plugin**: install a [Quickshell plugin](/docs/plugin/) and select
+**Web UI**.
 
-Syncthing can load another interface from its **GUI override directory**.
-Download the archive and its checksum from the
+**On its own**, with any Syncthing: Syncthing can load another interface from
+its **GUI override directory**. Download the archive and its checksum from the
 [releases](https://github.com/syncshell/syncshell-webui/releases), then:
 
 ```bash
-sha256sum --check syncshell-webui-v0.1.9.tar.gz.sha256
-tar -xzf syncshell-webui-v0.1.9.tar.gz
+sha256sum --check syncshell-webui-{latest:syncshell-webui}.tar.gz.sha256
+tar -xzf syncshell-webui-{latest:syncshell-webui}.tar.gz
 syncthing paths
-bash syncshell-webui-v0.1.9/install.sh /absolute/gui-override-directory
+bash syncshell-webui-{latest:syncshell-webui}/install.sh /absolute/gui-override-directory
 ```
 
 `syncthing paths` prints the GUI override directory. Use the same user and
@@ -95,14 +87,11 @@ archive into the GUI override directory. The
 [README](https://github.com/syncshell/syncshell-webui#readme) also shows how to
 build it from source.
 
-## Update or remove
+Either way Syncthing itself serves the page and handles the login.
 
-If it came with the plugin, the plugin updates and removes it. If you installed
-it yourself, run the installer of the new version and reload the page. To remove
-it, switch back to Syncthing's default theme first, then delete the directory
-you installed. Your folders, devices, and files are not touched.
+## How to use it
 
-## Local file actions
+Open the usual address of Syncthing, normally `http://127.0.0.1:8384/`.
 
 A web page cannot touch the files on your computer. Open it through the plugin,
 and it can: a click on a file then opens its directory, and conflicts can be
@@ -115,4 +104,14 @@ free. It never merges and never overwrites a file.
 If the buttons stop working, open the page through the plugin again. Without the
 plugin you still see every conflict.
 
-Tested with Syncthing 2.1.3.
+## Update or remove
+
+If it came with the plugin, the plugin updates and removes it. If you installed
+it yourself, run the installer of the new version and reload the page. To remove
+it, switch back to Syncthing's default theme first, then delete the directory
+you installed. Your folders, devices, and files are not touched.
+
+## Good to know
+
+It comes in 17 languages, with dark and light themes. Tested with Syncthing
+2.1.3.

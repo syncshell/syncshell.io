@@ -38,7 +38,17 @@ videos:
     height: 1200
 ---
 
-## Your shell
+## What it shows
+
+- **Folders:** each one with its state, live while files move.
+- **Devices:** who is connected, and what they share.
+- **Problems:** errors of folders, and what is out of sync.
+
+Each one uses the controls and colors of its shell, and all of them share one
+core, so a status means the same everywhere. On Waybar it is an icon with the
+status, without a panel.
+
+## Install
 
 | Shell             | Built on   | Status  |
 | ----------------- | ---------- | ------- |
@@ -50,17 +60,7 @@ videos:
 | Waybar            | Its own    | Beta    |
 | Ambxst, iNiR      | Quickshell | Planned |
 
-Each one uses the controls and colors of its shell, and all of them share one
-core, so a status means the same everywhere. On Waybar it is an icon with the
-status, without a panel.
-
-## Install
-
-If your shell is in beta, install its plugin by hand from the
-[source](https://github.com/syncshell/syncshell/tree/main/hosts). Every folder
-there has its own guide.
-
-On Omarchy one command is enough:
+**Omarchy**, with one command:
 
 ```bash
 omarchy plugin add https://github.com/syncshell/syncshell.git --enable
@@ -71,7 +71,11 @@ installations are detected. The
 [README](https://github.com/syncshell/syncshell#readme) has the details, also
 for aarch64 and Apple Silicon.
 
-## Everyday controls
+**The shells in beta**: install the plugin by hand from the
+[source](https://github.com/syncshell/syncshell/tree/main/hosts). Every folder
+there has its own guide.
+
+## How to use it
 
 - Select a folder card to open its directory.
 - Use **+** to add a folder, and choose the devices to share it with.
@@ -80,11 +84,14 @@ for aarch64 and Apple Silicon.
   Syncthing. Your files stay where they are.
 - **Web UI** opens everything else.
 
+Keys in the panel: `r` rescans all folders, `w` opens the Web UI, `p` starts or
+stops Syncthing, `s` opens the settings.
+
 The switch at the top starts and stops Syncthing if it runs as your own user
 service. If something else starts it, the panel works all the same, only without
 the switch.
 
-## Appearance
+## Settings
 
 The gear or `s` opens the settings. Pick an icon in Syncthing's colors or in
 those of your theme, and what **Web UI** opens: Syncthing's own page, ours, or
@@ -103,7 +110,7 @@ To remove it, select **Cleanly remove Syncthing plugin** in its settings.
 Syncthing, its settings, and your files stay as they are, and you get
 Syncthing's own Web UI back.
 
-## Limits
+## Good to know
 
 The panel is for the everyday things. For encrypted sharing, untrusted devices,
 and advanced settings there is the [Web UI](/docs/web/).
