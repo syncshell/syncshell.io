@@ -9,7 +9,7 @@ Focused interfaces for Syncthing, starting with your desktop shell and browser.
 - [Omarchy plugin](https://syncshell.io/docs/plugin/): activity and quick
   controls in the bar. Available.
 - [Web UI](https://syncshell.io/docs/web/): folder and device management.
-  Included with the plugin.
+  Available on its own and with the plugin.
 - [Terminal](https://syncshell.io/docs/tui/): keyboard workflows and SSH.
   Available.
 - [Desktop](https://syncshell.io/docs/desktop/): a small desktop application. In

@@ -1,14 +1,16 @@
 # Product media
 
-Plugin recordings and posters show Syncshell v0.1.7. Web screenshots show
-Syncshell's v0.1.8 development preview in the Nord theme.
+Plugin recordings and posters show Syncshell v0.1.7.
+
+The Web UI pictures and the recording show invented data, the pictures in the
+Nord theme. They were made in December 2026 from the source of Syncshell Web UI.
 
 The TUI pictures show version 0.1.4 with invented data.
 
 The desktop pictures show the development version of Syncshell GUI with invented
 data. They are made by `make shots` in its repository.
 
-The recordings and Web screenshots are reused from the owner's public Syncshell project and QOL
+The plugin recordings are reused from the owner's public Syncshell project and QOL
 website. The original product media is available at:
 
 - https://github.com/syncshell/syncshell/tree/main/assets

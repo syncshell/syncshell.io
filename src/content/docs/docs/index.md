@@ -5,9 +5,9 @@ description: One Syncthing. Focused interfaces for the places you work.
 
 Syncshell is a small family of interfaces around
 [Syncthing](https://syncthing.net/). Start with the Omarchy plugin for quick
-controls in your desktop shell, or use its Web UI for a fuller view of folders
-and devices. If you live in a terminal, there is a TUI. A desktop application is
-in beta.
+controls in your desktop shell, or the Web UI for a fuller view of files,
+folders, and devices. If you live in a terminal, there is a TUI. A desktop
+application is in beta.
 
 ## The idea
 
@@ -15,8 +15,7 @@ Syncthing keeps your files in sync. Syncshell makes its activity easier to
 understand and its everyday controls easier to reach.
 
 - **One engine.** Each interface works with your existing Syncthing instance.
-- **Independent interfaces.** Each product is intended to be installable on its
-  own. The standalone Web release is the next step toward that goal.
+- **Independent interfaces.** Each one installs on its own. None needs another.
 - **Consistent actions.** Status and controls should mean the same thing in the
   shell, browser, terminal, and desktop application.
 
@@ -25,20 +24,20 @@ understand and its everyday controls easier to reach.
 | Interface                       | For                          | Status    |
 | ------------------------------- | ---------------------------- | --------- |
 | [Omarchy plugin](/docs/plugin/) | Activity and quick controls  | Available |
-| [Web UI](/docs/web/)            | Folder and device management | Included  |
+| [Web UI](/docs/web/)            | Folder and device management | Available |
 | [Terminal](/docs/tui/)          | Keyboard workflows and SSH   | Available |
 | [Desktop](/docs/desktop/)       | A window of its own          | Beta      |
 
-The Web UI is currently included with the plugin's source installation. A
-separately downloadable package is being prepared. The latest tagged plugin
-release is [v0.1.7](https://github.com/syncshell/syncshell/releases/tag/v0.1.7);
-current source development is for 0.1.8. Check the
+The Web UI is a download of its own for any Syncthing, and the plugin brings it
+along. The latest tagged plugin release is
+[v0.1.7](https://github.com/syncshell/syncshell/releases/tag/v0.1.7); current
+source development is for 0.1.8. Check the
 [repository](https://github.com/syncshell/syncshell) for release status.
 
 ## What comes next
 
-The immediate focus is the 0.1.8 plugin release and independently installable
-Web UI assets. The desktop application is in beta.
+The immediate focus is the 0.1.8 plugin release. The desktop application is in
+beta.
 
 ## Built around Syncthing
 
