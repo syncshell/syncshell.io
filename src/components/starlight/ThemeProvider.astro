@@ -1,7 +1,8 @@
 ---
-// The site has only dark colors, whatever the system prefers.
+// The saved choice, otherwise what the system prefers. Runs before the first paint.
 ---
 
 <script is:inline>
-  document.documentElement.dataset.theme = "dark"
+  document.documentElement.dataset.theme =
+    localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
 </script>

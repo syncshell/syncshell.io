@@ -1,6 +1,7 @@
 ---
 import { Icon } from "@astrojs/starlight/components"
 import Brand from "./Brand.astro"
+import ThemeSwitch from "./ThemeSwitch.astro"
 import { SITE } from "../config/site.mjs"
 ---
 
@@ -9,5 +10,6 @@ import { SITE } from "../config/site.mjs"
   <nav class="header-meta" aria-label="Primary navigation">
     <a href="/docs/"><Icon name="open-book" size="0.95rem" /><span>Docs</span></a>
     <a href={SITE.source}><Icon name="github" size="0.95rem" /><span>GitHub</span></a>
+    <ThemeSwitch />
   </nav>
 </header>

@@ -3,6 +3,7 @@ import { Icon } from "@astrojs/starlight/components"
 import Search from "@astrojs/starlight/components/Search.astro"
 import Brand from "../Brand.astro"
 import HouseIcon from "../HouseIcon.astro"
+import ThemeSwitch from "../ThemeSwitch.astro"
 import { SITE } from "../../config/site.mjs"
 ---
 
@@ -12,5 +13,6 @@ import { SITE } from "../../config/site.mjs"
   <nav class="header-meta" aria-label="Primary navigation">
     <a href="/"><HouseIcon size="0.95rem" /><span>Home</span></a>
     <a href={SITE.source}><Icon name="github" size="0.95rem" /><span>GitHub</span></a>
+    <ThemeSwitch />
   </nav>
 </div>

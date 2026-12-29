@@ -31,6 +31,19 @@
   --sl-sidebar-width: var(--sidebar-width);
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f7f3f0;
+  --surface: hsl(24, 25%, 91%);
+  --foreground: #141111;
+  --text: hsl(0, 4%, 28%);
+  --text-weak: hsl(0, 3%, 40%);
+  --border: hsl(20, 12%, 80%);
+  --interactive: #141111;
+  --brand-accent: #076ca6;
+  --sl-color-accent-low: hsl(199, 60%, 88%);
+}
+
 * {
   box-sizing: border-box;
 }

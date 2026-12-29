@@ -1,5 +1,6 @@
 ---
 import "../styles/custom.css"
+import ThemeProvider from "../components/starlight/ThemeProvider.astro"
 import { SITE } from "../config/site.mjs"
 
 const { name: title, description, socialImage: image } = SITE
@@ -46,6 +47,7 @@ const websiteJsonLd = JSON.stringify({
     <meta name="theme-color" content="#141111" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
     <title>{title}</title>
+    <ThemeProvider />
     <script is:inline type="application/ld+json" set:html={websiteJsonLd} />
   </head>
   <body>
