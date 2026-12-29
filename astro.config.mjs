@@ -37,7 +37,7 @@ export default defineConfig({
             { label: "Quickshell plugins", slug: "docs/plugin" },
             { label: "Web UI", slug: "docs/web" },
             { label: "Terminal (TUI)", slug: "docs/tui" },
-            { label: "Desktop (GUI)", slug: "docs/desktop", badge: { text: "Beta", variant: "tip" } },
+            { label: "Desktop (GUI)", slug: "docs/desktop" },
           ],
         },
       ],

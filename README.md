@@ -13,8 +13,8 @@ desktop.
   Available on its own and with the plugin.
 - [Terminal](https://syncshell.io/docs/tui/): keyboard workflows and SSH.
   Available.
-- [Desktop](https://syncshell.io/docs/desktop/): a small desktop application. In
-  beta.
+- [Desktop](https://syncshell.io/docs/desktop/): a small desktop application.
+  Available.
 
 Syncthing remains responsible for synchronizing your files. See the
 [interface guides](https://syncshell.io/docs/) for installation, current

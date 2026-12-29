@@ -5,10 +5,10 @@ summary:
   Folders, devices, files and conflicts in a window of their own, with the state
   of every file.
 order: 4
-availability: Beta
+availability: Available
 statusNote:
-  In beta, for Linux, macOS, and Windows. The pictures show invented data in the
-  Nord theme.
+  For Linux, macOS, and Windows. The pictures show invented data in the Nord
+  theme.
 sourceUrl: https://github.com/syncshell/syncshell-gui
 releaseUrl: https://github.com/syncshell/syncshell-gui/releases
 screenshots:

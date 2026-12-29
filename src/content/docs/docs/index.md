@@ -4,10 +4,10 @@ description: One Syncthing. Focused interfaces for the places you work.
 ---
 
 Syncshell is a small family of interfaces around
-[Syncthing](https://syncthing.net/). Start with a plugin for quick controls in
-your desktop shell, or the Web UI for a fuller view of files, folders, and
-devices. If you live in a terminal, there is a TUI. A desktop application is in
-beta.
+[Syncthing](https://syncthing.net/). Start with the shell plugin for quick
+controls in your desktop shell, or the Web UI for a fuller view of files,
+folders, and devices. If you live in a terminal, there is a TUI. If you hate
+TUIs, there is a GUI :)
 
 ## The idea
 
@@ -26,7 +26,7 @@ understand and its everyday controls easier to reach.
 | [Quickshell plugins](/docs/plugin/) | Activity and quick controls  | Available |
 | [Web UI](/docs/web/)                | Folder and device management | Available |
 | [Terminal](/docs/tui/)              | Keyboard workflows and SSH   | Available |
-| [Desktop](/docs/desktop/)           | A window of its own          | Beta      |
+| [Desktop](/docs/desktop/)           | A window of its own          | Available |
 
 The plugins are for Quickshell desktops such as Omarchy, Dux Shell (DMS),
 Caelestia, and Illogical Impulse, and for Noctalia and Waybar.
@@ -35,8 +35,8 @@ along, which is also a download of its own for any Syncthing.
 
 ## What comes next
 
-Stable plugins for the shells in beta, and the desktop application out of beta.
-New versions appear on [GitHub](https://github.com/syncshell).
+Stable plugins for the shells in beta. New versions appear on
+[GitHub](https://github.com/syncshell).
 
 ## Built around Syncthing
 
