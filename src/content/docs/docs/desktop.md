@@ -70,9 +70,3 @@ install and remove it.
 application, or any Web UI that your Syncthing serves, including your own. See
 the
 [README](https://github.com/syncshell/syncshell-gui#bring-your-own-tui-or-web-ui).
-
-## Where it stands
-
-Every release is started on six Linux systems, macOS, and Windows beside a real
-Syncthing. Only Linux on x86_64 is in daily use so far. The
-[project overview](/docs/) lists all interfaces.

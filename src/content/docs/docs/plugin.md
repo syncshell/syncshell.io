@@ -7,9 +7,7 @@ summary:
   your bar. For Quickshell desktops, and for Noctalia and Waybar.
 order: 1
 availability: Available
-statusNote:
-  Stable on Omarchy, in beta on the other shells. The videos were recorded on
-  Omarchy in October 2026.
+statusNote: Stable on Omarchy, in beta on the other shells.
 sourceUrl: https://github.com/syncshell/syncshell
 releaseUrl: https://github.com/syncshell/syncshell/releases
 videos:
