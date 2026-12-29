@@ -56,7 +56,7 @@ screenshots:
 
 - **On its own:** download it and add it to any Syncthing, see
   [below](#install-it-on-its-own).
-- **With the plugin:** install the [desktop plugin](/docs/plugin/) and select
+- **With the plugin:** install a [Quickshell plugin](/docs/plugin/) and select
   **Web UI**.
 
 Either way Syncthing itself serves the page and handles the login.

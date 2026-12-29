@@ -1,6 +1,6 @@
 # Product media
 
-Plugin recordings and posters show Syncshell v0.1.7.
+Plugin recordings and posters show Syncshell on Omarchy in October 2026.
 
 The Web UI pictures and the recording show invented data, the pictures in the
 Nord theme. They were made in December 2026 from the source of Syncshell Web UI.

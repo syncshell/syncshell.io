@@ -7,8 +7,8 @@ desktop.
 [Documentation](https://syncshell.io/docs/) ·
 [Application source](https://github.com/syncshell/syncshell)
 
-- [Shell plugin](https://syncshell.io/docs/plugin/): activity and quick controls
-  in the bar. Available for Omarchy, in beta for five more shells.
+- [Quickshell plugins](https://syncshell.io/docs/plugin/): activity and quick
+  controls in the bar of your desktop shell. Also for Noctalia and Waybar.
 - [Web UI](https://syncshell.io/docs/web/): folder and device management.
   Available on its own and with the plugin.
 - [Terminal](https://syncshell.io/docs/tui/): keyboard workflows and SSH.
