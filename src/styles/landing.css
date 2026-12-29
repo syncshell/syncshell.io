@@ -13,7 +13,7 @@
 @media (min-width: 72rem) {
   .landing-shell {
     display: grid;
-    grid-template-columns: 15rem 1fr;
+    grid-template-columns: var(--sidebar-width) 1fr;
   }
   .landing-shell > .site-header {
     grid-column: 1 / -1;
@@ -21,29 +21,42 @@
   .landing-shell > .site-footer {
     grid-column: 2;
   }
+  /* the same look as the sidebar of the docs */
   .page-nav {
     position: sticky;
     grid-row: 2 / span 2;
     top: var(--header-height);
-    display: flex;
+    display: block;
     height: calc(100vh - var(--header-height));
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 1.5rem 1rem 1.5rem 1.5rem;
+    padding: 1rem 1.5rem;
     border-right: 1px solid var(--border);
     font: 0.875rem/1.4 var(--font-mono);
   }
+  .page-nav p {
+    margin: 0;
+    padding: 0.3em 0;
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .page-nav div {
+    display: flex;
+    flex-direction: column;
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--border);
+  }
   .page-nav a {
-    padding: 0.3rem 0.6rem;
-    border-left: 2px solid transparent;
-    color: var(--text-weak);
+    padding: 0.3em 0.5rem;
+    color: var(--text);
+    opacity: 0.65;
   }
   .page-nav a:hover,
   .page-nav a[aria-current] {
     color: var(--foreground);
+    opacity: 1;
   }
   .page-nav a[aria-current] {
-    border-color: var(--foreground);
+    border-left: 2px solid var(--foreground);
+    border-radius: 0.25rem;
     background: var(--surface);
     font-weight: 600;
   }
@@ -88,6 +101,11 @@
 .about-block ul {
   margin-top: 0.5rem;
   padding-left: 1.1rem;
+}
+.about-block h3 {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  font-weight: 500;
 }
 .about-block li::marker {
   color: var(--text-weak);
