@@ -92,16 +92,13 @@
   max-width: 30rem;
   color: var(--text);
 }
-.card-status {
+.card-version {
   margin-top: auto;
   padding-top: 1.25rem;
   color: var(--brand-accent);
+  text-transform: none;
 }
 .card-direction {
-  color: var(--text-weak);
-}
-.is-planned h3,
-.status-planned {
   color: var(--text-weak);
 }
 .site-footer {

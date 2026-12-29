@@ -78,7 +78,7 @@ button:focus-visible {
   line-height: 1.25;
 }
 
-.card-status,
+.card-version,
 .interface-meta {
   color: var(--text-weak);
   font-family: var(--font-mono);

@@ -6,7 +6,6 @@ summary:
   Follow file activity, manage folders and devices, and open the Web UI from
   your bar. For Quickshell desktops, and for Noctalia and Waybar.
 order: 1
-availability: Available
 statusNote: Stable on Omarchy, in beta on the other shells.
 sourceUrl: https://github.com/syncshell/syncshell
 releaseUrl: https://github.com/syncshell/syncshell/releases

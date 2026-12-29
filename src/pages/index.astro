@@ -7,6 +7,7 @@ import Video from "../components/media/Video.astro"
 import SiteHeader from "../components/SiteHeader.astro"
 import SiteFooter from "../components/SiteFooter.astro"
 import BaseLayout from "../layouts/BaseLayout.astro"
+import { latestVersion } from "../config/releases.mjs"
 type InterfacePage = CollectionEntry<"docs"> & { data: InterfaceData }
 const docs = await getCollection("docs")
 const interfaces = docs
@@ -17,11 +18,6 @@ const screenshot = interfaces.find((page) => page.id === "docs/web")?.data.scree
 const desktop = interfaces.find((page) => page.id === "docs/desktop")?.data.screenshots
 if (!video || !screenshot || !desktop)
   throw new Error("The homepage requires a plugin video, a Web UI screenshot and desktop screenshots")
-const availability = {
-  Available: "Available",
-  Beta: "In beta",
-  Planned: "Planned",
-}
 ---
 
 <BaseLayout>
@@ -77,10 +73,7 @@ const availability = {
           <div class="interface-grid">
             {
               interfaces.map((page) => (
-                <a
-                  class:list={["interface-card", { "is-planned": page.data.availability === "Planned" }]}
-                  href={`/${page.id}/`}
-                >
+                <a class="interface-card" href={`/${page.id}/`}>
                   <div class="interface-card-heading">
                     <h3>{page.data.title}</h3>
                     <span class="card-direction" aria-hidden="true">
@@ -88,9 +81,7 @@ const availability = {
                     </span>
                   </div>
                   <p>{page.data.summary}</p>
-                  <span class:list={["card-status", { "status-planned": page.data.availability === "Planned" }]}>
-                    {availability[page.data.availability]}
-                  </span>
+                  <span class="card-version">{latestVersion(page.data.releaseUrl)}</span>
                 </a>
               ))
             }

@@ -5,7 +5,6 @@ summary:
   Folders, devices, files and conflicts in a window of their own, with the state
   of every file.
 order: 4
-availability: Available
 statusNote: For Linux, macOS, and Windows.
 sourceUrl: https://github.com/syncshell/syncshell-gui
 releaseUrl: https://github.com/syncshell/syncshell-gui/releases

@@ -5,7 +5,6 @@ summary:
   Every file with its state, folders, devices, notifications, and conflicts, in
   an interface served by Syncthing itself.
 order: 2
-availability: Available
 statusNote:
   Works with any Syncthing. Comes with the plugin, or as its own download.
 sourceUrl: https://github.com/syncshell/syncshell-webui

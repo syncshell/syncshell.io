@@ -5,7 +5,6 @@ summary:
   Every file with its state, folders, devices, conflicts and all settings,
   without leaving the terminal.
 order: 3
-availability: Available
 statusNote: For Linux, macOS, Windows, and FreeBSD.
 sourceUrl: https://github.com/syncshell/syncshell-tui
 releaseUrl: https://github.com/syncshell/syncshell-tui/releases
