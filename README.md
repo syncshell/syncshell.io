@@ -1,23 +1,20 @@
 # Syncshell
 
-Focused interfaces for Syncthing, starting with your desktop shell and browser.
+Interfaces for controlling Syncthing from the shell, browser, terminal, and
+desktop.
 
 **[Visit syncshell.io](https://syncshell.io)** ·
 [Documentation](https://syncshell.io/docs/) ·
 [Application source](https://github.com/syncshell/syncshell)
 
-- [Omarchy plugin](https://syncshell.io/docs/plugin/): activity and quick
-  controls in the bar. Available.
+- [Quickshell plugins](https://syncshell.io/docs/plugin/): activity and quick
+  controls in the bar of your desktop shell. Also for Noctalia and Waybar.
 - [Web UI](https://syncshell.io/docs/web/): folder and device management.
-  Included with the plugin.
+  Available on its own and with the plugin.
 - [Terminal](https://syncshell.io/docs/tui/): keyboard workflows and SSH.
   Available.
-- [Desktop](https://syncshell.io/docs/desktop/): a small desktop application. In
-  beta.
-
-Syncthing remains responsible for synchronizing your files. See the
-[interface guides](https://syncshell.io/docs/) for installation, current
-availability, and limitations.
+- [Desktop](https://syncshell.io/docs/desktop/): a small desktop application.
+  Available.
 
 This repository contains the **website and documentation**. Report application
 bugs in the

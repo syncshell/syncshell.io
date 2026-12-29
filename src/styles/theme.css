@@ -10,6 +10,7 @@
   --brand-accent: #0891d1;
   --sidebar-width: 17rem;
   --header-height: 4.5rem;
+  --docs-content-start: 2.5rem;
   --font-sans: Arial, sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
   --sl-color-accent-high: var(--brand-accent);
@@ -22,6 +23,7 @@
   --sl-color-hairline-light: var(--border);
   --sl-color-text: var(--foreground);
   --sl-color-text-accent: var(--brand-accent);
+  --sl-content-margin-inline: 0;
   --sl-content-width: 48rem;
   --sl-font: var(--font-mono);
   --sl-font-mono: var(--font-mono);

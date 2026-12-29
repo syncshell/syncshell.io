@@ -9,10 +9,6 @@ body > .page {
   font-family: var(--font-mono);
 }
 
-starlight-theme-select {
-  display: none;
-}
-
 body > .page > header {
   border-bottom: 1px solid var(--border);
   background: var(--background);
@@ -48,6 +44,12 @@ body > .page nav.sidebar summary {
 
 body > .page .content-panel {
   border-color: var(--border);
+}
+
+@media (min-width: 50rem) {
+  body > .page .content-panel {
+    padding-inline: var(--docs-content-start);
+  }
 }
 
 .docs-page-description {

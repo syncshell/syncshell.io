@@ -1,101 +1,119 @@
 ---
 title: Web UI
-description:
-  A clearer view of Syncthing folders, devices, notifications, and conflicts.
+description: Your files, folders, devices, and conflicts in the browser.
 summary:
-  Manage folders and devices in a redesigned interface served by Syncthing
-  itself.
+  Every file with its state, folders, devices, notifications, and conflicts, in
+  an interface served by Syncthing itself.
 order: 2
-availability: Included
+availability: Available
 statusNote:
-  Included with the plugin's current 0.1.8 source. A standalone release archive
-  is planned. Screenshots show the 0.1.8 development preview.
-sourceUrl: https://github.com/syncshell/syncshell/tree/main/webui
+  Works with any Syncthing. Comes with the plugin, or as its own download.
+sourceUrl: https://github.com/syncshell/syncshell-webui
+releaseUrl: https://github.com/syncshell/syncshell-webui/releases
+videos:
+  - src: /media/web/demo-2026-12.mp4
+    poster: /media/web/demo-2026-12.webp
+    title: A look at the Web UI
+    description:
+      Files with their state, a sync conflict, a new folder, devices, themes,
+      and languages.
+    width: 1920
+    height: 1200
 screenshots:
-  - src: /media/web/overview-v0.1.8-preview.png
+  - src: /media/web/overview-2026-12.png
     alt:
-      Syncshell Web UI with folder activity, local device information, and
-      remote devices in the Nord theme
-    caption: Folder and device overview. Nord theme, v0.1.8 development preview.
-    width: 1908
-    height: 1162
-  - src: /media/web/notifications-v0.1.8-preview.png
-    alt: Syncshell Web UI notifications view
-    caption: Notifications. v0.1.8 development preview.
-    width: 1908
-    height: 1162
-  - src: /media/web/conflicts-v0.1.8-preview.png
-    alt:
-      Syncshell Web UI conflict review with current and conflicting file entries
-    caption: Conflict review remains beta. v0.1.8 development preview.
-    width: 1908
-    height: 1019
+      Syncshell Web UI with the files and their state on the left, and the
+      folders with their activity on the right
+    caption: Files and folders
+    width: 2176
+    height: 1360
+  - src: /media/web/files-2026-12.png
+    alt: The version of a file on this device beside the latest one
+    caption: One file, two versions
+    width: 1984
+    height: 1240
+  - src: /media/web/devices-2026-12.png
+    alt: This device and two remote ones with their rates and connections
+    caption: Devices
+    width: 1984
+    height: 1240
+  - src: /media/web/notifications-2026-12.png
+    alt: A new device and an offered folder, each with its actions
+    caption: Notifications
+    width: 1984
+    height: 1240
+  - src: /media/web/conflicts-2026-12.png
+    alt: Current files beside their conflict copies
+    caption: Resolve sync conflicts (beta)
+    width: 1984
+    height: 1240
 ---
 
-## Use it today
+## Two ways to get it
 
-Install the [Omarchy plugin](/docs/plugin/), then select **Web UI**. Its Modern
-and Omarchy profiles use the same interface; the Omarchy profile follows your
-desktop palette. Syncthing continues to serve the page and authenticate access.
+- **On its own:** download it and add it to any Syncthing, see
+  [below](#install-it-on-its-own).
+- **With the plugin:** install a [Quickshell plugin](/docs/plugin/) and select
+  **Web UI**.
 
-The current source includes the redesigned Preact interface. The latest 0.1.7
-tag predates this port. A standalone Web archive will have its own release and
-installation instructions when published.
+Either way Syncthing itself serves the page and handles the login.
 
 ## What it shows
 
-- **Overview:** folders and devices, with current activity separated from
-  configuration and identification details.
-- **Notifications:** messages and pending actions in one place.
-- **Conflict review (beta):** discover conflict files in Syncthing's index and
-  recheck folders. File actions need the optional desktop connection.
+- **Files and folders:** every file with its state, live. Open one to see the
+  version here beside the latest one, and which devices have it. The search goes
+  through all folders.
+- **Devices:** this device and the remote ones, with their rates and
+  connections.
+- **Notifications:** new devices, offered folders, and messages in one place.
+- **Resolve sync conflicts (beta):** current files beside their conflict copies.
+  Open it through the plugin to act on them.
 
-## Install custom GUI assets
+It comes in 17 languages, with dark and light themes.
 
-Syncthing supports a complete replacement GUI through its **GUI override
-directory**. Find that directory using `syncthing --paths`, with the same
-configuration options and user as the instance you want to customize. The
-`STGUIASSETS` environment variable can select another asset root.
+## Install it on its own
 
-For a source build, follow the
-[Web UI source instructions](https://github.com/syncshell/syncshell/blob/main/webui/UPSTREAM.md).
-The current build commands, run from that checkout's `webui/` directory, are:
+Syncthing can load another interface from its **GUI override directory**.
+Download the archive and its checksum from the
+[releases](https://github.com/syncshell/syncshell-webui/releases), then:
 
 ```bash
-npm ci
-npm run build
+sha256sum --check syncshell-webui-v0.1.9.tar.gz.sha256
+tar -xzf syncshell-webui-v0.1.9.tar.gz
+syncthing paths
+bash syncshell-webui-v0.1.9/install.sh /absolute/gui-override-directory
 ```
 
-Copy the contents of `dist/` into a named directory such as `syncshell-modern/`
-beneath your instance's GUI override directory. The result must have
-`syncshell-modern/index.html`, alongside its assets and license files. Avoid
-overwriting another installer's existing profile.
+`syncthing paths` prints the GUI override directory. Use the same user and
+configuration options as for the instance you want to change. If it uses
+`STGUIASSETS`, that directory counts instead.
 
-Restart your Syncthing instance after first installation so the theme selector
-lists the new profile. Select **syncshell-modern** in Syncthing's GUI theme
-setting. Open your usual Syncthing address; no separate web server is needed.
-See [Syncthing's GUI documentation](https://docs.syncthing.net/dev/web.html) and
-[custom GUI support](https://docs.syncthing.net/users/faq.html#i-don-t-like-the-gui-or-the-theme-can-it-be-changed).
+Restart Syncthing once and choose **syncshell-modern** as the GUI theme in its
+settings. The address stays the same, and no other web server is needed.
+
+The installer needs Bash. On other systems copy `gui/syncshell-modern/` from the
+archive into the GUI override directory. The
+[README](https://github.com/syncshell/syncshell-webui#readme) also shows how to
+build it from source.
 
 ## Update or remove
 
-For a plugin-managed profile, update or remove it through the plugin. For a
-manually installed profile, replace its assets with your next verified build. To
-remove it, select Syncthing's default theme first, then remove only the profile
-directory you installed. Your synchronization configuration and files are
-independent of the GUI assets.
+If it came with the plugin, the plugin updates and removes it. If you installed
+it yourself, run the installer of the new version and reload the page. To remove
+it, switch back to Syncthing's default theme first, then delete the directory
+you installed. Your folders, devices, and files are not touched.
 
 ## Local file actions
 
-Open the page through the plugin to enable local file actions. Syncthing must
-run on the same desktop, as the same user. Containers, tunnels, relative paths,
-and symlinked paths are unsupported for these actions.
+A web page cannot touch the files on your computer. Open it through the plugin,
+and it can: a click on a file then opens its directory, and conflicts can be
+resolved right there. Syncthing has to run on the same computer, as the same
+user. It does not work in containers, through tunnels, or with symlinked paths.
 
-File links open the containing directory. Autoresolve only restores a conflict
-file's original name when that name is absent; it does not merge contents or
-replace an existing file. Reopen through the plugin if its core restarts.
-Discovery and rechecks remain available without desktop access.
+**Autoresolve** gives a conflict copy its original name back if that name is
+free. It never merges and never overwrites a file.
 
-The current interface is tested against Syncthing v2.1.3. It retains Syncthing
-attribution and licenses. For engine behavior, see the
-[Syncthing documentation](https://docs.syncthing.net/).
+If the buttons stop working, open the page through the plugin again. Without the
+plugin you still see every conflict.
+
+Tested with Syncthing 2.1.3.

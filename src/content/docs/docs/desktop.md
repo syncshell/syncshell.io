@@ -5,10 +5,8 @@ summary:
   Folders, devices, files and conflicts in a window of their own, with the state
   of every file.
 order: 4
-availability: Beta
-statusNote:
-  In beta, for Linux, macOS, and Windows. The pictures show invented data in the
-  Nord theme.
+availability: Available
+statusNote: For Linux, macOS, and Windows.
 sourceUrl: https://github.com/syncshell/syncshell-gui
 releaseUrl: https://github.com/syncshell/syncshell-gui/releases
 screenshots:
@@ -56,9 +54,8 @@ screenshots:
 It can be used without a mouse, with arrows or with the keys of Neovim. Press
 `?` in the app for the list.
 
-The app uses your existing Syncthing instance and says and does the same as the
-other interfaces. On Omarchy, its colors follow the active theme. It opens the
-[Web UI](/docs/web/) for everything else.
+The app talks to the Syncthing you already have. On Omarchy, its colors follow
+your theme. For everything else it opens the [Web UI](/docs/web/).
 
 ## Get it
 
@@ -73,9 +70,3 @@ install and remove it.
 application, or any Web UI that your Syncthing serves, including your own. See
 the
 [README](https://github.com/syncshell/syncshell-gui#bring-your-own-tui-or-web-ui).
-
-## Where it stands
-
-Every release is started on six Linux systems, macOS, and Windows beside a real
-Syncthing. Only Linux on x86_64 is in daily use so far. The
-[project overview](/docs/) lists all interfaces.

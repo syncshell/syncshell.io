@@ -1,52 +1,46 @@
 ---
 title: Overview
-description: One Syncthing. Focused interfaces for the places you work.
+description: A shell plugin, a Web UI, a TUI and a GUI for Syncthing.
 ---
 
 Syncshell is a small family of interfaces around
-[Syncthing](https://syncthing.net/). Start with the Omarchy plugin for quick
-controls in your desktop shell, or use its Web UI for a fuller view of folders
-and devices. If you live in a terminal, there is a TUI. A desktop application is
-in beta.
+[Syncthing](https://syncthing.net/). Start with the shell plugin for quick
+controls in your desktop shell, or the Web UI for a fuller view of files,
+folders, and devices. If you live in a terminal, there is a TUI. If you hate
+TUIs, there is a GUI :)
 
 ## The idea
 
-Syncthing keeps your files in sync. Syncshell makes its activity easier to
-understand and its everyday controls easier to reach.
+Syncthing keeps your files in sync. Syncshell shows you what it is doing, and
+puts the buttons you need every day where you can reach them.
 
-- **One engine.** Each interface works with your existing Syncthing instance.
-- **Independent interfaces.** Each product is intended to be installable on its
-  own. The standalone Web release is the next step toward that goal.
-- **Consistent actions.** Status and controls should mean the same thing in the
-  shell, browser, terminal, and desktop application.
+They all talk to the Syncthing you already have. Take one or take all four, none
+of them needs another. A color or a word means the same in each of them.
 
 ## Find your interface
 
-| Interface                       | For                          | Status    |
-| ------------------------------- | ---------------------------- | --------- |
-| [Omarchy plugin](/docs/plugin/) | Activity and quick controls  | Available |
-| [Web UI](/docs/web/)            | Folder and device management | Included  |
-| [Terminal](/docs/tui/)          | Keyboard workflows and SSH   | Available |
-| [Desktop](/docs/desktop/)       | A window of its own          | Beta      |
+| Interface                           | For                          | Status    |
+| ----------------------------------- | ---------------------------- | --------- |
+| [Quickshell plugins](/docs/plugin/) | Activity and quick controls  | Available |
+| [Web UI](/docs/web/)                | Folder and device management | Available |
+| [Terminal](/docs/tui/)              | Keyboard workflows and SSH   | Available |
+| [Desktop](/docs/desktop/)           | A window of its own          | Available |
 
-The Web UI is currently included with the plugin's source installation. A
-separately downloadable package is being prepared. The latest tagged plugin
-release is [v0.1.7](https://github.com/syncshell/syncshell/releases/tag/v0.1.7);
-current source development is for 0.1.8. Check the
-[repository](https://github.com/syncshell/syncshell) for release status.
+The plugins are for Quickshell desktops such as Omarchy, Dux Shell (DMS),
+Caelestia, and Illogical Impulse, and for Noctalia and Waybar.
+[See the status of each one](/docs/plugin/#your-shell). They bring the Web UI
+along, which you can also install on its own.
 
 ## What comes next
 
-The immediate focus is the 0.1.8 plugin release and independently installable
-Web UI assets. The desktop application is in beta.
+Stable plugins for the shells in beta. New versions appear on
+[GitHub](https://github.com/syncshell).
 
 ## Built around Syncthing
 
-The plugin is an independent project, and the browser interface builds on
-Syncthing's GUI. Syncthing remains responsible for synchronization, device
-connections, and your files. Use the
-[Syncthing documentation](https://docs.syncthing.net/) for synchronization
-concepts and troubleshooting the engine itself.
+Syncshell is not part of Syncthing, it only sits on top. The syncing itself is
+Syncthing's work, and its [documentation](https://docs.syncthing.net/) explains
+how that goes.
 
-For Syncshell questions, bug reports, and contributions, visit
+Found a bug, or have an idea? Tell us on
 [GitHub](https://github.com/syncshell/syncshell).
