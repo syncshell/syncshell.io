@@ -34,21 +34,21 @@ screenshots:
     caption: Devices
     width: 1200
     height: 760
-  - src: /media/desktop/activity-2026-12-29.png
+  - src: /media/desktop/activity-light-2026-12-29.png
     alt: A running download and recent changes
     caption: Activity
-    width: 1200
-    height: 760
-  - src: /media/desktop/conflicts-2026-12-29.png
+    width: 1184
+    height: 751
+  - src: /media/desktop/conflicts-light-2026-12-29.png
     alt: Two files that have conflict copies
     caption: Conflicts
-    width: 1200
-    height: 760
-  - src: /media/desktop/notifications-2026-12-29.png
+    width: 1184
+    height: 751
+  - src: /media/desktop/notifications-light-2026-12-29.png
     alt: A device that wants to connect, an offered folder, and an error
     caption: Notifications
-    width: 1200
-    height: 760
+    width: 1184
+    height: 751
 ---
 
 ## What it shows
@@ -69,7 +69,8 @@ your theme. For everything else it opens the [Web UI](/docs/web/).
 ## Get it
 
 The app is a single file for Linux, macOS, or Windows. It needs an existing
-Syncthing on the same computer and, on Linux, WebKitGTK. The
+Syncthing on the same computer and, on Linux, WebKitGTK. On Debian and Ubuntu,
+`apt` installs it and keeps it up to date. The
 [README](https://github.com/syncshell/syncshell-gui#install) shows how to
 install and remove it.
 
