@@ -3,7 +3,6 @@ const { items } = Astro.props
 ---
 
 <nav class="page-nav" aria-label="On this page">
-  <p>On this page</p>
   <div>
     {items.map(([label, id]: [string, string]) => <a href={`#${id}`}>{label}</a>)}
   </div>

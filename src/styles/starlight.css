@@ -85,3 +85,53 @@ body > .page .sl-markdown-content h2 {
 body > .page .sl-markdown-content h3 {
   font-size: 1rem;
 }
+
+/* the look of the start page: no line, no round corners, more room */
+@media (min-width: 50rem) {
+  body > .page .sidebar-content {
+    padding: 1.5rem 1rem 1.5rem 1.5rem;
+  }
+  body > .page nav.sidebar ul,
+  body > .page nav.sidebar li {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  body > .page nav.sidebar ul ul {
+    margin-top: 0.25rem;
+  }
+  body > .page nav.sidebar ul ul li + li {
+    margin-top: 0.25rem;
+  }
+  body > .page nav.sidebar a {
+    padding: 0.3rem 0.6rem;
+    border-inline-start: 2px solid transparent;
+    border-radius: 0;
+    color: var(--text-weak);
+    line-height: 1.4;
+    opacity: 1;
+  }
+  body > .page nav.sidebar a:hover,
+  body > .page nav.sidebar a[aria-current="page"] {
+    color: var(--foreground);
+  }
+  body > .page nav.sidebar a[aria-current="page"] {
+    border-color: var(--foreground);
+  }
+  body > .page nav.sidebar summary {
+    padding: 0.3rem 0.6rem;
+    margin-top: 0.75rem;
+  }
+  body > .page nav.sidebar .sidebar-note a {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+  body > .page nav.sidebar .sidebar-note {
+    padding-inline-start: 0.7rem;
+    margin-top: 0;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+}

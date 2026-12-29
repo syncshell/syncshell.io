@@ -9,7 +9,7 @@
   --interactive: hsl(62, 100%, 90%);
   --brand-blue: #0891d1;
   --brand-accent: var(--brand-blue);
-  --sidebar-width: 17rem;
+  --sidebar-width: 15rem;
   --header-height: 4.5rem;
   --docs-content-start: 2.5rem;
   --font-sans: Arial, sans-serif;
