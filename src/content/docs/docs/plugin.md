@@ -16,16 +16,13 @@ videos:
   - src: /media/plugin/activity-2026-10.mp4
     poster: /media/plugin/activity-2026-10.webp
     title: File activity
-    description:
-      Copy and remove files while the panel follows. Silent demonstration.
+    description: Copy and remove files while the panel follows.
     width: 1920
     height: 1200
   - src: /media/plugin/folders-2026-10.mp4
     poster: /media/plugin/folders-2026-10.webp
     title: Folder controls
-    description:
-      Unlink, relink, and forget a folder while its local files stay. Silent
-      demonstration.
+    description: Unlink, relink, and forget a folder while its local files stay.
     width: 1920
     height: 1200
   - src: /media/plugin/devices-2026-10.mp4
@@ -33,15 +30,13 @@ videos:
     title: Devices and sharing
     description:
       Pause a device, remove it and add it again by its ID, and share folders
-      with it. Silent demonstration.
+      with it.
     width: 1920
     height: 1200
   - src: /media/plugin/colors-2026-10.mp4
     poster: /media/plugin/colors-2026-10.webp
     title: Colors of your desktop
-    description:
-      The panel and the Web UI follow the theme of the shell. Silent
-      demonstration.
+    description: The panel and the Web UI follow the theme of the shell.
     width: 1920
     height: 1200
 ---
@@ -82,42 +77,36 @@ for aarch64 and Apple Silicon.
 ## Everyday controls
 
 - Select a folder card to open its directory.
-- Use **+** to configure an existing directory, and choose devices to share it
-  with. Accept an incoming folder offer to preserve its Folder ID.
-- Select **Rescan** to ask Syncthing to scan for local changes.
-- **Unlink** pauses a folder; **Link** resumes it. **Forget** removes the
-  folder's Syncthing configuration while keeping its local files.
-- Open **Web UI** for advanced folder and device options.
+- Use **+** to add a folder, and choose the devices to share it with.
+- **Rescan** looks for changes right now.
+- **Unlink** pauses a folder, **Link** resumes it. **Forget** removes it from
+  Syncthing. Your files stay where they are.
+- **Web UI** opens everything else.
 
-The service toggle controls a verified user-service instance. An externally
-managed Syncthing instance may work through its API without exposing service
-controls. Pause/resume and rescan operate on the selected instance.
+The switch at the top starts and stops Syncthing if it runs as your own user
+service. If something else starts it, the panel works all the same, only without
+the switch.
 
 ## Appearance
 
-Open settings with the gear or `s`. The plugins support branded or themed icons,
-Syncthing's default GUI, the Modern Web UI, and the same Web UI in the colors of
-your shell.
+The gear or `s` opens the settings. Pick an icon in Syncthing's colors or in
+those of your theme, and what **Web UI** opens: Syncthing's own page, ours, or
+ours in the colors of your shell.
 
 ## Update or remove
 
-In a beta, update and remove the plugin the way its guide describes.
-
-On Omarchy:
+For the shells in beta, the guide in their folder tells you how. On Omarchy:
 
 ```bash
 omarchy plugin update io.github.ilyazar.syncthing
 omarchy-restart-shell
 ```
 
-Restart the shell after updating so its panel and bundled core load together. To
-remove the plugin, select **Cleanly remove Syncthing plugin** in its settings.
-That restores Syncthing's default Web UI and leaves Syncthing itself, its
-configuration, and synchronized files in place.
+To remove it, select **Cleanly remove Syncthing plugin** in its settings.
+Syncthing, its settings, and your files stay as they are, and you get
+Syncthing's own Web UI back.
 
 ## Limits
 
-The panel covers routine local folder operations. Use the Web UI for encrypted
-sharing, untrusted devices, and advanced settings. A plugin runs under your
-desktop user and uses that user's permissions. Local browser file actions have
-the additional restrictions described in the [Web UI guide](/docs/web/).
+The panel is for the everyday things. For encrypted sharing, untrusted devices,
+and advanced settings there is the [Web UI](/docs/web/).

@@ -16,10 +16,6 @@ desktop.
 - [Desktop](https://syncshell.io/docs/desktop/): a small desktop application.
   Available.
 
-Syncthing remains responsible for synchronizing your files. See the
-[interface guides](https://syncshell.io/docs/) for installation, current
-availability, and limitations.
-
 This repository contains the **website and documentation**. Report application
 bugs in the
 [Syncshell application repository](https://github.com/syncshell/syncshell/issues).

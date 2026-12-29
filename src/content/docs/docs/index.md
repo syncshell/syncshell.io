@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: One Syncthing. Focused interfaces for the places you work.
+description: A shell plugin, a Web UI, a TUI and a GUI for Syncthing.
 ---
 
 Syncshell is a small family of interfaces around
@@ -11,13 +11,11 @@ TUIs, there is a GUI :)
 
 ## The idea
 
-Syncthing keeps your files in sync. Syncshell makes its activity easier to
-understand and its everyday controls easier to reach.
+Syncthing keeps your files in sync. Syncshell shows you what it is doing, and
+puts the buttons you need every day where you can reach them.
 
-- **One engine.** Each interface works with your existing Syncthing instance.
-- **Independent interfaces.** Each one installs on its own. None needs another.
-- **Consistent actions.** Status and controls should mean the same thing in the
-  shell, browser, terminal, and desktop application.
+They all talk to the Syncthing you already have. Take one or take all four, none
+of them needs another. A color or a word means the same in each of them.
 
 ## Find your interface
 
@@ -31,7 +29,7 @@ understand and its everyday controls easier to reach.
 The plugins are for Quickshell desktops such as Omarchy, Dux Shell (DMS),
 Caelestia, and Illogical Impulse, and for Noctalia and Waybar.
 [See the status of each one](/docs/plugin/#your-shell). They bring the Web UI
-along, which is also a download of its own for any Syncthing.
+along, which you can also install on its own.
 
 ## What comes next
 
@@ -40,11 +38,9 @@ Stable plugins for the shells in beta. New versions appear on
 
 ## Built around Syncthing
 
-Syncshell is an independent project, and the browser interface builds on
-Syncthing's GUI. Syncthing remains responsible for synchronization, device
-connections, and your files. Use the
-[Syncthing documentation](https://docs.syncthing.net/) for synchronization
-concepts and troubleshooting the engine itself.
+Syncshell is not part of Syncthing, it only sits on top. The syncing itself is
+Syncthing's work, and its [documentation](https://docs.syncthing.net/) explains
+how that goes.
 
-For Syncshell questions, bug reports, and contributions, visit
+Found a bug, or have an idea? Tell us on
 [GitHub](https://github.com/syncshell/syncshell).
