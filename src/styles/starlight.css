@@ -1,7 +1,9 @@
 .sidebar-note {
-  margin: 2rem 1.5rem 0;
-  color: var(--text-weak);
-  font-size: 0.7rem;
+  margin: 2rem 0;
+  padding-inline-start: 0.5rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  opacity: 0.65;
   line-height: 1.5;
 }
 
@@ -23,6 +25,10 @@ body > .page nav.sidebar a {
   color: var(--text);
   font-size: 0.875rem;
   opacity: 0.65;
+}
+
+body > .page nav.sidebar .sidebar-note a {
+  opacity: 1;
 }
 
 body > .page nav.sidebar a:hover,
