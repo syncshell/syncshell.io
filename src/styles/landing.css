@@ -8,19 +8,67 @@
   width: 100%;
   padding: 1rem;
 }
-.mission {
-  padding: 2.5rem 3rem;
+.about-block {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 1.5rem 3rem;
   font-size: 1rem;
   line-height: 1.7;
 }
-.mission p {
-  margin: 0;
-  max-width: 43rem;
+.about-block:first-child {
+  margin-top: 0;
 }
-.mission .mission-line {
-  margin-bottom: 0.5rem;
+.about-block h2 {
+  margin: 0;
   color: var(--foreground);
-  font: 500 1.25rem/1.4 var(--font-mono);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.about-block > div {
+  max-width: 48rem;
+}
+.about-block :is(p, ul, dl, dd, blockquote) {
+  margin: 0;
+}
+.about-block a {
+  color: var(--brand-accent);
+}
+.about-block a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.about-block blockquote {
+  margin-bottom: 1.25rem;
+}
+.about-block ul {
+  margin-top: 0.5rem;
+  padding-left: 1.1rem;
+}
+.about-block li::marker {
+  color: var(--text-weak);
+}
+.about-block dl {
+  margin-top: 0.75rem;
+}
+.about-block dl > div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+}
+.about-block dt {
+  color: var(--foreground);
+}
+.soon {
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-weak);
+  font: 0.72rem var(--font-mono);
+  white-space: nowrap;
+}
+.hero {
+  margin-top: 1rem;
 }
 .hero {
   border: 1px solid var(--border);
@@ -165,11 +213,18 @@
   transform: translateY(0);
 }
 @media (max-width: 48rem) {
+  .about-block,
+  .about-block dl > div {
+    grid-template-columns: 1fr;
+  }
+  .about-block dl {
+    display: grid;
+    gap: 0.75rem;
+  }
   .landing-demo-heading {
     align-items: flex-start;
     flex-direction: column;
   }
-  .mission,
   .hero-content,
   .section-block {
     padding: 2rem;
@@ -182,7 +237,6 @@
   .home-page {
     padding: 0.5rem;
   }
-  .mission,
   .hero-content,
   .section-block {
     padding: 1.5rem;

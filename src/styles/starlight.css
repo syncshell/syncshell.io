@@ -1,5 +1,6 @@
 .sidebar-note {
-  margin: 2rem 0;
+  /* as far from the list as Overview is from Interfaces */
+  margin: -0.325rem 0 2rem;
   padding-inline-start: 0.5rem;
   color: var(--text);
   font-size: 0.875rem;

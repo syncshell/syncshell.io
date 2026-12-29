@@ -15,6 +15,16 @@ const interfaces = docs
   .sort((a, b) => a.data.order - b.data.order)
 const video = interfaces.find((page) => page.id === "docs/plugin")?.data.videos?.[0]
 const screenshot = interfaces.find((page) => page.id === "docs/web")?.data.screenshots?.[0]
+const values = [
+  ["Private", "None of your data is ever stored anywhere else other than on your computers."],
+  ["Encrypted", "All communication is secured using TLS."],
+  ["Authenticated", "Every device is identified by a strong cryptographic certificate."],
+  [
+    "Open source",
+    "All source code is available on GitHub. What you see is what you get, there is no hidden funny business.",
+  ],
+  ["Open development", "Any bugs found are immediately visible for anyone to browse, no hidden flaws."],
+]
 const desktop = interfaces.find((page) => page.id === "docs/desktop")?.data.screenshots
 if (!video || !screenshot || !desktop)
   throw new Error("The homepage requires a plugin video, a Web UI screenshot and desktop screenshots")
@@ -25,12 +35,55 @@ if (!video || !screenshot || !desktop)
     <SiteHeader />
     <main id="main" class="landing-main">
       <div class="home-page">
-        <section class="mission" aria-label="Mission">
-          <p class="mission-line">Your files, your machines, one app</p>
-          <p>
-            Your own devices keep each other in sync, with no company in the middle. And Syncshell looks and works the
-            same wherever you open it.
-          </p>
+        <section class="section-block about-block" aria-labelledby="what-title">
+          <h2 id="what-title">What it is</h2>
+          <div>
+            <blockquote cite="https://syncthing.net/">
+              <a href="https://syncthing.net/">Syncthing</a> is a continuous file synchronization program. It synchronizes
+              files between two or more computers in real time, safely protected from prying eyes. Your data is your data
+              alone and you deserve to choose where it is stored, whether it is shared with some third party, and how it's
+              transmitted over the internet.
+            </blockquote>
+            <p>Syncshell provides best in class open source tooling around that synchronization engine:</p>
+            <ul>
+              <li>Interfaces: desktop (GUI), terminal, browser, Linux shell plugins and tray icons</li>
+              <li>Server integration: syncshell-server <span class="soon">coming soon</span></li>
+              <li>Safe agentic tooling: MCP server and friends <span class="soon">coming soon</span></li>
+            </ul>
+          </div>
+        </section>
+        <section class="section-block about-block" aria-labelledby="values-title">
+          <h2 id="values-title">Values</h2>
+          <div>
+            <p>Our values strongly align with the <a href="https://syncthing.net/">Syncthing project</a>:</p>
+            <dl>
+              {
+                values.map(([name, text]) => (
+                  <div>
+                    <dt>{name}</dt>
+                    <dd>{text}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </section>
+        <section class="section-block about-block" aria-labelledby="mission-title">
+          <h2 id="mission-title">Mission</h2>
+          <div>
+            <p>
+              We believe that tooling and interfaces must evolve continuously and change with the needs of the broader
+              community: power users, and people who don't spend all their time programming against an API. We seek to
+              provide additional quality of life tooling that
+            </p>
+            <ul>
+              <li>is easy to set up and use</li>
+              <li>looks polished</li>
+              <li>is fast and reliable</li>
+              <li>works cross platform</li>
+              <li>is built on UI primitives that others can build on top of</li>
+            </ul>
+          </div>
         </section>
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-content">
