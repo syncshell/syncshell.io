@@ -1,9 +1,7 @@
 ---
 title: Quickshell plugins
-description:
-  Syncthing activity and everyday folder controls in your desktop shell.
-summary:
-  Follow file activity, manage folders and devices, and open the Web UI from
+description: Syncthing activity and everyday folder controls in your desktop shell.
+summary: Follow file activity, manage folders and devices, and open the Web UI from
   your bar. For Quickshell desktops, and for Noctalia and Waybar.
 order: 1
 statusNote: Stable on Omarchy, in beta on the other shells.
@@ -25,8 +23,7 @@ videos:
   - src: /media/plugin/devices-2026-10.mp4
     poster: /media/plugin/devices-2026-10.webp
     title: Devices and sharing
-    description:
-      Pause a device, remove it and add it again by its ID, and share folders
+    description: Pause a device, remove it and add it again by its ID, and share folders
       with it.
     width: 1920
     height: 1200
@@ -36,25 +33,34 @@ videos:
     description: The panel and the Web UI follow the theme of the shell.
     width: 1920
     height: 1200
-videosFirst: true
 screenshots:
+  - src: /media/plugin/panel-2026-12-29.webp
+    alt: The panel of the plugin on the desktop, with a folder and its state
+    caption: The panel
+    width: 1920
+    height: 1200
   - src: /media/web/flavor-modern-dark-2026-12-29.png
     alt: The Syncshell Web UI in its own dark look
-    caption: "Web UI: modern"
+    caption: "Modern"
+    description: Our Web UI in its own look.
     width: 2176
     height: 1360
   - src: /media/web/flavor-tokyo-night-2026-12-29.png
     alt: The Syncshell Web UI in the colors of Tokyo Night
-    caption: "Web UI: your colors"
+    caption: "Your colors"
+    description: The same in the colors of your desktop.
     width: 2176
     height: 1360
   - src: /media/web/flavor-syncthing-2026-12-29.png
-    alt:
-      Syncthing's own Web UI with folders on the left and devices on the right
-    caption: "Web UI: Syncthing's own"
+    alt: Syncthing's own Web UI with folders on the left and devices on the right
+    caption: "Syncthing's own"
+    description: The original page.
     width: 2176
     height: 1360
 ---
+
+import DemoPictures from "../../../components/DemoPictures.astro"
+import DemoVideos from "../../../components/DemoVideos.astro"
 
 ## What it shows
 
@@ -65,6 +71,20 @@ screenshots:
 Each one uses the controls and colors of its shell, and all of them share one
 core, so a status means the same everywhere. On Waybar it is an icon with the
 status, without a panel.
+
+## Demo
+
+### Videos
+
+Four short ones, each about one thing.
+
+<DemoVideos />
+
+### The Web UI
+
+**Web UI** in the panel opens one of three pages, you choose which in the settings.
+
+<DemoPictures />
 
 ## Install
 

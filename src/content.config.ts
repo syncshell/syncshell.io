@@ -7,6 +7,7 @@ const screenshot = z.object({
   src: z.string(),
   alt: z.string(),
   caption: z.string(),
+  description: z.string().optional(),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
 })
@@ -24,10 +25,9 @@ const interfaceFields = z.object({
   statusNote: z.string().optional(),
   sourceUrl: z.url(),
   releaseUrl: z.url(),
-  screenshots: z.array(screenshot).optional(),
+  screenshots: z.array(screenshot),
   videos: z.array(video).optional(),
-  videosFirst: z.boolean().optional(),
-  flavors: z.object({ text: z.string(), images: z.array(screenshot) }).optional(),
+  flavors: z.array(screenshot).optional(),
 })
 const pageFields = interfaceFields.partial().extend({ order: z.undefined().optional() })
 

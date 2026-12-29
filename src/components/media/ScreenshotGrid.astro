@@ -3,21 +3,21 @@ import type { Screenshot as Image } from "../../content.config"
 import Screenshot from "./Screenshot.astro"
 interface Props {
   images: Image[]
+  /** Only the titles, for a glimpse. */
+  short?: boolean
 }
-const { images } = Astro.props
+const { images, short = false } = Astro.props
 ---
 
-<div
-  class:list={[
-    "demo-screenshot-grid",
-    { "is-six": images.length === 6, "is-threes": images.length === 3 || images.length === 9 },
-  ]}
->
+<div class:list={["demo-screenshot-grid", { "is-threes": images.length % 3 === 0, "is-five": images.length === 5 }]}>
   {
     images.map((image) => (
       <figure class="demo-figure">
         <Screenshot image={image} />
-        <figcaption>{image.caption}</figcaption>
+        <figcaption>
+          <span class="demo-caption-title">{image.caption}</span>
+          {!short && image.description && <span class="demo-caption-description">{image.description}</span>}
+        </figcaption>
       </figure>
     ))
   }

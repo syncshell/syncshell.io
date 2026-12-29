@@ -1,8 +1,7 @@
 ---
 title: Desktop (GUI)
 description: A small desktop application for working with Syncthing.
-summary:
-  Folders, devices, files and conflicts in a window of their own, with the state
+summary: Folders, devices, files and conflicts in a window of their own, with the state
   of every file.
 order: 4
 statusNote: For Linux, macOS, and Windows.
@@ -12,8 +11,7 @@ videos:
   - src: /media/desktop/demo-2026-12-29.mp4
     poster: /media/desktop/demo-2026-12-29.webp
     title: A look at the desktop app
-    description:
-      Files with their state, a download, a conflict copy, a new folder,
+    description: Files with their state, a download, a conflict copy, a new folder,
       settings, themes, and languages.
     width: 1920
     height: 1200
@@ -26,29 +24,37 @@ screenshots:
   - src: /media/desktop/folders-2026-12-29.png
     alt: List of folders and the details of one
     caption: Folders
+    description: All folders with their state, and the details of one.
     width: 1200
     height: 760
   - src: /media/desktop/devices-2026-12-29.png
     alt: List of devices and the folders shared with one
     caption: Devices
+    description: All devices, and the folders you share with one.
     width: 1200
     height: 760
   - src: /media/desktop/activity-light-2026-12-29.png
     alt: A running download and recent changes
     caption: Activity
+    description: A running download and the latest changes.
     width: 1184
     height: 751
   - src: /media/desktop/conflicts-light-2026-12-29.png
     alt: Two files that have conflict copies
     caption: Conflicts
+    description: Files that have conflict copies, in all folders.
     width: 1184
     height: 751
   - src: /media/desktop/notifications-light-2026-12-29.png
     alt: A device that wants to connect, an offered folder, and an error
     caption: Notifications
+    description: A device, a folder, and an error, each with its buttons.
     width: 1184
     height: 751
 ---
+
+import DemoPictures from "../../../components/DemoPictures.astro"
+import DemoVideos from "../../../components/DemoVideos.astro"
 
 ## What it shows
 
@@ -61,6 +67,18 @@ screenshots:
 
 The app talks to the Syncthing you already have. On Omarchy, its colors follow
 your theme. For everything else it opens the [Web UI](/docs/web/).
+
+## Demo
+
+### Screenshots
+
+One click opens a picture in full size. The app follows your desktop, so some are dark and some are light.
+
+<DemoPictures />
+
+### Video
+
+<DemoVideos />
 
 ## Install
 

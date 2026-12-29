@@ -125,6 +125,21 @@ body > .page .sl-markdown-content h3 {
     padding: 0.3rem 0.6rem 0.3rem calc(0.6rem + 2px);
     margin-top: 0.75rem;
   }
+  /* a tool with pages of its own looks like the other tools */
+  body > .page nav.sidebar ul ul summary {
+    margin-top: 0;
+    line-height: 1.4;
+  }
+  body > .page nav.sidebar ul ul summary .large {
+    color: var(--text-weak);
+    font-weight: 400;
+  }
+  body > .page nav.sidebar ul ul :is(summary:hover, details[open] > summary) .large {
+    color: var(--foreground);
+  }
+  body > .page nav.sidebar ul ul ul {
+    margin-left: 1rem;
+  }
   body > .page nav.sidebar .sidebar-note a {
     padding: 0;
     border: 0;

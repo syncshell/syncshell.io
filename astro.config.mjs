@@ -37,8 +37,22 @@ export default defineConfig({
           label: "Interfaces",
           items: [
             { label: "Quickshell plugins", slug: "docs/plugin" },
-            { label: "Web UI", slug: "docs/web" },
-            { label: "Terminal (TUI)", slug: "docs/tui" },
+            {
+              label: "Web UI",
+              collapsed: true,
+              items: [
+                { label: "Overview", slug: "docs/web" },
+                { label: "Comparison", slug: "docs/web/comparison" },
+              ],
+            },
+            {
+              label: "Terminal (TUI)",
+              collapsed: true,
+              items: [
+                { label: "Overview", slug: "docs/tui" },
+                { label: "Comparison", slug: "docs/tui/comparison" },
+              ],
+            },
             { label: "Desktop (GUI)", slug: "docs/desktop" },
           ],
         },

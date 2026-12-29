@@ -4,7 +4,16 @@ import { resolve } from "node:path"
 import { SITE } from "../src/config/site.mjs"
 
 const root = resolve("dist")
-const routes = ["/", "/docs/", "/docs/plugin/", "/docs/web/", "/docs/tui/", "/docs/desktop/"]
+const routes = [
+  "/",
+  "/docs/",
+  "/docs/plugin/",
+  "/docs/web/",
+  "/docs/web/comparison/",
+  "/docs/tui/",
+  "/docs/tui/comparison/",
+  "/docs/desktop/",
+]
 const htmlPath = (route) => resolve(root, "." + route, "index.html")
 async function exists(path) {
   try {

@@ -1,0 +1,6 @@
+---
+import ScreenshotGrid from "./media/ScreenshotGrid.astro"
+const { flavors = [] } = Astro.locals.starlightRoute.entry.data
+---
+
+<ScreenshotGrid images={flavors} />

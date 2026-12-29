@@ -8,32 +8,25 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.demo-screenshot-grid .demo-figure:first-child {
-  grid-column: 1 / -1;
-}
-
-/* six pictures: one large, two, three */
-.demo-screenshot-grid.is-six {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-.demo-screenshot-grid.is-six .demo-figure:nth-child(n + 2) {
-  grid-column: span 3;
-}
-.demo-screenshot-grid.is-six .demo-figure:nth-child(n + 4) {
-  grid-column: span 2;
-}
-
 /* three in a row, also on a phone, for looks to compare */
 .demo-screenshot-grid.is-threes {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.demo-screenshot-grid.is-threes .demo-figure:first-child {
-  grid-column: auto;
+
+/* two, then three */
+.demo-screenshot-grid.is-five {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.demo-screenshot-grid.is-five .demo-figure {
+  grid-column: span 2;
+}
+.demo-screenshot-grid.is-five .demo-figure:nth-child(-n + 2) {
+  grid-column: span 3;
 }
 
-/* on the start page three by two, it is only a glimpse there */
-.landing-main .demo-screenshot-grid.is-six .demo-figure:nth-child(n) {
-  grid-column: span 2;
+.sl-markdown-content .demo-first {
+  margin-top: 1.5rem;
+  border: 1px solid var(--border);
 }
 
 .demo-video-grid .demo-figure:only-child {
@@ -102,12 +95,12 @@
 
 @media (max-width: 48rem) {
   .demo-screenshot-grid,
-  .demo-screenshot-grid.is-six,
+  .demo-screenshot-grid.is-five,
   .demo-video-grid {
     grid-template-columns: 1fr;
   }
 
-  .demo-screenshot-grid.demo-screenshot-grid.demo-screenshot-grid .demo-figure:nth-child(n) {
+  .demo-screenshot-grid.is-five .demo-figure:nth-child(n) {
     grid-column: auto;
   }
 
@@ -115,6 +108,9 @@
     padding: 0.4rem;
     font-size: 0.55rem;
     letter-spacing: 0;
+  }
+  .demo-screenshot-grid.is-threes .demo-caption-description {
+    display: none;
   }
 }
 
