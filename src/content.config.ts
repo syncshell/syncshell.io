@@ -22,7 +22,7 @@ const interfaceFields = z.object({
   order: z.number().int(),
   summary: z.string(),
   statusNote: z.string().optional(),
-  sourceUrl: z.url().optional(),
+  sourceUrl: z.url(),
   releaseUrl: z.url(),
   screenshots: z.array(screenshot).optional(),
   videos: z.array(video).optional(),

@@ -118,8 +118,11 @@ body > .page .sl-markdown-content h3 {
   body > .page nav.sidebar a[aria-current="page"] {
     border-color: var(--foreground);
   }
+  body > .page nav.sidebar :is(.large, .sidebar-note a) {
+    font-size: 0.875rem;
+  }
   body > .page nav.sidebar summary {
-    padding: 0.3rem 0.6rem;
+    padding: 0.3rem 0.6rem 0.3rem calc(0.6rem + 2px);
     margin-top: 0.75rem;
   }
   body > .page nav.sidebar .sidebar-note a {
@@ -131,7 +134,6 @@ body > .page .sl-markdown-content h3 {
   body > .page nav.sidebar .sidebar-note {
     padding-inline-start: 0.7rem;
     margin-top: 0;
-    font-size: 0.8rem;
     white-space: nowrap;
   }
 }

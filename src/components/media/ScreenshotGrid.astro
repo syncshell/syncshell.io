@@ -7,7 +7,7 @@ interface Props {
 const { images } = Astro.props
 ---
 
-<div class:list={["demo-screenshot-grid", { "is-threes": images.length === 6 }]}>
+<div class:list={["demo-screenshot-grid", { "is-six": images.length === 6 }]}>
   {
     images.map((image) => (
       <figure class="demo-figure">

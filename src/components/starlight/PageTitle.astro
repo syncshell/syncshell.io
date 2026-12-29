@@ -1,8 +1,10 @@
 ---
 import DefaultPageTitle from "@astrojs/starlight/components/PageTitle.astro"
+import ProjectLinks from "../ProjectLinks.astro"
 
-const { description } = Astro.locals.starlightRoute.entry.data
+const { description, sourceUrl, releaseUrl } = Astro.locals.starlightRoute.entry.data
 ---
 
 <DefaultPageTitle />
 {description && <p class="docs-page-description">{description}</p>}
+{sourceUrl && releaseUrl && <ProjectLinks sourceUrl={sourceUrl} releaseUrl={releaseUrl} />}
