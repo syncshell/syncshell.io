@@ -45,12 +45,6 @@
 .sl-markdown-content h2 {
   scroll-margin-top: 6rem;
 }
-.sidebar-source {
-  display: block;
-  margin: 0.75rem 1.5rem 2rem;
-  color: var(--text);
-  font-size: 0.7rem;
-}
 .sidebar-note a {
   text-decoration: underline;
   text-underline-offset: 3px;
