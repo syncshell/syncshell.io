@@ -108,6 +108,18 @@ Then get the app with [mise](https://mise.jdx.dev), which Omarchy brings along:
 mise use -g github:syncshell/syncshell-gui
 ```
 
+Or by hand, for x86_64 or aarch64:
+
+```bash
+url=https://github.com/syncshell/syncshell-gui/releases/latest/download
+curl -fLO "$url/syncshell-gui-linux-$(uname -m)" -fLO "$url/SHA256SUMS"
+sha256sum --check --ignore-missing SHA256SUMS
+install -Dm755 "syncshell-gui-linux-$(uname -m)" ~/.local/bin/syncshell-gui
+```
+
+If you change from this single file to the `apt` package, remove
+`~/.local/bin/syncshell-gui`, or the old one keeps starting.
+
 **macOS**:
 
 ```bash
@@ -121,8 +133,6 @@ chmod +x syncshell-gui && ./syncshell-gui
 start it.
 
 It finds your Syncthing by itself. If none has ever run, it offers to start it.
-The [README](https://github.com/syncshell/syncshell-gui#install) also shows how
-to install the single file by hand.
 
 ## How to use it
 
@@ -152,7 +162,8 @@ Press `?` in the app for this list.
 The menu at the top left opens the settings of Syncthing and of the app, such as
 its language. The app keeps its own in `syncshell-gui/settings.json` in your
 configuration directory. On Omarchy, the colors follow the active theme.
-Elsewhere it is light or dark, like your desktop.
+Elsewhere it is light or dark, like your desktop. **Settings**, **General**,
+**Appearance** changes that.
 
 ### Bring your own TUI or Web UI
 
