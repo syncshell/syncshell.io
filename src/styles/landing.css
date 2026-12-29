@@ -108,6 +108,15 @@
   height: auto;
   border: 1px solid var(--border);
 }
+.press-cover figcaption {
+  margin-top: 0.4rem;
+  color: var(--text-weak);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.about-block .press-cover figcaption a {
+  color: inherit;
+}
 .about-block li::marker {
   color: var(--text-weak);
 }
