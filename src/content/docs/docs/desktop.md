@@ -33,21 +33,21 @@ screenshots:
     caption: Devices
     width: 1200
     height: 760
-  - src: /media/desktop/activity-2026-12-29.png
+  - src: /media/desktop/activity-light-2026-12-29.png
     alt: A running download and recent changes
     caption: Activity
-    width: 1200
-    height: 760
-  - src: /media/desktop/conflicts-2026-12-29.png
+    width: 1184
+    height: 751
+  - src: /media/desktop/conflicts-light-2026-12-29.png
     alt: Two files that have conflict copies
     caption: Conflicts
-    width: 1200
-    height: 760
-  - src: /media/desktop/notifications-2026-12-29.png
+    width: 1184
+    height: 751
+  - src: /media/desktop/notifications-light-2026-12-29.png
     alt: A device that wants to connect, an offered folder, and an error
     caption: Notifications
-    width: 1200
-    height: 760
+    width: 1184
+    height: 751
 ---
 
 ## What it shows
@@ -111,6 +111,11 @@ start, and macOS refuses it if you download it with a browser instead of `curl`.
 It finds your Syncthing by itself. If none has ever run, it offers to start it.
 The [README](https://github.com/syncshell/syncshell-gui#install) also shows how
 to install the single file by hand.
+||||||| 2c181df
+The app is a single file for Linux, macOS, or Windows. It needs an existing
+Syncthing on the same computer and, on Linux, WebKitGTK. The
+[README](https://github.com/syncshell/syncshell-gui#install) shows how to
+install and remove it.
 
 ## Bring your own TUI or Web UI
 
