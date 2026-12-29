@@ -1,8 +1,17 @@
 ---
+import mono from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url"
+import monoBold from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2?url"
 // The saved choice, otherwise what the system prefers. Runs before the first paint.
 ---
 
+{[mono, monoBold].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
 <script is:inline>
   document.documentElement.dataset.theme =
     localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+  // The logo moves on from page to page instead of starting again.
+  sessionStorage.logoStart ??= Date.now()
+  document.documentElement.style.setProperty(
+    "--sync-logo-delay",
+    `${2000 + Number(sessionStorage.logoStart) - Date.now()}ms`,
+  )
 </script>

@@ -11,12 +11,20 @@
   background: var(--background);
 }
 
+/* Drawn letters instead of text, so that no font loads and nothing flickers. */
 .brand {
   display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 0.13em;
-  font-size: 2.5rem;
+  flex: none;
+  align-items: flex-end;
+  gap: 0.6rem;
+  color: var(--foreground);
+  --brand-height: 1.85rem;
+  --sync-accent: var(--brand-blue);
+}
+.brand svg {
+  display: block;
+  height: var(--brand-height);
+  overflow: visible;
 }
 
 /* The line beside the name stands on the same line as its letters. */
@@ -27,34 +35,11 @@
   gap: 1.25rem;
 }
 
-/* The symbol is as tall as the letters: from the top of the l to the baseline. */
-.brand-symbol {
-  display: block;
-  width: 0.97em;
-  height: 0.97em;
-  flex: none;
-  color: var(--foreground);
-  --sync-accent: var(--brand-blue);
-}
-.brand-symbol svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.brand-wordmark {
-  align-self: baseline;
-  color: var(--foreground);
-  font: 600 1em/1 var(--font-mono);
-  letter-spacing: -0.07em;
-}
-.brand-wordmark span {
-  color: var(--brand-blue);
-}
 .brand-subtitle {
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.8rem;
+  line-height: 0;
   white-space: nowrap;
 }
 
@@ -161,7 +146,8 @@
   }
 
   .brand {
-    font-size: 1.5rem;
+    gap: 0.4rem;
+    --brand-height: 1.1rem;
   }
 
   .header-meta {

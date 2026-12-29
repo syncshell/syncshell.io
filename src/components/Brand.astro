@@ -1,8 +1,14 @@
 ---
 import logo from "../assets/sync-logo.svg?raw"
+import name from "../assets/wordmark.svg?raw"
+
+// Both cut to what is drawn, so that they are equally tall: from the top of the
+// l to the baseline. The y hangs below.
+const symbol = logo.replace('viewBox="0 0 64 64"', 'viewBox="7 7 50 50"')
+const wordmark = name
+  .replace(/<svg[^>]*>/, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.96 15.56 265.1 41.44" aria-hidden="true">')
+  .replaceAll("#f2eded", "currentColor")
+  .replaceAll("#0891d1", "var(--brand-blue)")
 ---
 
-<a class="brand" href="/" aria-label="Syncshell home">
-  <span class="brand-symbol" set:html={logo} />
-  <span class="brand-wordmark">Sync<span>shell</span></span>
-</a>
+<a class="brand" href="/" aria-label="Syncshell home"><Fragment set:html={symbol} /><Fragment set:html={wordmark} /></a>
