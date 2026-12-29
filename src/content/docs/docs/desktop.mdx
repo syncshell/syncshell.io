@@ -82,18 +82,33 @@ One click opens a picture in full size. The app follows your desktop, so some ar
 
 ## Install
 
-**Debian and Ubuntu**, from Debian 13 and Ubuntu 24.04 on:
+Everything is a single file from the
+[latest release](https://github.com/syncshell/syncshell-gui/releases/latest). It
+finds the Syncthing of your user by itself. If none has ever run, it offers to
+start it.
+
+### Debian and Ubuntu
+
+From Debian 13 and Ubuntu 24.04 on, also for Linux Mint 22. Updates come with
+those of the system:
 
 ```bash
 sudo mkdir -p /etc/apt/keyrings
 curl -fsSL https://syncshell.github.io/packages/syncshell.asc |
   sudo tee /etc/apt/keyrings/syncshell.asc > /dev/null
-echo "deb [signed-by=/etc/apt/keyrings/syncshell.asc] https://syncshell.github.io/packages/deb stable main" |
+printf '%s %s\n' \
+  "deb [signed-by=/etc/apt/keyrings/syncshell.asc]" \
+  "https://syncshell.github.io/packages/deb stable main" |
   sudo tee /etc/apt/sources.list.d/syncshell.list
 sudo apt update && sudo apt install syncshell-gui
 ```
 
-**Omarchy, Arch, Fedora, and openSUSE** need WebKitGTK first:
+If you installed the single file before, remove `~/.local/bin/syncshell-gui`, or
+the old one keeps starting.
+
+### Other Linux systems
+
+Install WebKitGTK first:
 
 ```bash
 omarchy pkg add webkitgtk-6.0            # Omarchy
@@ -102,13 +117,16 @@ sudo dnf install webkitgtk6.0            # Fedora
 sudo zypper install libwebkitgtk-6_0-4   # openSUSE
 ```
 
-Then get the app with [mise](https://mise.jdx.dev), which Omarchy brings along:
+Then get the program, for x86_64 or aarch64. With [mise](https://mise.jdx.dev),
+which Omarchy brings along, one command installs and one removes it. It offers a
+new release after 24 hours:
 
 ```bash
 mise use -g github:syncshell/syncshell-gui
+mise unuse -g github:syncshell/syncshell-gui
 ```
 
-Or by hand, for x86_64 or aarch64:
+Or by hand:
 
 ```bash
 url=https://github.com/syncshell/syncshell-gui/releases/latest/download
@@ -117,10 +135,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 install -Dm755 "syncshell-gui-linux-$(uname -m)" ~/.local/bin/syncshell-gui
 ```
 
-If you change from this single file to the `apt` package, remove
-`~/.local/bin/syncshell-gui`, or the old one keeps starting.
-
-**macOS**:
+### macOS
 
 ```bash
 url=https://github.com/syncshell/syncshell-gui/releases/latest/download
@@ -128,18 +143,33 @@ curl -fL "$url/syncshell-gui-macos-$(uname -m)" -o syncshell-gui
 chmod +x syncshell-gui && ./syncshell-gui
 ```
 
-**Windows**: download `syncshell-gui-windows-x86_64.exe` from the
-[latest release](https://github.com/syncshell/syncshell-gui/releases/latest) and
-start it.
+The program is not signed by Apple. Downloaded with a browser instead of `curl`,
+macOS refuses to open it at first.
 
-It finds your Syncthing by itself. If none has ever run, it offers to start it.
+### Windows
+
+Download `syncshell-gui-windows-x86_64.exe` from the release and start it. It is
+not signed either, so Windows warns before the first start.
+
+### Look around first
+
+`syncshell-gui -read-only` refuses every change to Syncthing. To remove the app,
+delete the file and the directory `syncshell-gui` in your configuration
+directory. Syncthing and your files stay as they are.
+
+Every release is started on Ubuntu, Debian, Fedora, Arch, openSUSE, macOS and
+Windows beside a real Syncthing. Only Linux on x86_64 is in daily use. To build
+it yourself, with Go, Node.js, GTK and WebKitGTK: `make wails`.
 
 ## How to use it
 
 Select a folder for its details. Its name or a double click leads to its files,
 and `Ctrl` with a click opens it in your file browser.
 
-It also works without a mouse, with arrows or with the keys of Neovim:
+### Keybindings
+
+The app can be used without a mouse, with arrows or with the keys of Neovim.
+Press `?` for this list.
 
 | Key                       | Action                                         |
 | ------------------------- | ---------------------------------------------- |
@@ -155,15 +185,23 @@ It also works without a mouse, with arrows or with the keys of Neovim:
 | `Ctrl+B`                  | hide or show the sidebar                       |
 | `Ctrl` with `+`, `-`, `0` | everything larger, smaller, as usual           |
 
-Press `?` in the app for this list.
-
 ## Settings
 
-The menu at the top left opens the settings of Syncthing and of the app, such as
-its language. The app keeps its own in `syncshell-gui/settings.json` in your
-configuration directory. On Omarchy, the colors follow the active theme.
-Elsewhere it is light or dark, like your desktop. **Settings**, **General**,
-**Appearance** changes that.
+The menu at the top left opens the settings of Syncthing. The tabs **Web UI**
+and **TUI** are for what the app opens, see below. The app keeps its own
+settings in `syncshell-gui/settings.json` in your configuration directory.
+
+The app is light or dark like your desktop, and on Omarchy it takes the colors
+of the active theme. To choose one yourself, open **Settings**, **General**,
+**Appearance**.
+
+The app speaks the language of your system, and **Settings**, **General** has all
+of them: Arabic, Belarusian, Bengali, Chinese (simplified and traditional),
+English, French, German, Hindi, Indonesian, Italian, Portuguese (Brazil),
+Russian, Spanish, Turkish, Ukrainian and Urdu. Most are translated by a machine,
+with the terms of Syncthing's own translations. If something is wrong,
+[tell us](https://github.com/syncshell/syncshell-gui/issues) or correct it in
+`wails/frontend/src/languages`.
 
 ### Bring your own TUI or Web UI
 
@@ -212,12 +250,5 @@ directory. Syncthing and your files are not touched.
 The app is not signed by Apple or Microsoft. Windows warns before the first
 start, and macOS refuses it if you download it with a browser instead of `curl`.
 
-It speaks 17 languages, most of them translated by a machine with the terms of
-Syncthing's own translations. If something is wrong,
-[tell us](https://github.com/syncshell/syncshell-gui/issues).
-
-Every release is started on Ubuntu, Debian, Fedora, Arch, openSUSE, macOS, and
-Windows beside a real Syncthing. Only Linux on x86_64 is in daily use.
-
-`syncshell-gui -read-only` starts it without the right
+It speaks 17 languages. `syncshell-gui -read-only` starts it without the right
 to change anything, to look around first.

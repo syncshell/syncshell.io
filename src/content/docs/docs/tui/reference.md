@@ -1,11 +1,11 @@
 ---
 title: Terminal (TUI), keys and options
-description: Every key, every option, and what the dots mean.
+description: Every key and every option.
 sourceUrl: https://github.com/syncshell/syncshell-tui
 releaseUrl: https://github.com/syncshell/syncshell-tui/releases
 ---
 
-## Keys
+## Keybindings
 
 Press `?` for this list. The mouse works, too.
 
@@ -58,28 +58,3 @@ chmod 600 ~/.config/syncthing-api-key
 syncshell-tui -endpoint https://host.example:8384 \
   -api-key-file ~/.config/syncthing-api-key
 ```
-
-## What the dots mean
-
-The **Files** view shows every file with its state: what is on this device, as a
-full, partly filled or empty dot, and in green, yellow or red whether that is
-the latest version. A directory shows the worst of what is in it, so the way
-down leads to the file. The details compare the version on this device with the
-latest one, and say who can send it.
-
-The states are as of Syncthing's last scan. If Syncthing runs on another
-computer, the tree shows what it knows of the files, and cannot open them.
-
-## Safe with your data
-
-- Removing, overriding, reverting and restoring versions ask first and name what
-  will change
-- Saving a form sends only changed fields and never overwrites edits made
-  elsewhere
-- Restoring a conflict file never overwrites an existing file
-- Keeping one version of a conflict asks first and moves the others to the trash
-- Removing a folder removes it from Syncthing; your files stay
-
-[The tests](https://github.com/syncshell/syncshell-tui/blob/main/verification/README.md)
-describe the rules behind this and how they are checked, also with real
-Syncthings.

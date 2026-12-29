@@ -152,3 +152,8 @@ body > .page .sl-markdown-content h3 {
     white-space: nowrap;
   }
 }
+
+/* a key such as Ctrl-Left stays on one line */
+.sl-markdown-content td:first-child code {
+  white-space: nowrap;
+}

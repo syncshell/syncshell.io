@@ -109,9 +109,6 @@ installations are detected. The
 [README](https://github.com/syncshell/syncshell#readme) has the details, also
 for aarch64 and Apple Silicon.
 
-If UFW is enabled, run `sudo ufw allow syncthing`, so that your
-[devices find each other](https://docs.syncthing.net/users/firewall.html#uncomplicated-firewall-ufw).
-
 **The shells in beta**: install the plugin by hand from the
 [source](https://github.com/syncshell/syncshell/tree/main/hosts). Every folder
 there has its own guide.
@@ -132,7 +129,7 @@ The switch at the top starts and stops Syncthing if it runs as your own user
 service. If something else starts it, the panel works all the same, only without
 the switch.
 
-### Folders and devices
+### Manage folders and devices from the panel
 
 - The **link/unlink icon** resumes or pauses a folder without changing its path
   or sharing.
@@ -152,7 +149,7 @@ options, use the Web UI. See Syncthing's
 [folder guide](https://docs.syncthing.net/intro/gui.html) for more on setting up
 shared folders.
 
-### Colors of the file activity
+### File activity
 
 The plugin reports only state exposed by Syncthing:
 
@@ -172,17 +169,26 @@ those of your theme, and what **Web UI** opens: Syncthing's own page, ours
 (called `modern`), or ours in the colors of your desktop. There are
 [more flavors](/docs/web/comparison/#flavors).
 
-On Omarchy the settings are a file,
-`~/.config/omarchy/ilyazar.syncthing/settings.toml`. If you save a mistake, it
-tells you and keeps the last settings that worked.
+### Settings on Omarchy
 
-| Setting              | Values                                          |
-| -------------------- | ----------------------------------------------- |
-| `style.icon_style`   | `themed` like the bar, `branded` like Syncthing |
-| `style.web_ui_theme` | `omarchy` (your colors), `modern`, `default`    |
+Settings opens `~/.config/omarchy/ilyazar.syncthing/settings.toml` in your
+editor. Saves are validated; invalid edits show an error and leave the session's
+last valid settings active.
 
-If your settings file is from an old version, the plugin offers **Auto-port**. It
-shows the changes first and keeps a copy of the old file next to the new one.
+Older settings offer **Auto-port**, **Manual port** and **Cancel**. Auto-port
+previews the migration to schema `2`, preserves valid preferences and comments,
+and keeps an exact backup beside the original. Unrecognized or invalid settings
+need manual correction.
+
+- `style.icon_style = "themed"` follows the bar foreground. Use `"branded"` for
+  the classic Syncthing icon.
+- `style.web_ui_theme = "default"` uses Syncthing's own Web UI.
+- `style.web_ui_theme = "modern"` uses the bundled Syncshell Web UI.
+- `style.web_ui_theme = "omarchy"` applies the Omarchy palette to that same UI.
+  This is the default.
+
+Omarchy theme changes apply live. Reload the page when switching Web UI
+profiles; `modern` keeps its own appearance.
 
 ## Update or remove
 
