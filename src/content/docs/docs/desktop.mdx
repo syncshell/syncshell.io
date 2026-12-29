@@ -1,0 +1,254 @@
+---
+title: Desktop (GUI)
+description: A small desktop application for working with Syncthing.
+summary: Folders, devices, files and conflicts in a window of their own, with the state
+  of every file.
+order: 4
+statusNote: For Linux, macOS, and Windows.
+sourceUrl: https://github.com/syncshell/syncshell-gui
+releaseUrl: https://github.com/syncshell/syncshell-gui/releases
+videos:
+  - src: /media/desktop/demo-2026-12-29.mp4
+    poster: /media/desktop/demo-2026-12-29.webp
+    title: A look at the desktop app
+    description: Files with their state, a download, a conflict copy, a new folder,
+      settings, themes, and languages.
+    width: 1920
+    height: 1200
+screenshots:
+  - src: /media/desktop/file-tree-2026-12-29.png
+    alt: File tree with the local and the global version of a file
+    caption: File Tree
+    width: 1200
+    height: 760
+  - src: /media/desktop/folders-2026-12-29.png
+    alt: List of folders and the details of one
+    caption: Folders
+    description: All folders with their state, and the details of one.
+    width: 1200
+    height: 760
+  - src: /media/desktop/devices-2026-12-29.png
+    alt: List of devices and the folders shared with one
+    caption: Devices
+    description: All devices, and the folders you share with one.
+    width: 1200
+    height: 760
+  - src: /media/desktop/activity-light-2026-12-29.png
+    alt: A running download and recent changes
+    caption: Activity
+    description: A running download and the latest changes.
+    width: 1184
+    height: 751
+  - src: /media/desktop/conflicts-light-2026-12-29.png
+    alt: Two files that have conflict copies
+    caption: Conflicts
+    description: Files that have conflict copies, in all folders.
+    width: 1184
+    height: 751
+  - src: /media/desktop/notifications-light-2026-12-29.png
+    alt: A device that wants to connect, an offered folder, and an error
+    caption: Notifications
+    description: A device, a folder, and an error, each with its buttons.
+    width: 1184
+    height: 751
+---
+
+import DemoPictures from "../../../components/DemoPictures.astro"
+import DemoVideos from "../../../components/DemoVideos.astro"
+
+## What it shows
+
+- **File Tree:** what is in sync, down to the single file. Hover over a dot to
+  read what it means.
+- **Folders and devices:** add, share, pause, and remove them.
+- **Activity:** running downloads and the latest changes.
+- **Conflicts:** conflict copies in all folders.
+- **Notifications:** devices that want to connect, offered folders, and errors.
+
+The app talks to the Syncthing you already have. On Omarchy, its colors follow
+your theme. For everything else it opens the [Web UI](/docs/web/).
+
+## Demo
+
+### Screenshots
+
+One click opens a picture in full size. The app follows your desktop, so some are dark and some are light.
+
+<DemoPictures />
+
+### Video
+
+<DemoVideos />
+
+## Install
+
+Everything is a single file from the
+[latest release](https://github.com/syncshell/syncshell-gui/releases/latest). It
+finds the Syncthing of your user by itself. If none has ever run, it offers to
+start it.
+
+### Debian and Ubuntu
+
+From Debian 13 and Ubuntu 24.04 on, also for Linux Mint 22. Updates come with
+those of the system:
+
+```bash
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://syncshell.github.io/packages/syncshell.asc |
+  sudo tee /etc/apt/keyrings/syncshell.asc > /dev/null
+printf '%s %s\n' \
+  "deb [signed-by=/etc/apt/keyrings/syncshell.asc]" \
+  "https://syncshell.github.io/packages/deb stable main" |
+  sudo tee /etc/apt/sources.list.d/syncshell.list
+sudo apt update && sudo apt install syncshell-gui
+```
+
+If you installed the single file before, remove `~/.local/bin/syncshell-gui`, or
+the old one keeps starting.
+
+### Other Linux systems
+
+Install WebKitGTK first:
+
+```bash
+omarchy pkg add webkitgtk-6.0            # Omarchy
+sudo pacman -S webkitgtk-6.0             # Arch
+sudo dnf install webkitgtk6.0            # Fedora
+sudo zypper install libwebkitgtk-6_0-4   # openSUSE
+```
+
+Then get the program, for x86_64 or aarch64. With [mise](https://mise.jdx.dev),
+which Omarchy brings along, one command installs and one removes it. It offers a
+new release after 24 hours:
+
+```bash
+mise use -g github:syncshell/syncshell-gui
+mise unuse -g github:syncshell/syncshell-gui
+```
+
+Or by hand:
+
+```bash
+url=https://github.com/syncshell/syncshell-gui/releases/latest/download
+curl -fLO "$url/syncshell-gui-linux-$(uname -m)" -fLO "$url/SHA256SUMS"
+sha256sum --check --ignore-missing SHA256SUMS
+install -Dm755 "syncshell-gui-linux-$(uname -m)" ~/.local/bin/syncshell-gui
+```
+
+### macOS
+
+```bash
+url=https://github.com/syncshell/syncshell-gui/releases/latest/download
+curl -fL "$url/syncshell-gui-macos-$(uname -m)" -o syncshell-gui
+chmod +x syncshell-gui && ./syncshell-gui
+```
+
+The program is not signed by Apple. Downloaded with a browser instead of `curl`,
+macOS refuses to open it at first.
+
+### Windows
+
+Download `syncshell-gui-windows-x86_64.exe` from the release and start it. It is
+not signed either, so Windows warns before the first start.
+
+### Look around first
+
+`syncshell-gui -read-only` refuses every change to Syncthing. To remove the app,
+delete the file and the directory `syncshell-gui` in your configuration
+directory. Syncthing and your files stay as they are.
+
+Every release is started on Ubuntu, Debian, Fedora, Arch, openSUSE, macOS and
+Windows beside a real Syncthing. Only Linux on x86_64 is in daily use. To build
+it yourself, with Go, Node.js, GTK and WebKitGTK: `make wails`.
+
+## How to use it
+
+Select a folder for its details. Its name or a double click leads to its files,
+and `Ctrl` with a click opens it in your file browser.
+
+### Keybindings
+
+The app can be used without a mouse, with arrows or with the keys of Neovim.
+Press `?` for this list.
+
+| Key                       | Action                                         |
+| ------------------------- | ---------------------------------------------- |
+| `h` `j` `k` `l`           | move in lists and between parts of the window  |
+| `gg`, `G`                 | first, last                                    |
+| `Ctrl+D`, `Ctrl+U`        | further down, up                               |
+| `Return`                  | open, with `Ctrl` in the file browser          |
+| `/`, `Escape`             | search on this page, leave the search          |
+| `Ctrl+K`                  | search files, folders and devices              |
+| `gt`, `gT`                | next, previous page. Also `Ctrl+1` to `Ctrl+6` |
+| `Ctrl+O`, `Ctrl+I`        | back, forward. Also `Alt` with left, right     |
+| `Shift` with `j`, `k`     | take several folders or devices                |
+| `Ctrl+B`                  | hide or show the sidebar                       |
+| `Ctrl` with `+`, `-`, `0` | everything larger, smaller, as usual           |
+
+## Settings
+
+The menu at the top left opens the settings of Syncthing. The tabs **Web UI**
+and **TUI** are for what the app opens, see below. The app keeps its own
+settings in `syncshell-gui/settings.json` in your configuration directory.
+
+The app is light or dark like your desktop, and on Omarchy it takes the colors
+of the active theme. To choose one yourself, open **Settings**, **General**,
+**Appearance**.
+
+The app speaks the language of your system, and **Settings**, **General** has all
+of them: Arabic, Belarusian, Bengali, Chinese (simplified and traditional),
+English, French, German, Hindi, Indonesian, Italian, Portuguese (Brazil),
+Russian, Spanish, Turkish, Ukrainian and Urdu. Most are translated by a machine,
+with the terms of Syncthing's own translations. If something is wrong,
+[tell us](https://github.com/syncshell/syncshell-gui/issues) or correct it in
+`wails/frontend/src/languages`.
+
+### Bring your own TUI or Web UI
+
+**Open TUI** and **Open Web UI** are not tied to Syncshell. Choose what they
+open in the settings.
+
+- **Any TUI:** enter a command or the path of a program, with arguments if you
+  like, for example [stui](https://github.com/corcoran/stui) or
+  [syncthingtui](https://github.com/Evidlo/syncthingtui) instead of
+  [Syncshell TUI](https://github.com/syncshell/syncshell-tui). The app checks
+  that the program is there before it saves.
+- **Any Web UI that Syncthing serves:** the app lists what your Syncthing knows,
+  the classic one and all others. Syncthing calls them themes, but each one can
+  be a [completely different GUI](https://docs.syncthing.net/users/faq.html).
+- **Any other Web UI:** enter its address.
+
+If you make your own Web UI for Syncthing, put it into a directory of its own in
+Syncthing's GUI override directory, with an `index.html`, and restart Syncthing:
+
+```text
+$ syncthing --paths
+GUI override directory:
+        ~/.local/state/syncthing/gui
+
+~/.local/state/syncthing/gui/my-web-ui/index.html
+```
+
+Then `my-web-ui` is in the list. It talks to the same
+[REST API](https://docs.syncthing.net/dev/rest.html) as all the others.
+
+## Update or remove
+
+On Debian and Ubuntu, `apt` keeps it up to date and removes it. With mise:
+
+```bash
+mise upgrade github:syncshell/syncshell-gui
+mise unuse -g github:syncshell/syncshell-gui
+```
+
+On macOS and Windows, download the new version over the old one. To remove the
+app, delete the file and the directory `syncshell-gui` in your configuration
+directory. Syncthing and your files are not touched.
+
+## Good to know
+
+The app is not signed by Apple or Microsoft. Windows warns before the first
+start, and macOS refuses it if you download it with a browser instead of `curl`.
+
+It speaks 17 languages. `syncshell-gui -read-only` starts it without the right
+to change anything, to look around first.

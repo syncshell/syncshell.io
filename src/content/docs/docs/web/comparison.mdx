@@ -1,0 +1,92 @@
+---
+title: Web UI, comparison
+description: What is different from the Web UI that comes with Syncthing.
+sourceUrl: https://github.com/syncshell/syncshell-webui
+releaseUrl: https://github.com/syncshell/syncshell-webui/releases
+flavors:
+  - src: /media/web/flavor-modern-light-2026-12-29.png
+    alt: The Syncshell Web UI in its own light look
+    caption: "Modern, light"
+    width: 2176
+    height: 1360
+  - src: /media/web/flavor-modern-dark-2026-12-29.png
+    alt: The Syncshell Web UI in its own dark look
+    caption: "Modern, dark"
+    width: 2176
+    height: 1360
+  - src: /media/web/flavor-syncthing-2026-12-29.png
+    alt: Syncthing's own Web UI with folders on the left and devices on the right
+    caption: "Syncthing's own"
+    width: 2176
+    height: 1360
+  - src: /media/web/flavor-nord-2026-12-29.png
+    alt: The Syncshell Web UI in the colors of Nord
+    caption: "Nord"
+    width: 2176
+    height: 1360
+  - src: /media/web/flavor-tokyo-night-2026-12-29.png
+    alt: The Syncshell Web UI in the colors of Tokyo Night
+    caption: "Tokyo Night"
+    width: 2176
+    height: 1360
+  - src: /media/web/flavor-gruvbox-2026-12-29.png
+    alt: The Syncshell Web UI in the colors of Gruvbox
+    caption: "Gruvbox"
+    width: 2176
+    height: 1360
+  - src: /media/web/flavor-catppuccin-latte-2026-12-29.png
+    alt: The Syncshell Web UI in the colors of Catppuccin Latte
+    caption: "Catppuccin Latte"
+    width: 2176
+    height: 1360
+  - src: /media/web/flavor-rose-pine-2026-12-29.png
+    alt: The Syncshell Web UI in the colors of Rose Pine
+    caption: "Rose Pine"
+    width: 2176
+    height: 1360
+  - src: /media/web/flavor-flexoki-light-2026-12-29.png
+    alt: The Syncshell Web UI in the colors of Flexoki Light
+    caption: "Flexoki Light"
+    width: 2176
+    height: 1360
+---
+
+import Flavors from "../../../../components/Flavors.astro"
+
+Both use the same API of Syncthing. What is different in ours:
+
+- **Clearer layout:** files and folders sit side by side on wide screens and
+  stack on smaller ones. Current activity stays visible; configuration and
+  details fold away.
+- **Every file with its state:** Syncthing's own page shows the state of whole
+  folders, ours goes down to the single file.
+- **Resolve sync conflicts (beta):** a tab lists the conflict files of all
+  folders. **Autoresolve** gives a conflict copy its original name back if that
+  name is free, and never overwrites a file.
+- **Notifications:** a tab of their own instead of boxes above everything. Its
+  dot has the color of the most urgent message and goes when all are answered.
+- **Smaller frontend:** the small [Preact](https://github.com/preactjs/preact)
+  replaces [AngularJS, whose support ended in 2022](https://angularjs.org/), and
+  most of the old JavaScript libraries are gone.
+
+## Flavors
+
+One Web UI in many looks. It has its own, called `modern`, in light and dark.
+Opened through the [plugin](/docs/plugin/), it also takes the colors of your
+desktop. The third picture is Syncthing's own page for comparison.
+
+<Flavors />
+
+## Size
+
+Version 0.1.9 next to the Web UI of
+[Syncthing v2.1.3](https://github.com/syncthing/syncthing/releases/tag/v2.1.3):
+
+| Measure               | Syncthing | Syncshell | Less |
+| --------------------- | --------- | --------- | ---- |
+| Lines, with libraries | 53,096    | 19,942    | 62%  |
+| HTML, CSS, JavaScript | 2.79 MB   | 0.51 MB   | 82%  |
+| Everything together   | 6.58 MB   | 2.12 MB   | 68%  |
+
+Lines are counted without blanks, comments and translations, sizes are
+uncompressed. Everything together includes translations, fonts and images.

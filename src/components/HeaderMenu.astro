@@ -1,0 +1,29 @@
+---
+// The same on the start page and in the docs, only the first link changes.
+import { Icon } from "@astrojs/starlight/components"
+import HouseIcon from "./HouseIcon.astro"
+import ThemeSwitch from "./ThemeSwitch.astro"
+import { SITE } from "../config/site.mjs"
+interface Props {
+  to: "home" | "docs"
+}
+const { to } = Astro.props
+---
+
+<nav class="header-meta" aria-label="Primary navigation">
+  {
+    to === "docs" ? (
+      <a href="/docs/">
+        <Icon name="open-book" size="1.15rem" />
+        <span>Docs</span>
+      </a>
+    ) : (
+      <a href="/">
+        <HouseIcon size="1.15rem" />
+        <span>Home</span>
+      </a>
+    )
+  }
+  <a href={SITE.source}><Icon name="github" size="1.15rem" /><span>GitHub</span></a>
+  <ThemeSwitch />
+</nav>

@@ -27,7 +27,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url)
 
-    if (url.hostname === "syncshell.ai") {
+    if (["syncshell.ai", "www.syncshell.io"].includes(url.hostname)) {
       url.protocol = "https:"
       url.hostname = "syncshell.io"
       url.port = ""

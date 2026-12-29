@@ -1,0 +1,18 @@
+---
+import Video from "./media/Video.astro"
+const { videos = [] } = Astro.locals.starlightRoute.entry.data
+---
+
+<div class="demo-video-grid">
+  {
+    videos.map((video) => (
+      <figure class="demo-figure">
+        <Video video={video} />
+        <figcaption>
+          <span class="demo-caption-title">{video.title}</span>
+          <span class="demo-caption-description">{video.description}</span>
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>

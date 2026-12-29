@@ -5,8 +5,11 @@ import Screenshot from "../components/media/Screenshot.astro"
 import ScreenshotGrid from "../components/media/ScreenshotGrid.astro"
 import Video from "../components/media/Video.astro"
 import SiteHeader from "../components/SiteHeader.astro"
+import PageNav from "../components/PageNav.astro"
 import SiteFooter from "../components/SiteFooter.astro"
+import { SITE } from "../config/site.mjs"
 import BaseLayout from "../layouts/BaseLayout.astro"
+import { latestVersion } from "../config/releases.mjs"
 type InterfacePage = CollectionEntry<"docs"> & { data: InterfaceData }
 const docs = await getCollection("docs")
 const interfaces = docs
@@ -14,26 +17,91 @@ const interfaces = docs
   .sort((a, b) => a.data.order - b.data.order)
 const video = interfaces.find((page) => page.id === "docs/plugin")?.data.videos?.[0]
 const screenshot = interfaces.find((page) => page.id === "docs/web")?.data.screenshots?.[0]
+const values = [
+  ["Private", "None of your data is ever stored anywhere else other than on your computers."],
+  ["Encrypted", "All communication is secured using TLS."],
+  ["Authenticated", "Every device is identified by a strong cryptographic certificate."],
+  [
+    "Open source",
+    "All source code is available on GitHub. What you see is what you get, there is no hidden funny business.",
+  ],
+  ["Open development", "Any bugs found are immediately visible for anyone to browse, no hidden flaws."],
+]
 const desktop = interfaces.find((page) => page.id === "docs/desktop")?.data.screenshots
 if (!video || !screenshot || !desktop)
   throw new Error("The homepage requires a plugin video, a Web UI screenshot and desktop screenshots")
-const availability = {
-  Available: "Available",
-  Beta: "In beta",
-  Planned: "Planned",
-}
 ---
 
 <BaseLayout>
   <div class="site-shell landing-shell">
     <SiteHeader />
+    <PageNav
+      items={[
+        ["Mission and values", "mission-and-values"],
+        ["Best in class UI", "best-in-class-ui"],
+        ["Choose your interface", "choose-your-interface"],
+        ["Media coverage", "media-coverage"],
+      ]}
+    />
     <main id="main" class="landing-main">
       <div class="home-page">
-        <section class="hero" aria-labelledby="hero-title">
+        <section class="section-block about-block" id="mission-and-values" aria-labelledby="what-title">
+          <h2 id="what-title">What</h2>
+          <div>
+            <blockquote cite="https://syncthing.net/">
+              <a href="https://syncthing.net/">Syncthing</a> is a continuous file synchronization program. It synchronizes
+              files between two or more computers in real time, safely protected from prying eyes. Your data is your data
+              alone and you deserve to choose where it is stored, whether it is shared with some third party, and how it's
+              transmitted over the internet.
+            </blockquote>
+            <p>
+              <a href={SITE.source}>Syncshell</a> provides best in class open source tooling around that synchronization engine:
+            </p>
+            <ul>
+              <li>Interfaces: desktop (GUI), terminal, browser, Linux shell plugins and tray icons</li>
+              <li>Server integration: syncshell-server <span class="soon">coming soon</span></li>
+              <li>Safe agentic tooling: MCP server and friends <span class="soon">coming soon</span></li>
+            </ul>
+          </div>
+        </section>
+        <section class="section-block about-block" aria-labelledby="values-title">
+          <h2 id="values-title">Values</h2>
+          <div>
+            <p>Our values strongly align with the <a href="https://syncthing.net/">Syncthing project</a>:</p>
+            <dl>
+              {
+                values.map(([name, text]) => (
+                  <div>
+                    <dt>{name}</dt>
+                    <dd>{text}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </section>
+        <section class="section-block about-block" aria-labelledby="mission-title">
+          <h2 id="mission-title">Mission</h2>
+          <div>
+            <p>
+              We believe that tooling and interfaces must evolve continuously and change with the needs of the broader
+              community: power users, and people who don't spend all their time programming against an API. We seek to
+              provide additional quality of life tooling that
+            </p>
+            <ul>
+              <li>is easy to set up and use</li>
+              <li>looks polished</li>
+              <li>is fast and reliable</li>
+              <li>works cross platform</li>
+              <li>is built on UI primitives that others can build on top of</li>
+            </ul>
+          </div>
+        </section>
+        <section class="hero" id="best-in-class-ui" aria-labelledby="hero-title">
           <div class="hero-content">
-            <h1 class="landing-heading" id="hero-title">Syncthing where you work.</h1>
+            <h1 class="landing-heading" id="hero-title">Best in class interfaces for Syncthing</h1>
             <p class="hero-description">
-              Syncshell brings Syncthing controls to your desktop shell and your browser.<br class="desktop-break" />
+              Syncshell brings Syncthing controls to your desktop shell and your browser. <br class="desktop-break" />
               If you live in a terminal, there is a TUI. If you hate TUIs, there is a GUI :)
             </p>
             <a class="hero-link" href="/docs/">Explore the project <span aria-hidden="true">&#8599;</span></a>
@@ -68,19 +136,16 @@ const availability = {
             <h2 id="desktop-title"><a href="/docs/desktop/">Desktop app</a></h2>
             <span class="section-note">For Linux, macOS and Windows</span>
           </div>
-          <ScreenshotGrid images={desktop} />
+          <ScreenshotGrid images={desktop} short />
         </section>
-        <section class="section-block" aria-labelledby="interfaces-title">
+        <section class="section-block" id="choose-your-interface" aria-labelledby="interfaces-title">
           <div class="section-heading">
             <h2 id="interfaces-title">Choose your interface</h2>
           </div>
           <div class="interface-grid">
             {
               interfaces.map((page) => (
-                <a
-                  class:list={["interface-card", { "is-planned": page.data.availability === "Planned" }]}
-                  href={`/${page.id}/`}
-                >
+                <a class="interface-card" href={`/${page.id}/`}>
                   <div class="interface-card-heading">
                     <h3>{page.data.title}</h3>
                     <span class="card-direction" aria-hidden="true">
@@ -88,12 +153,75 @@ const availability = {
                     </span>
                   </div>
                   <p>{page.data.summary}</p>
-                  <span class:list={["card-status", { "status-planned": page.data.availability === "Planned" }]}>
-                    {availability[page.data.availability]}
-                  </span>
+                  <span class="card-version">{latestVersion(page.data.releaseUrl)}</span>
                 </a>
               ))
             }
+          </div>
+        </section>
+        <section class="section-block about-block" id="media-coverage" aria-labelledby="media-title">
+          <h2 id="media-title">Media</h2>
+          <div class="press">
+            <div class="press-row">
+              <p>
+                <a href="https://linuxunplugged.com/">LINUX Unplugged</a>, a weekly podcast about Linux, keeps coming
+                back to Syncthing, and in August 2026 Syncshell made it onto the show. Two episodes worth hearing:
+              </p>
+              <a class="press-cover" href="https://linuxunplugged.com/">
+                <img
+                  src="/media/press/linux-unplugged-2026-12.webp"
+                  alt="Cover of the podcast LINUX Unplugged"
+                  width="360"
+                  height="360"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+            <div class="press-row">
+              <div>
+                <h3><a href="https://linuxunplugged.com/682">682: Oops! All Shells!</a></h3>
+                <p>
+                  How Quickshell lets you build your own desktop out of small parts. Chris Fisher finds Syncshell among
+                  the Omarchy plugins (<a href="https://linuxunplugged.com/682?t=1085">from 18:05</a>). Also a tip from
+                  a listener: let all your devices sync with one that is always on, and you get fewer conflicts (<a
+                    href="https://linuxunplugged.com/682?t=2627">from 43:47</a
+                  >).
+                </p>
+              </div>
+              <a class="press-video" href="https://www.youtube.com/watch?v=NEPholqm5M4">
+                <img
+                  src="/media/press/linux-unplugged-682.webp"
+                  alt="Episode 682 on YouTube: Quickshell rising"
+                  width="480"
+                  height="270"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+            <div class="press-row">
+              <div>
+                <h3><a href="https://linuxunplugged.com/681">681: Ain't Nothing But a Syncthing</a></h3>
+                <p>
+                  Not about us, but worth hearing if you want to leave Dropbox. Chris moves to Syncthing and tells what
+                  is different: there is no account, your devices know each other by their keys, and you can see which
+                  device has which file (<a href="https://linuxunplugged.com/681?t=2026">from 33:46</a>).
+                </p>
+              </div>
+              <a class="press-video" href="https://www.youtube.com/watch?v=PzMjD2CQnDc">
+                <img
+                  src="/media/press/linux-unplugged-681.webp"
+                  alt="Episode 681 on YouTube: Syncthing saves the day"
+                  width="480"
+                  height="270"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+            <p class="press-credit">
+              Pictures: <a href="https://www.jupiterbroadcasting.com/">Jupiter Broadcasting</a>,{" "}<a
+                href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a
+              >
+            </p>
           </div>
         </section>
       </div>

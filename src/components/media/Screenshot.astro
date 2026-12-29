@@ -7,5 +7,5 @@ const { image } = Astro.props
 ---
 
 <a class="demo-image-frame" href={image.src} aria-label={`Enlarge: ${image.alt}`}>
-  <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+  <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="sync" />
 </a>
