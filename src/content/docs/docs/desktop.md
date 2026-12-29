@@ -111,11 +111,6 @@ start, and macOS refuses it if you download it with a browser instead of `curl`.
 It finds your Syncthing by itself. If none has ever run, it offers to start it.
 The [README](https://github.com/syncshell/syncshell-gui#install) also shows how
 to install the single file by hand.
-||||||| 2c181df
-The app is a single file for Linux, macOS, or Windows. It needs an existing
-Syncthing on the same computer and, on Linux, WebKitGTK. The
-[README](https://github.com/syncshell/syncshell-gui#install) shows how to
-install and remove it.
 
 ## Bring your own TUI or Web UI
 
