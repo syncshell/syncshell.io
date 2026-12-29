@@ -11,6 +11,7 @@ const routes = [
   "/docs/web/",
   "/docs/web/comparison/",
   "/docs/tui/",
+  "/docs/tui/reference/",
   "/docs/tui/comparison/",
   "/docs/desktop/",
 ]

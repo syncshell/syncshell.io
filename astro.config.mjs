@@ -50,6 +50,7 @@ export default defineConfig({
               collapsed: true,
               items: [
                 { label: "Overview", slug: "docs/tui" },
+                { label: "Keys and options", slug: "docs/tui/reference" },
                 { label: "Comparison", slug: "docs/tui/comparison" },
               ],
             },

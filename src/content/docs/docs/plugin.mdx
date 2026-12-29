@@ -109,6 +109,9 @@ installations are detected. The
 [README](https://github.com/syncshell/syncshell#readme) has the details, also
 for aarch64 and Apple Silicon.
 
+If UFW is enabled, run `sudo ufw allow syncthing`, so that your
+[devices find each other](https://docs.syncthing.net/users/firewall.html#uncomplicated-firewall-ufw).
+
 **The shells in beta**: install the plugin by hand from the
 [source](https://github.com/syncshell/syncshell/tree/main/hosts). Every folder
 there has its own guide.
@@ -129,12 +132,54 @@ The switch at the top starts and stops Syncthing if it runs as your own user
 service. If something else starts it, the panel works all the same, only without
 the switch.
 
+### Folders and devices
+
+- The **link/unlink icon** resumes or pauses a folder without changing its path
+  or sharing.
+- **FORGET** removes an unlinked folder's configuration, keeping its files.
+- **+** adds a local folder with a generated Folder ID. Missing directories
+  require confirmation; overlapping paths are rejected. Select devices to share
+  with, or leave it local only.
+- Under **Folders**, use the **share icon** to choose the selected folder's
+  devices.
+- Under **Devices**, use the **folder icon** to review or remove existing
+  shares.
+
+Incoming unencrypted folder offers can fill in the setup form for you. Shared
+folders need the same Folder ID on every device, so accept an offer rather than
+generate a new ID. For encrypted sharing, untrusted devices, or more advanced
+options, use the Web UI. See Syncthing's
+[folder guide](https://docs.syncthing.net/intro/gui.html) for more on setting up
+shared folders.
+
+### Colors of the file activity
+
+The plugin reports only state exposed by Syncthing:
+
+- Blue identifies synchronization or an indexed addition.
+- Red identifies an indexed entry with `deleted=true`.
+- Green identifies remote download progress, which is an upload from this
+  device.
+
+Syncthing does not expose a reliable source-to-destination relationship for a
+rename or move, so the plugin does not guess one from nearby additions and
+deletions.
+
 ## Settings
 
 The gear or `s` opens the settings. Pick an icon in Syncthing's colors or in
 those of your theme, and what **Web UI** opens: Syncthing's own page, ours
 (called `modern`), or ours in the colors of your desktop. There are
-[more flavors](/docs/web/#flavors).
+[more flavors](/docs/web/comparison/#flavors).
+
+On Omarchy the settings are a file,
+`~/.config/omarchy/ilyazar.syncthing/settings.toml`. If you save a mistake, it
+tells you and keeps the last settings that worked.
+
+| Setting              | Values                                          |
+| -------------------- | ----------------------------------------------- |
+| `style.icon_style`   | `themed` like the bar, `branded` like Syncthing |
+| `style.web_ui_theme` | `omarchy` (your colors), `modern`, `default`    |
 
 ## Update or remove
 
