@@ -23,6 +23,14 @@
   grid-column: span 2;
 }
 
+/* three in a row, also on a phone, for looks to compare */
+.demo-screenshot-grid.is-threes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.demo-screenshot-grid.is-threes .demo-figure:first-child {
+  grid-column: auto;
+}
+
 /* on the start page three by two, it is only a glimpse there */
 .landing-main .demo-screenshot-grid.is-six .demo-figure:nth-child(n) {
   grid-column: span 2;
@@ -101,6 +109,12 @@
 
   .demo-screenshot-grid.demo-screenshot-grid.demo-screenshot-grid .demo-figure:nth-child(n) {
     grid-column: auto;
+  }
+
+  .demo-screenshot-grid.is-threes .demo-figure figcaption {
+    padding: 0.4rem;
+    font-size: 0.55rem;
+    letter-spacing: 0;
   }
 }
 

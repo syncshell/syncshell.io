@@ -3,7 +3,7 @@ import type { InterfaceData } from "../content.config"
 import ScreenshotGrid from "./media/ScreenshotGrid.astro"
 import Video from "./media/Video.astro"
 type Props = InterfaceData
-const { statusNote, screenshots = [], videos = [], videosFirst = false } = Astro.props
+const { statusNote, screenshots = [], videos = [], videosFirst = false, flavors } = Astro.props
 ---
 
 {statusNote && <p class="status-note">{statusNote}</p>}
@@ -24,3 +24,12 @@ const { statusNote, screenshots = [], videos = [], videosFirst = false } = Astro
   )
 }
 {screenshots.length > 0 && videosFirst && <ScreenshotGrid images={screenshots} />}
+{
+  flavors && (
+    <>
+      <h2 id="flavors">Flavors</h2>
+      <p>{flavors.text}</p>
+      <ScreenshotGrid images={flavors.images} />
+    </>
+  )
+}

@@ -38,37 +38,20 @@ videos:
     height: 1200
 videosFirst: true
 screenshots:
-  - src: /media/plugin/webui-modern-dark-2026-12-29.png
-    alt:
-      The files with their state on the left, the folders with their activity on
-      the right
-    caption: "Web UI: modern, dark"
+  - src: /media/web/flavor-modern-dark-2026-12-29.png
+    alt: The Syncshell Web UI in its own dark look
+    caption: "Web UI: modern"
     width: 2176
     height: 1360
-  - src: /media/plugin/webui-modern-light-2026-12-29.png
-    alt: The same page in its light theme
-    caption: "Web UI: modern, light"
+  - src: /media/web/flavor-tokyo-night-2026-12-29.png
+    alt: The Syncshell Web UI in the colors of Tokyo Night
+    caption: "Web UI: your colors"
     width: 2176
     height: 1360
-  - src: /media/plugin/webui-syncthing-2026-12-29.png
+  - src: /media/web/flavor-syncthing-2026-12-29.png
     alt:
       Syncthing's own Web UI with folders on the left and devices on the right
     caption: "Web UI: Syncthing's own"
-    width: 2176
-    height: 1360
-  - src: /media/plugin/webui-tokyo-night-2026-12-29.png
-    alt: The Syncshell Web UI in the colors of Tokyo Night
-    caption: "In your colors: Tokyo Night"
-    width: 2176
-    height: 1360
-  - src: /media/plugin/webui-gruvbox-2026-12-29.png
-    alt: The Syncshell Web UI in the colors of Gruvbox
-    caption: "In your colors: Gruvbox"
-    width: 2176
-    height: 1360
-  - src: /media/plugin/webui-catppuccin-latte-2026-12-29.png
-    alt: The Syncshell Web UI in the colors of Catppuccin Latte
-    caption: "In your colors: Catppuccin Latte"
     width: 2176
     height: 1360
 ---
@@ -130,8 +113,8 @@ the switch.
 
 The gear or `s` opens the settings. Pick an icon in Syncthing's colors or in
 those of your theme, and what **Web UI** opens: Syncthing's own page, ours
-(called `modern`), or ours in the colors of your desktop. The pictures at the
-top show all three.
+(called `modern`), or ours in the colors of your desktop. There are
+[more flavors](/docs/web/#flavors).
 
 ## Update or remove
 

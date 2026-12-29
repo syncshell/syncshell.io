@@ -46,6 +46,58 @@ screenshots:
     caption: Resolve sync conflicts (beta)
     width: 1984
     height: 1240
+flavors:
+  text:
+    One Web UI in many looks. It has its own, called modern, in light and dark.
+    Opened through the plugin, it also takes the colors of your desktop. The
+    third picture is Syncthing's own page for comparison.
+  images:
+    - src: /media/web/flavor-modern-light-2026-12-29.png
+      alt: The Syncshell Web UI in its own light look
+      caption: "Modern, light"
+      width: 2176
+      height: 1360
+    - src: /media/web/flavor-modern-dark-2026-12-29.png
+      alt: The Syncshell Web UI in its own dark look
+      caption: "Modern, dark"
+      width: 2176
+      height: 1360
+    - src: /media/web/flavor-syncthing-2026-12-29.png
+      alt:
+        Syncthing's own Web UI with folders on the left and devices on the right
+      caption: "Syncthing's own"
+      width: 2176
+      height: 1360
+    - src: /media/web/flavor-nord-2026-12-29.png
+      alt: The Syncshell Web UI in the colors of Nord
+      caption: "Nord"
+      width: 2176
+      height: 1360
+    - src: /media/web/flavor-tokyo-night-2026-12-29.png
+      alt: The Syncshell Web UI in the colors of Tokyo Night
+      caption: "Tokyo Night"
+      width: 2176
+      height: 1360
+    - src: /media/web/flavor-gruvbox-2026-12-29.png
+      alt: The Syncshell Web UI in the colors of Gruvbox
+      caption: "Gruvbox"
+      width: 2176
+      height: 1360
+    - src: /media/web/flavor-catppuccin-latte-2026-12-29.png
+      alt: The Syncshell Web UI in the colors of Catppuccin Latte
+      caption: "Catppuccin Latte"
+      width: 2176
+      height: 1360
+    - src: /media/web/flavor-rose-pine-2026-12-29.png
+      alt: The Syncshell Web UI in the colors of Rose Pine
+      caption: "Rose Pine"
+      width: 2176
+      height: 1360
+    - src: /media/web/flavor-flexoki-light-2026-12-29.png
+      alt: The Syncshell Web UI in the colors of Flexoki Light
+      caption: "Flexoki Light"
+      width: 2176
+      height: 1360
 ---
 
 ## What it shows

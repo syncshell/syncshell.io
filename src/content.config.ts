@@ -27,6 +27,7 @@ const interfaceFields = z.object({
   screenshots: z.array(screenshot).optional(),
   videos: z.array(video).optional(),
   videosFirst: z.boolean().optional(),
+  flavors: z.object({ text: z.string(), images: z.array(screenshot) }).optional(),
 })
 const pageFields = interfaceFields.partial().extend({ order: z.undefined().optional() })
 
