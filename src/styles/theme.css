@@ -7,7 +7,8 @@
   --text-weak: hsl(0, 2%, 49%);
   --border: hsl(0, 4%, 23%);
   --interactive: hsl(62, 100%, 90%);
-  --brand-accent: #0891d1;
+  --brand-blue: #0891d1;
+  --brand-accent: var(--brand-blue);
   --sidebar-width: 17rem;
   --header-height: 4.5rem;
   --docs-content-start: 2.5rem;
@@ -40,6 +41,7 @@
   --text-weak: hsl(0, 3%, 40%);
   --border: hsl(20, 12%, 80%);
   --interactive: #141111;
+  /* the darker brand blue, the bright one is hard to read as text on paper */
   --brand-accent: #076ca6;
   --sl-color-accent-low: hsl(199, 60%, 88%);
 }

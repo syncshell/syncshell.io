@@ -6,6 +6,7 @@ import ScreenshotGrid from "../components/media/ScreenshotGrid.astro"
 import Video from "../components/media/Video.astro"
 import SiteHeader from "../components/SiteHeader.astro"
 import SiteFooter from "../components/SiteFooter.astro"
+import { SITE } from "../config/site.mjs"
 import BaseLayout from "../layouts/BaseLayout.astro"
 import { latestVersion } from "../config/releases.mjs"
 type InterfacePage = CollectionEntry<"docs"> & { data: InterfaceData }
@@ -36,7 +37,7 @@ if (!video || !screenshot || !desktop)
     <main id="main" class="landing-main">
       <div class="home-page">
         <section class="section-block about-block" aria-labelledby="what-title">
-          <h2 id="what-title">What it is</h2>
+          <h2 id="what-title">What</h2>
           <div>
             <blockquote cite="https://syncthing.net/">
               <a href="https://syncthing.net/">Syncthing</a> is a continuous file synchronization program. It synchronizes
@@ -44,7 +45,9 @@ if (!video || !screenshot || !desktop)
               alone and you deserve to choose where it is stored, whether it is shared with some third party, and how it's
               transmitted over the internet.
             </blockquote>
-            <p>Syncshell provides best in class open source tooling around that synchronization engine:</p>
+            <p>
+              <a href={SITE.source}>Syncshell</a> provides best in class open source tooling around that synchronization engine:
+            </p>
             <ul>
               <li>Interfaces: desktop (GUI), terminal, browser, Linux shell plugins and tray icons</li>
               <li>Server integration: syncshell-server <span class="soon">coming soon</span></li>
