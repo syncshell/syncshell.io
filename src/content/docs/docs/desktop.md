@@ -65,12 +65,52 @@ It can be used without a mouse, with arrows or with the keys of Neovim. Press
 The app talks to the Syncthing you already have. On Omarchy, its colors follow
 your theme. For everything else it opens the [Web UI](/docs/web/).
 
-## Get it
+## Install
 
-The app is a single file for Linux, macOS, or Windows. It needs an existing
-Syncthing on the same computer and, on Linux, WebKitGTK. The
-[README](https://github.com/syncshell/syncshell-gui#install) shows how to
-install and remove it.
+**Debian and Ubuntu**, from Debian 13 and Ubuntu 24.04 on:
+
+```bash
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://syncshell.github.io/packages/syncshell.asc |
+  sudo tee /etc/apt/keyrings/syncshell.asc > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/syncshell.asc] https://syncshell.github.io/packages/deb stable main" |
+  sudo tee /etc/apt/sources.list.d/syncshell.list
+sudo apt update && sudo apt install syncshell-gui
+```
+
+**Omarchy, Arch, Fedora, and openSUSE** need WebKitGTK first:
+
+```bash
+omarchy pkg add webkitgtk-6.0            # Omarchy
+sudo pacman -S webkitgtk-6.0             # Arch
+sudo dnf install webkitgtk6.0            # Fedora
+sudo zypper install libwebkitgtk-6_0-4   # openSUSE
+```
+
+Then get the app with [mise](https://mise.jdx.dev), which Omarchy brings along:
+
+```bash
+mise use -g github:syncshell/syncshell-gui
+```
+
+**macOS**:
+
+```bash
+url=https://github.com/syncshell/syncshell-gui/releases/latest/download
+curl -fL "$url/syncshell-gui-macos-$(uname -m)" -o syncshell-gui
+chmod +x syncshell-gui && ./syncshell-gui
+```
+
+**Windows**: download `syncshell-gui-windows-x86_64.exe` from the
+[latest release](https://github.com/syncshell/syncshell-gui/releases/latest) and
+start it.
+
+The app is not signed by Apple or Microsoft. Windows warns before the first
+start, and macOS refuses it if you download it with a browser instead of `curl`.
+
+It finds your Syncthing by itself. If none has ever run, it offers to start it.
+The [README](https://github.com/syncshell/syncshell-gui#install) also shows how
+to install the single file by hand.
 
 ## Bring your own TUI or Web UI
 

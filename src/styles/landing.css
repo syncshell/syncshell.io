@@ -97,6 +97,17 @@
   font-size: 1rem;
   font-weight: 500;
 }
+.press-cover {
+  float: right;
+  width: 9rem;
+  margin: 0.4rem 0 1rem 2rem;
+}
+.press-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
 .about-block li::marker {
   color: var(--text-weak);
 }
@@ -268,6 +279,10 @@
   .about-block,
   .about-block dl > div {
     grid-template-columns: 1fr;
+  }
+  .press-cover {
+    width: 6rem;
+    margin-left: 1rem;
   }
   .about-block dl {
     display: grid;
