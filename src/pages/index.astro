@@ -5,6 +5,7 @@ import Screenshot from "../components/media/Screenshot.astro"
 import ScreenshotGrid from "../components/media/ScreenshotGrid.astro"
 import Video from "../components/media/Video.astro"
 import SiteHeader from "../components/SiteHeader.astro"
+import PageNav from "../components/PageNav.astro"
 import SiteFooter from "../components/SiteFooter.astro"
 import { SITE } from "../config/site.mjs"
 import BaseLayout from "../layouts/BaseLayout.astro"
@@ -34,9 +35,16 @@ if (!video || !screenshot || !desktop)
 <BaseLayout>
   <div class="site-shell landing-shell">
     <SiteHeader />
+    <PageNav
+      items={[
+        ["Mission and values", "mission-and-values"],
+        ["Best in class UI", "best-in-class-ui"],
+        ["Choose your interface", "choose-your-interface"],
+      ]}
+    />
     <main id="main" class="landing-main">
       <div class="home-page">
-        <section class="section-block about-block" aria-labelledby="what-title">
+        <section class="section-block about-block" id="mission-and-values" aria-labelledby="what-title">
           <h2 id="what-title">What</h2>
           <div>
             <blockquote cite="https://syncthing.net/">
@@ -88,7 +96,7 @@ if (!video || !screenshot || !desktop)
             </ul>
           </div>
         </section>
-        <section class="hero" aria-labelledby="hero-title">
+        <section class="hero" id="best-in-class-ui" aria-labelledby="hero-title">
           <div class="hero-content">
             <h1 class="landing-heading" id="hero-title">Best in class interfaces for Syncthing</h1>
             <p class="hero-description">
@@ -129,7 +137,7 @@ if (!video || !screenshot || !desktop)
           </div>
           <ScreenshotGrid images={desktop} />
         </section>
-        <section class="section-block" aria-labelledby="interfaces-title">
+        <section class="section-block" id="choose-your-interface" aria-labelledby="interfaces-title">
           <div class="section-heading">
             <h2 id="interfaces-title">Choose your interface</h2>
           </div>

@@ -16,7 +16,7 @@
   min-width: 0;
   align-items: center;
   gap: 0.13em;
-  font-size: 1.75rem;
+  font-size: 2.25rem;
 }
 
 .brand-cluster {
@@ -158,7 +158,7 @@
   }
 
   .brand {
-    font-size: 1.35rem;
+    font-size: 1.5rem;
   }
 
   .header-meta {
