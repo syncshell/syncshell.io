@@ -127,13 +127,15 @@
   gap: 1.5rem;
 }
 
+@media (max-width: 60rem) {
+  .brand-subtitle {
+    display: none;
+  }
+}
+
 @media (max-width: 48rem) {
   .site-header {
     padding: 1rem 1.5rem;
-  }
-
-  .brand-subtitle {
-    display: none;
   }
 }
 

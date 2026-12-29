@@ -8,6 +8,20 @@
   width: 100%;
   padding: 1rem;
 }
+.mission {
+  padding: 2.5rem 3rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.mission p {
+  margin: 0;
+  max-width: 43rem;
+}
+.mission .mission-line {
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+  font: 500 1.25rem/1.4 var(--font-mono);
+}
 .hero {
   border: 1px solid var(--border);
 }
@@ -155,6 +169,7 @@
     align-items: flex-start;
     flex-direction: column;
   }
+  .mission,
   .hero-content,
   .section-block {
     padding: 2rem;
@@ -167,6 +182,7 @@
   .home-page {
     padding: 0.5rem;
   }
+  .mission,
   .hero-content,
   .section-block {
     padding: 1.5rem;
