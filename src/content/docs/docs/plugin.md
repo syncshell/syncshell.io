@@ -36,6 +36,41 @@ videos:
     description: The panel and the Web UI follow the theme of the shell.
     width: 1920
     height: 1200
+videosFirst: true
+screenshots:
+  - src: /media/plugin/webui-modern-dark-2026-12-29.png
+    alt:
+      The files with their state on the left, the folders with their activity on
+      the right
+    caption: "Web UI: modern, dark"
+    width: 2176
+    height: 1360
+  - src: /media/plugin/webui-modern-light-2026-12-29.png
+    alt: The same page in its light theme
+    caption: "Web UI: modern, light"
+    width: 2176
+    height: 1360
+  - src: /media/plugin/webui-syncthing-2026-12-29.png
+    alt:
+      Syncthing's own Web UI with folders on the left and devices on the right
+    caption: "Web UI: Syncthing's own"
+    width: 2176
+    height: 1360
+  - src: /media/plugin/webui-tokyo-night-2026-12-29.png
+    alt: The Syncshell Web UI in the colors of Tokyo Night
+    caption: "In your colors: Tokyo Night"
+    width: 2176
+    height: 1360
+  - src: /media/plugin/webui-gruvbox-2026-12-29.png
+    alt: The Syncshell Web UI in the colors of Gruvbox
+    caption: "In your colors: Gruvbox"
+    width: 2176
+    height: 1360
+  - src: /media/plugin/webui-catppuccin-latte-2026-12-29.png
+    alt: The Syncshell Web UI in the colors of Catppuccin Latte
+    caption: "In your colors: Catppuccin Latte"
+    width: 2176
+    height: 1360
 ---
 
 ## What it shows
@@ -94,8 +129,9 @@ the switch.
 ## Settings
 
 The gear or `s` opens the settings. Pick an icon in Syncthing's colors or in
-those of your theme, and what **Web UI** opens: Syncthing's own page, ours, or
-ours in the colors of your shell.
+those of your theme, and what **Web UI** opens: Syncthing's own page, ours
+(called `modern`), or ours in the colors of your desktop. The pictures at the
+top show all three.
 
 ## Update or remove
 
