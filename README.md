@@ -36,8 +36,8 @@ npm run dev
 Open `http://localhost:4321`. Run `npm run verify` before submitting changes.
 Updates to `main` are checked and automatically deployed.
 
-Browsers keep everything in `public/media/` for a year. Give a changed picture or
-video a new file name, or returning visitors never see it.
+Browsers keep everything in `public/media/` for a year. Give a changed picture
+or video a new file name, or returning visitors never see it.
 
 ## Branding
 
