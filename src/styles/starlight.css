@@ -50,6 +50,12 @@ body > .page .content-panel {
   border-color: var(--border);
 }
 
+@media (min-width: 50rem) {
+  body > .page .content-panel {
+    padding-inline: var(--docs-content-start);
+  }
+}
+
 .docs-page-description {
   max-width: 45rem;
   margin: 1rem 0 0;

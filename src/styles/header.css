@@ -91,6 +91,15 @@
   min-width: 0;
 }
 
+/* The search field starts where the text of the page does. */
+@media (min-width: 50rem) {
+  .docs-header {
+    grid-template-columns:
+      calc(var(--sidebar-width) + var(--docs-content-start) - var(--sl-nav-pad-x) - 1.5rem)
+      minmax(12rem, 22rem) 1fr;
+  }
+}
+
 .docs-header .header-meta {
   justify-self: end;
   gap: 1.5rem;
