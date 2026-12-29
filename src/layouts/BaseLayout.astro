@@ -3,7 +3,8 @@ import "../styles/custom.css"
 import ThemeProvider from "../components/starlight/ThemeProvider.astro"
 import { SITE } from "../config/site.mjs"
 
-const { name: title, description, socialImage: image } = SITE
+const { description, socialImage: image } = SITE
+const title = `${SITE.name} | GUI, TUI and Web UI for Syncthing`
 const canonicalUrl = new URL(Astro.url.pathname, SITE.origin).href
 const imageUrl = new URL(image, SITE.origin).href
 const websiteJsonLd = JSON.stringify({
