@@ -11,8 +11,8 @@ statusNote:
 sourceUrl: https://github.com/syncshell/syncshell-webui
 releaseUrl: https://github.com/syncshell/syncshell-webui/releases
 videos:
-  - src: /media/web/demo-2026-12.mp4
-    poster: /media/web/demo-2026-12.webp
+  - src: /media/web/demo-2026-12-29.mp4
+    poster: /media/web/demo-2026-12-29.webp
     title: A look at the Web UI
     description:
       Files with their state, a sync conflict, a new folder, devices, themes,
