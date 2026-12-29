@@ -9,41 +9,61 @@ availability: Available
 statusNote: For Linux, macOS, Windows, and FreeBSD.
 sourceUrl: https://github.com/syncshell/syncshell-tui
 releaseUrl: https://github.com/syncshell/syncshell-tui/releases
+videos:
+  - src: /media/tui/demo-2026-12.mp4
+    poster: /media/tui/demo-2026-12.webp
+    title: A look at the TUI
+    description:
+      The file tree, a sync conflict, devices, notifications, and themes.
+    width: 1920
+    height: 1200
 screenshots:
-  - src: /media/tui/folders-v0.1.4.png
-    alt: Syncshell TUI with a list of folders and the details of one
+  - src: /media/tui/overview-2026-12.png
+    alt: Folders with their state on the left, details of one on the right
     caption: Folders
-    width: 2180
-    height: 1376
-  - src: /media/tui/files-v0.1.4.png
-    alt: Syncshell TUI file tree with the state of every file
+    width: 1800
+    height: 1040
+  - src: /media/tui/files-2026-12.png
+    alt: The file tree with the state of every file, and four photos arriving
     caption: Files
-    width: 2180
-    height: 1376
-  - src: /media/tui/compare-v0.1.4.png
-    alt: Syncshell TUI with a file and its conflict copy side by side
-    caption: Conflict review (beta)
-    width: 2180
-    height: 1376
+    width: 1800
+    height: 1160
+  - src: /media/tui/conflicts-2026-12.png
+    alt: A file and its conflict copy with their paths, and what to do with them
+    caption: Resolve sync conflicts (beta)
+    width: 1800
+    height: 1160
+  - src: /media/tui/devices-2026-12.png
+    alt: Three devices, and why one of them is not connected
+    caption: Devices
+    width: 1800
+    height: 1160
+  - src: /media/tui/notifications-2026-12.png
+    alt: A new device that can be added or ignored
+    caption: Notifications
+    width: 1800
+    height: 1160
 ---
 
 ## What it shows
 
 - **Files:** every file with its state, and why one is missing or newer
-  elsewhere.
+  elsewhere. The search goes through all folders.
 - **Folders and devices:** add, share, pause, and rescan them, with live rates.
-- **Conflicts:** compare both versions side by side, or open them in their
-  program, and keep one. The other one goes to the trash.
+  If one is offline, you see why.
+- **Notifications:** new devices, offered folders, and messages in one place.
+- **Resolve sync conflicts (beta):** both versions with their path, size, and
+  date. Open them in their program and keep one. The other goes to the trash.
 - **Settings:** folders, devices, ignore patterns, versioning, and encrypted
   folders.
 
-It asks before anything is removed or overwritten. It is one small program that
-talks to Syncthing directly, on this computer or on a remote one, and it needs
-no other part of Syncshell.
+It asks before it removes or overwrites anything. Syncthing can run on this
+computer or on another one, and you don't need the rest of Syncshell for it.
 
 ## Install
 
-**Arch and Omarchy**, with mise:
+**Omarchy, Arch, and any other Linux or macOS**, with
+[mise](https://mise.jdx.dev):
 
 ```bash
 mise use -g github:syncshell/syncshell-tui
@@ -91,21 +111,21 @@ syncshell-tui
 ```
 
 It finds a local Syncthing by itself. If none has ever run, it offers to start
-it. The terminal needs at least 60 columns and 16 rows.
+it. The terminal needs at least 44 columns and 16 rows.
 
 ## The keys to know
 
 | Key          | What it does                        |
 | ------------ | ----------------------------------- |
+| `1` `2` `3`  | overview, notifications, conflicts  |
 | `Tab`        | next view: Files, Folders, Devices  |
 | `j` `k`      | down and up                         |
 | `l` `h`      | to the details and back             |
-| `Enter`      | a folder's files, or its details    |
+| `Enter`      | to the details; there choose        |
 | `Ctrl-Enter` | open in the file manager or program |
 | `a`          | everything the selection can do     |
 | `p`          | pause or resume                     |
 | `/`          | filter the list or search all files |
-| `2` `3`      | notifications and conflicts         |
 | `Ctrl-P`     | add folders and devices, settings   |
 | `?`          | the full list                       |
 
@@ -122,10 +142,21 @@ syncshell-tui -endpoint https://host.example:8384 \
   -api-key-file ~/.config/syncthing-api-key
 ```
 
+## Settings
+
+You don't like the logo at the start, or want other tabs first? Then make a
+settings file. It also has the theme, the icons, the mouse, and a read-only
+mode. This writes one with every setting explained:
+
+```bash
+mkdir -p ~/.config/syncshell
+syncshell-tui -default-config > ~/.config/syncshell/tui.toml
+```
+
 ## Good to know
 
-All systems have the same features, except that resolving conflicts and opening
-their folder work on Linux only. The TUI uses the colors of your terminal and
-follows them when they change, for example with an Omarchy theme. The
+All systems have the same features, except that resolving conflicts works on
+Linux only. The TUI uses the colors of your terminal and follows them when they
+change, for example with an Omarchy theme. The
 [README](https://github.com/syncshell/syncshell-tui#readme) has all options, and
 the [project overview](/docs/) lists the other interfaces.
