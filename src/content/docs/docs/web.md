@@ -81,10 +81,10 @@ override directory**. Download the archive and its checksum from the
 [releases](https://github.com/syncshell/syncshell-webui/releases), then:
 
 ```bash
-sha256sum --check syncshell-webui-v0.1.8.tar.gz.sha256
-tar -xzf syncshell-webui-v0.1.8.tar.gz
+sha256sum --check syncshell-webui-v0.1.9.tar.gz.sha256
+tar -xzf syncshell-webui-v0.1.9.tar.gz
 syncthing paths
-bash syncshell-webui-v0.1.8/install.sh /absolute/gui-override-directory
+bash syncshell-webui-v0.1.9/install.sh /absolute/gui-override-directory
 ```
 
 `syncthing paths` prints the GUI override directory. Use the same user and
