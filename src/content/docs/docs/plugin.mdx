@@ -1,0 +1,209 @@
+---
+title: Quickshell plugins
+description: Syncthing activity and everyday folder controls in your desktop shell.
+summary: Follow file activity, manage folders and devices, and open the Web UI from
+  your bar. For Quickshell desktops, and for Noctalia and Waybar.
+order: 1
+statusNote: Stable on Omarchy, in beta on the other shells.
+sourceUrl: https://github.com/syncshell/syncshell
+releaseUrl: https://github.com/syncshell/syncshell/releases
+videos:
+  - src: /media/plugin/activity-2026-10.mp4
+    poster: /media/plugin/activity-2026-10.webp
+    title: File activity
+    description: Copy and remove files while the panel follows.
+    width: 1920
+    height: 1200
+  - src: /media/plugin/folders-2026-10.mp4
+    poster: /media/plugin/folders-2026-10.webp
+    title: Folder controls
+    description: Unlink, relink, and forget a folder while its local files stay.
+    width: 1920
+    height: 1200
+  - src: /media/plugin/devices-2026-10.mp4
+    poster: /media/plugin/devices-2026-10.webp
+    title: Devices and sharing
+    description: Pause a device, remove it and add it again by its ID, and share folders
+      with it.
+    width: 1920
+    height: 1200
+  - src: /media/plugin/colors-2026-10.mp4
+    poster: /media/plugin/colors-2026-10.webp
+    title: Colors of your desktop
+    description: The panel and the Web UI follow the theme of the shell.
+    width: 1920
+    height: 1200
+screenshots:
+  - src: /media/plugin/panel-2026-12-29.webp
+    alt: The panel of the plugin on the desktop, with a folder and its state
+    caption: The panel
+    width: 1920
+    height: 1200
+  - src: /media/web/flavor-modern-dark-2026-12-29.png
+    alt: The Syncshell Web UI in its own dark look
+    caption: "Modern"
+    description: Our Web UI in its own look.
+    width: 2176
+    height: 1360
+  - src: /media/web/flavor-tokyo-night-2026-12-29.png
+    alt: The Syncshell Web UI in the colors of Tokyo Night
+    caption: "Your colors"
+    description: The same in the colors of your desktop.
+    width: 2176
+    height: 1360
+  - src: /media/web/flavor-syncthing-2026-12-29.png
+    alt: Syncthing's own Web UI with folders on the left and devices on the right
+    caption: "Syncthing's own"
+    description: The original page.
+    width: 2176
+    height: 1360
+---
+
+import DemoPictures from "../../../components/DemoPictures.astro"
+import DemoVideos from "../../../components/DemoVideos.astro"
+
+## What it shows
+
+- **Folders:** each one with its state, live while files move.
+- **Devices:** who is connected, and what they share.
+- **Problems:** errors of folders, and what is out of sync.
+
+Each one uses the controls and colors of its shell, and all of them share one
+core, so a status means the same everywhere. On Waybar it is an icon with the
+status, without a panel.
+
+## Demo
+
+### Videos
+
+Four short ones, each about one thing.
+
+<DemoVideos />
+
+### The Web UI
+
+**Web UI** in the panel opens one of three pages, you choose which in the settings.
+
+<DemoPictures />
+
+## Install
+
+| Shell             | Built on   | Status  |
+| ----------------- | ---------- | ------- |
+| Omarchy           | Quickshell | Stable  |
+| Dux Shell (DMS)   | Quickshell | Beta    |
+| Caelestia         | Quickshell | Beta    |
+| Illogical Impulse | Quickshell | Beta    |
+| Noctalia          | Its own    | Beta    |
+| Waybar            | Its own    | Beta    |
+| Ambxst, iNiR      | Quickshell | Planned |
+
+**Omarchy**, with one command:
+
+```bash
+omarchy plugin add https://github.com/syncshell/syncshell.git --enable
+```
+
+Open the panel from the bar and expand **More**. Existing Syncthing
+installations are detected. The
+[README](https://github.com/syncshell/syncshell#readme) has the details, also
+for aarch64 and Apple Silicon.
+
+**The shells in beta**: install the plugin by hand from the
+[source](https://github.com/syncshell/syncshell/tree/main/hosts). Every folder
+there has its own guide.
+
+## How to use it
+
+- Select a folder card to open its directory.
+- Use **+** to add a folder, and choose the devices to share it with.
+- **Rescan** looks for changes right now.
+- **Unlink** pauses a folder, **Link** resumes it. **Forget** removes it from
+  Syncthing. Your files stay where they are.
+- **Web UI** opens everything else.
+
+Keys in the panel: `r` rescans all folders, `w` opens the Web UI, `p` starts or
+stops Syncthing, `s` opens the settings.
+
+The switch at the top starts and stops Syncthing if it runs as your own user
+service. If something else starts it, the panel works all the same, only without
+the switch.
+
+### Manage folders and devices from the panel
+
+- The **link/unlink icon** resumes or pauses a folder without changing its path
+  or sharing.
+- **FORGET** removes an unlinked folder's configuration, keeping its files.
+- **+** adds a local folder with a generated Folder ID. Missing directories
+  require confirmation; overlapping paths are rejected. Select devices to share
+  with, or leave it local only.
+- Under **Folders**, use the **share icon** to choose the selected folder's
+  devices.
+- Under **Devices**, use the **folder icon** to review or remove existing
+  shares.
+
+Incoming unencrypted folder offers can fill in the setup form for you. Shared
+folders need the same Folder ID on every device, so accept an offer rather than
+generate a new ID. For encrypted sharing, untrusted devices, or more advanced
+options, use the Web UI. See Syncthing's
+[folder guide](https://docs.syncthing.net/intro/gui.html) for more on setting up
+shared folders.
+
+### File activity
+
+The plugin reports only state exposed by Syncthing:
+
+- Blue identifies synchronization or an indexed addition.
+- Red identifies an indexed entry with `deleted=true`.
+- Green identifies remote download progress, which is an upload from this
+  device.
+
+Syncthing does not expose a reliable source-to-destination relationship for a
+rename or move, so the plugin does not guess one from nearby additions and
+deletions.
+
+## Settings
+
+The gear or `s` opens the settings. Pick an icon in Syncthing's colors or in
+those of your theme, and what **Web UI** opens: Syncthing's own page, ours
+(called `modern`), or ours in the colors of your desktop. There are
+[more flavors](/docs/web/comparison/#flavors).
+
+### Settings on Omarchy
+
+Settings opens `~/.config/omarchy/ilyazar.syncthing/settings.toml` in your
+editor. Saves are validated; invalid edits show an error and leave the session's
+last valid settings active.
+
+Older settings offer **Auto-port**, **Manual port** and **Cancel**. Auto-port
+previews the migration to schema `2`, preserves valid preferences and comments,
+and keeps an exact backup beside the original. Unrecognized or invalid settings
+need manual correction.
+
+- `style.icon_style = "themed"` follows the bar foreground. Use `"branded"` for
+  the classic Syncthing icon.
+- `style.web_ui_theme = "default"` uses Syncthing's own Web UI.
+- `style.web_ui_theme = "modern"` uses the bundled Syncshell Web UI.
+- `style.web_ui_theme = "omarchy"` applies the Omarchy palette to that same UI.
+  This is the default.
+
+Omarchy theme changes apply live. Reload the page when switching Web UI
+profiles; `modern` keeps its own appearance.
+
+## Update or remove
+
+For the shells in beta, the guide in their folder tells you how. On Omarchy:
+
+```bash
+omarchy plugin update io.github.ilyazar.syncthing
+omarchy-restart-shell
+```
+
+To remove it, select **Cleanly remove Syncthing plugin** in its settings.
+Syncthing, its settings, and your files stay as they are, and you get
+Syncthing's own Web UI back.
+
+## Good to know
+
+The panel is for the everyday things. For encrypted sharing, untrusted devices,
+and advanced settings there is the [Web UI](/docs/web/).

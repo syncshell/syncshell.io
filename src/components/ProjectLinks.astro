@@ -1,0 +1,16 @@
+---
+import { Icon } from "@astrojs/starlight/components"
+import TagIcon from "./TagIcon.astro"
+import { latestVersion } from "../config/releases.mjs"
+interface Props {
+  sourceUrl: string
+  releaseUrl: string
+}
+const { sourceUrl, releaseUrl } = Astro.props
+---
+
+<div class="interface-meta">
+  <a href={sourceUrl}><Icon name="github" size="1.1rem" />Source on GitHub</a>
+  <a href={releaseUrl}><TagIcon size="1.1rem" />Tagged releases</a>
+  <span>Latest: <a class="version-badge" href={`${releaseUrl}/latest`}>{latestVersion(releaseUrl)}</a></span>
+</div>

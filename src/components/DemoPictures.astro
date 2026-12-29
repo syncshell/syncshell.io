@@ -1,0 +1,6 @@
+---
+import ScreenshotGrid from "./media/ScreenshotGrid.astro"
+const { screenshots = [] } = Astro.locals.starlightRoute.entry.data
+---
+
+<ScreenshotGrid images={screenshots.slice(1)} />

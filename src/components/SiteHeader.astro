@@ -1,13 +1,11 @@
 ---
-import { Icon } from "@astrojs/starlight/components"
 import Brand from "./Brand.astro"
-import { SITE } from "../config/site.mjs"
+import HeaderMenu from "./HeaderMenu.astro"
 ---
 
 <header class="site-header">
-  <div class="brand-cluster"><Brand /><span class="brand-subtitle">Interfaces for Syncthing</span></div>
-  <nav class="header-meta" aria-label="Primary navigation">
-    <a href="/docs/"><Icon name="open-book" size="0.95rem" /><span>Docs</span></a>
-    <a href={SITE.source}><Icon name="github" size="0.95rem" /><span>GitHub</span></a>
-  </nav>
+  <div class="brand-cluster">
+    <Brand /><span class="brand-subtitle">Open source quality of life tooling for Syncthing</span>
+  </div>
+  <HeaderMenu to="docs" />
 </header>

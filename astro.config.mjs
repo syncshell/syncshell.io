@@ -1,6 +1,7 @@
 import sitemap from "@astrojs/sitemap"
 import starlight from "@astrojs/starlight"
 import { defineConfig } from "astro/config"
+import { latestInCode } from "./src/config/latest-in-code.mjs"
 import { SITE } from "./src/config/site.mjs"
 
 export default defineConfig({
@@ -19,6 +20,7 @@ export default defineConfig({
       pagination: false,
       tableOfContents: false,
       credits: false,
+      expressiveCode: { plugins: [latestInCode] },
       customCss: ["./src/styles/custom.css"],
       components: {
         Head: "./src/components/starlight/SeoHead.astro",
@@ -35,8 +37,23 @@ export default defineConfig({
           label: "Interfaces",
           items: [
             { label: "Quickshell plugins", slug: "docs/plugin" },
-            { label: "Web UI", slug: "docs/web" },
-            { label: "Terminal (TUI)", slug: "docs/tui" },
+            {
+              label: "Web UI",
+              collapsed: true,
+              items: [
+                { label: "Overview", slug: "docs/web" },
+                { label: "Comparison", slug: "docs/web/comparison" },
+              ],
+            },
+            {
+              label: "Terminal (TUI)",
+              collapsed: true,
+              items: [
+                { label: "Overview", slug: "docs/tui" },
+                { label: "Keys and options", slug: "docs/tui/reference" },
+                { label: "Comparison", slug: "docs/tui/comparison" },
+              ],
+            },
             { label: "Desktop (GUI)", slug: "docs/desktop" },
           ],
         },

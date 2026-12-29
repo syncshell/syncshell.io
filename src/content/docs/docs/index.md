@@ -19,16 +19,16 @@ of them needs another. A color or a word means the same in each of them.
 
 ## Find your interface
 
-| Interface                           | For                          | Status    |
-| ----------------------------------- | ---------------------------- | --------- |
-| [Quickshell plugins](/docs/plugin/) | Activity and quick controls  | Available |
-| [Web UI](/docs/web/)                | Folder and device management | Available |
-| [Terminal](/docs/tui/)              | Keyboard workflows and SSH   | Available |
-| [Desktop](/docs/desktop/)           | A window of its own          | Available |
+| Interface                           | For                          |
+| ----------------------------------- | ---------------------------- |
+| [Quickshell plugins](/docs/plugin/) | Activity and quick controls  |
+| [Web UI](/docs/web/)                | Folder and device management |
+| [Terminal](/docs/tui/)              | Keyboard workflows and SSH   |
+| [Desktop](/docs/desktop/)           | A window of its own          |
 
 The plugins are for Quickshell desktops such as Omarchy, Dux Shell (DMS),
 Caelestia, and Illogical Impulse, and for Noctalia and Waybar.
-[See the status of each one](/docs/plugin/#your-shell). They bring the Web UI
+[See the status of each one](/docs/plugin/#install). They bring the Web UI
 along, which you can also install on its own.
 
 ## What comes next

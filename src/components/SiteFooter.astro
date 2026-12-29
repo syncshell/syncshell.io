@@ -1,4 +1,41 @@
+---
+import { SITE } from "../config/site.mjs"
+const groups = [
+  {
+    title: "Interfaces",
+    links: [
+      ["Quickshell plugins", "/docs/plugin/"],
+      ["Web UI", "/docs/web/"],
+      ["Terminal (TUI)", "/docs/tui/"],
+      ["Desktop (GUI)", "/docs/desktop/"],
+    ],
+  },
+  {
+    title: "Project",
+    links: [
+      ["Docs", "/docs/"],
+      ["GitHub", SITE.source],
+      ["Website source", `${SITE.source}/syncshell.io`],
+      ["Syncthing", "https://syncthing.net/"],
+    ],
+  },
+]
+---
+
 <footer class="site-footer">
-  <span>Built around <a href="https://syncthing.net/">Syncthing</a>.</span>
-  <a href="https://github.com/syncshell/syncshell.io">Website source</a>
+  <div>
+    <strong>Syncshell</strong>
+    <p>Best in class open source interfaces to Syncthing</p>
+  </div>
+  {
+    groups.map(({ title, links }) => (
+      <nav aria-label={title}>
+        <h2>{title}</h2>
+        {links.map(([label, href]) => (
+          <a href={href}>{label}</a>
+        ))}
+      </nav>
+    ))
+  }
+  <p class="footer-note">An independent project, not part of Syncthing. MIT licensed, the Web UI under MPL-2.0.</p>
 </footer>

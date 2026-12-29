@@ -7,8 +7,9 @@
   --text-weak: hsl(0, 2%, 49%);
   --border: hsl(0, 4%, 23%);
   --interactive: hsl(62, 100%, 90%);
-  --brand-accent: #0891d1;
-  --sidebar-width: 17rem;
+  --brand-blue: #0891d1;
+  --brand-accent: var(--brand-blue);
+  --sidebar-width: 15rem;
   --header-height: 4.5rem;
   --docs-content-start: 2.5rem;
   --font-sans: Arial, sans-serif;
@@ -29,6 +30,20 @@
   --sl-font-mono: var(--font-mono);
   --sl-nav-height: var(--header-height);
   --sl-sidebar-width: var(--sidebar-width);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f7f3f0;
+  --surface: hsl(24, 25%, 91%);
+  --foreground: #141111;
+  --text: hsl(0, 4%, 28%);
+  --text-weak: hsl(0, 3%, 40%);
+  --border: hsl(20, 12%, 80%);
+  --interactive: #141111;
+  /* the darker brand blue, the bright one is hard to read as text on paper */
+  --brand-accent: #076ca6;
+  --sl-color-accent-low: hsl(199, 60%, 88%);
 }
 
 * {
@@ -78,11 +93,11 @@ button:focus-visible {
   line-height: 1.25;
 }
 
-.card-status,
+.card-version,
 .interface-meta {
   color: var(--text-weak);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }

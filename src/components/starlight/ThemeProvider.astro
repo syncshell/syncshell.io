@@ -1,7 +1,41 @@
 ---
-// The site has only dark colors, whatever the system prefers.
+import mono from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url"
+import monoBold from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2?url"
+// The saved choice, otherwise what the system prefers. Runs before the first paint.
 ---
 
+{[mono, monoBold].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
 <script is:inline>
-  document.documentElement.dataset.theme = "dark"
+  document.documentElement.dataset.theme =
+    localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+  // The logo in the header moves while somebody scrolls, clicks or types. It
+  // always finishes its round, also on the next page, and then rests.
+  {
+    const root = document.documentElement
+    const round = 4480
+    let last = 0
+    let started = Number(sessionStorage.logoStarted)
+    const move = () => {
+      root.style.setProperty("--sync-logo-delay", `${started - Date.now()}ms`)
+      root.dataset.syncing = ""
+      const untilEnd = () => round - ((Date.now() - started) % round)
+      const end = () => {
+        if (Date.now() - last < 1000) return setTimeout(end, untilEnd())
+        started = 0
+        sessionStorage.removeItem("logoStarted")
+        delete root.dataset.syncing
+      }
+      setTimeout(end, untilEnd())
+    }
+    const wake = () => {
+      last = Date.now()
+      if (started) return
+      started = last
+      sessionStorage.logoStarted = started
+      move()
+    }
+    if (started) move()
+    for (const type of ["scroll", "pointerdown", "keydown"])
+      addEventListener(type, wake, { capture: true, passive: true })
+  }
 </script>

@@ -1,30 +1,16 @@
 ---
+// The status line and the big picture on top. The other pictures and the videos
+// stand in the Demo section of the page.
 import type { InterfaceData } from "../content.config"
-import ScreenshotGrid from "./media/ScreenshotGrid.astro"
-import Video from "./media/Video.astro"
+import Screenshot from "./media/Screenshot.astro"
 type Props = InterfaceData
-const { availability, statusNote, sourceUrl, releaseUrl, screenshots = [], videos = [] } = Astro.props
+const { statusNote, screenshots } = Astro.props
+const [first] = screenshots
+if (!first) throw new Error("Every product page needs a big picture")
 ---
 
-<div class="interface-meta">
-  <span class:list={["status-badge", { "status-planned": availability === "Planned" }]}>{availability}</span>
-  {sourceUrl && <a href={sourceUrl}>Source on GitHub</a>}
-  {releaseUrl && <a href={releaseUrl}>Tagged releases</a>}
-</div>
 {statusNote && <p class="status-note">{statusNote}</p>}
-{screenshots.length > 0 && <ScreenshotGrid images={screenshots} />}
-{
-  videos.length > 0 && (
-    <div class="demo-video-grid">
-      {videos.map((video) => (
-        <figure class="demo-figure">
-          <Video video={video} />
-          <figcaption>
-            <span class="demo-caption-title">{video.title}</span>
-            <span class="demo-caption-description">{video.description}</span>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-  )
-}
+<figure class="demo-figure demo-first">
+  <Screenshot image={first} />
+  <figcaption><span class="demo-caption-title">{first.caption}</span></figcaption>
+</figure>
