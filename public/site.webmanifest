@@ -1,7 +1,7 @@
 {
   "name": "Syncshell",
   "short_name": "Syncshell",
-  "description": "Best in class open source interfaces to Syncthing.",
+  "description": "Best in class open source interfaces to Syncthing",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#141111",
