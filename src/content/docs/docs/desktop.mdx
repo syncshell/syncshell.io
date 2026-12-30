@@ -103,8 +103,18 @@ printf '%s %s\n' \
 sudo apt update && sudo apt install syncshell-gui
 ```
 
-If you installed the single file before, remove `~/.local/bin/syncshell-gui`, or
-the old one keeps starting.
+### Fedora
+
+Here, too, updates come with those of the system:
+
+```bash
+curl -fsSL https://syncshell.github.io/packages/rpm/syncshell.repo |
+  sudo tee /etc/yum.repos.d/syncshell.repo
+sudo dnf install syncshell-gui
+```
+
+If you installed the single file before, on any of these systems, remove
+`~/.local/bin/syncshell-gui`, or the old one keeps starting.
 
 ### Other Linux systems
 
@@ -113,7 +123,6 @@ Install WebKitGTK first:
 ```bash
 omarchy pkg add webkitgtk-6.0            # Omarchy
 sudo pacman -S webkitgtk-6.0             # Arch
-sudo dnf install webkitgtk6.0            # Fedora
 sudo zypper install libwebkitgtk-6_0-4   # openSUSE
 ```
 
