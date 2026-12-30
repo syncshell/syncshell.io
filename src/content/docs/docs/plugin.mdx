@@ -151,16 +151,14 @@ shared folders.
 
 ### File activity
 
-The plugin reports only state exposed by Syncthing:
+The colors tell you what happens to a file:
 
-- Blue identifies synchronization or an indexed addition.
-- Red identifies an indexed entry with `deleted=true`.
-- Green identifies remote download progress, which is an upload from this
-  device.
+- **Blue:** it is syncing, or it was added.
+- **Red:** it was deleted.
+- **Green:** another device is downloading it from this one.
 
-Syncthing does not expose a reliable source-to-destination relationship for a
-rename or move, so the plugin does not guess one from nearby additions and
-deletions.
+A file you rename or move shows up as deleted and added. Syncthing does not say
+that the two belong together, and the plugin does not guess.
 
 ## Settings
 
