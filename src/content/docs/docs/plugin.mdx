@@ -4,37 +4,37 @@ description: Syncthing activity and everyday folder controls in your desktop she
 summary: Follow file activity, manage folders and devices, and open the Web UI from
   your bar. For Quickshell desktops, and for Noctalia and Waybar.
 order: 1
-statusNote: Stable on Omarchy, in beta on the other shells.
+statusNote: Stable on Omarchy, Dux Shell and Noctalia, in beta on the other shells.
 sourceUrl: https://github.com/syncshell/syncshell
 releaseUrl: https://github.com/syncshell/syncshell/releases
 videos:
-  - src: /media/plugin/activity-2026-10.mp4
-    poster: /media/plugin/activity-2026-10.webp
+  - src: /media/plugin/activity-2026-12-30.mp4
+    poster: /media/plugin/activity-2026-12-30.webp
     title: File activity
     description: Copy and remove files while the panel follows.
     width: 1920
     height: 1200
-  - src: /media/plugin/folders-2026-10.mp4
-    poster: /media/plugin/folders-2026-10.webp
+  - src: /media/plugin/folders-2026-12-30.mp4
+    poster: /media/plugin/folders-2026-12-30.webp
     title: Folder controls
     description: Unlink, relink, and forget a folder while its local files stay.
     width: 1920
     height: 1200
-  - src: /media/plugin/devices-2026-10.mp4
-    poster: /media/plugin/devices-2026-10.webp
+  - src: /media/plugin/devices-2026-12-30.mp4
+    poster: /media/plugin/devices-2026-12-30.webp
     title: Devices and sharing
     description: Pause a device, remove it and add it again by its ID, and share folders
       with it.
     width: 1920
     height: 1200
-  - src: /media/plugin/colors-2026-10.mp4
-    poster: /media/plugin/colors-2026-10.webp
+  - src: /media/plugin/colors-2026-12-30.mp4
+    poster: /media/plugin/colors-2026-12-30.webp
     title: Colors of your desktop
     description: The panel and the Web UI follow the theme of the shell.
     width: 1920
     height: 1200
 screenshots:
-  - src: /media/plugin/panel-2026-12-29.webp
+  - src: /media/plugin/panel-2026-12-30.webp
     alt: The panel of the plugin on the desktop, with a folder and its state
     caption: The panel
     width: 1920
@@ -91,10 +91,10 @@ The **Web UI** button in the panel opens one of three pages. You choose which on
 | Shell             | Built on   | Status  |
 | ----------------- | ---------- | ------- |
 | Omarchy           | Quickshell | Stable  |
-| Dux Shell (DMS)   | Quickshell | Beta    |
+| Dux Shell (DMS)   | Quickshell | Stable  |
 | Caelestia         | Quickshell | Beta    |
 | Illogical Impulse | Quickshell | Beta    |
-| Noctalia          | Its own    | Beta    |
+| Noctalia          | Its own    | Stable  |
 | Waybar            | Its own    | Beta    |
 | Ambxst, iNiR      | Quickshell | Planned |
 
@@ -109,7 +109,13 @@ installations are detected. The
 [README](https://github.com/syncshell/syncshell#readme) has the details, also
 for aarch64 and Apple Silicon.
 
-**The shells in beta**: install the plugin by hand from the
+**Dux Shell**, from its plugin registry:
+
+```bash
+dms plugins install syncshell
+```
+
+**The other shells**: install the plugin by hand from the
 [source](https://github.com/syncshell/syncshell/tree/main/hosts). Every folder
 there has its own guide.
 
