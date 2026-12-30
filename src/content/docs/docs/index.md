@@ -11,11 +11,11 @@ TUIs, there is a GUI :)
 
 ## The idea
 
-Syncthing keeps your files in sync. Syncshell shows you what it is doing, and
-puts the buttons you need every day where you can reach them.
+Syncthing keeps your files in sync in the background. Syncshell shows you what
+it is doing, and gives you the controls you need every day.
 
-They all talk to the Syncthing you already have. Take one or take all four, none
-of them needs another. A color or a word means the same in each of them.
+All four work with the Syncthing you already have. You can use just one or
+several of them. Colors and status names mean the same in all four.
 
 ## Find your interface
 
@@ -24,23 +24,22 @@ of them needs another. A color or a word means the same in each of them.
 | [Quickshell plugins](/docs/plugin/) | Activity and quick controls  |
 | [Web UI](/docs/web/)                | Folder and device management |
 | [Terminal](/docs/tui/)              | Keyboard workflows and SSH   |
-| [Desktop](/docs/desktop/)           | A window of its own          |
+| [Desktop](/docs/desktop/)           | Working in a separate window |
 
 The plugins are for Quickshell desktops such as Omarchy, Dux Shell (DMS),
 Caelestia, and Illogical Impulse, and for Noctalia and Waybar.
-[See the status of each one](/docs/plugin/#install). They bring the Web UI
-along, which you can also install on its own.
+[See the status of each one](/docs/plugin/#install). They include the Web UI,
+which you can also install on its own.
 
 ## What comes next
 
-Stable plugins for the shells in beta. New versions appear on
-[GitHub](https://github.com/syncshell).
+We are working on stable plugins for the shells that are still in beta. You can
+find new versions on [GitHub](https://github.com/syncshell).
 
 ## Built around Syncthing
 
-Syncshell is not part of Syncthing, it only sits on top. The syncing itself is
-Syncthing's work, and its [documentation](https://docs.syncthing.net/) explains
-how that goes.
+Syncshell is not an official part of Syncthing. Syncthing does the syncing, and
+its [documentation](https://docs.syncthing.net/) explains how that works.
 
 Found a bug, or have an idea? Tell us on
 [GitHub](https://github.com/syncshell/syncshell).

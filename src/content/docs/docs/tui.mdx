@@ -51,13 +51,13 @@ import DemoVideos from "../../../components/DemoVideos.astro"
 
 ## What it shows
 
-- **Files:** every file with its state, and why one is missing or newer
-  elsewhere. The search goes through all folders.
-- **Folders and devices:** add, share, pause, and rescan them, with live rates.
-  If one is offline, you see why.
+- **Files:** the sync state of every file, and why one is missing or outdated.
+  You can search all folders at once.
+- **Folders and devices:** add, share, pause, and rescan them. You see the
+  current transfer rates, and why a device is offline.
 - **Notifications:** new devices, offered folders, and messages in one place.
 - **Resolve sync conflicts (beta):** both versions with their path, size, and
-  date. Open them in their program and keep one. The other goes to the trash.
+  date. Open them and keep the one you want. The other goes to the trash.
 - **Settings:** folders, devices, ignore patterns, versioning, and encrypted
   folders.
 
@@ -68,7 +68,7 @@ computer or on another one, and you don't need the rest of Syncshell for it.
 
 ### Screenshots
 
-One click opens a picture in full size.
+Click a picture to see it in full size.
 
 <DemoPictures />
 
@@ -117,7 +117,7 @@ scoop bucket add syncshell https://github.com/syncshell/scoop-bucket
 scoop install syncshell-tui
 ```
 
-Single files for every system, FreeBSD included, are in the
+You can also download it for every system, including FreeBSD, from the
 [releases](https://github.com/syncshell/syncshell-tui/releases).
 
 ## How to use it
@@ -126,32 +126,33 @@ Single files for every system, FreeBSD included, are in the
 syncshell-tui
 ```
 
-It finds a local Syncthing by itself. If none has ever run, it offers to start
-it. The terminal needs at least 44 columns and 16 rows.
+The TUI finds your local Syncthing on its own. If you have never started
+Syncthing, the TUI offers to do it for you. Your terminal needs at least 44
+columns and 16 rows.
 
-The keys to know:
+The most important keys:
 
 | Key          | What it does                        |
 | ------------ | ----------------------------------- |
 | `1` `2` `3`  | overview, notifications, conflicts  |
 | `Tab`        | next view: Files, Folders, Devices  |
-| `j` `k`      | down and up                         |
-| `l` `h`      | to the details and back             |
-| `Enter`      | to the details; there choose        |
-| `Ctrl-Enter` | open in the file manager or program |
-| `a`          | everything the selection can do     |
+| `j` `k`      | move down and up                    |
+| `l` `h`      | go to the details and back          |
+| `Enter`      | go to the details, or open an entry |
+| `Ctrl-Enter` | open in the file manager or its app |
+| `a`          | actions for the selection           |
 | `p`          | pause or resume                     |
 | `/`          | filter the list or search all files |
 | `Ctrl-P`     | add folders and devices, settings   |
-| `?`          | the full list                       |
+| `?`          | show all keys                       |
 
 Arrow keys and the mouse work, too. See
 [all keys and options](/docs/tui/reference/).
 
 ## A remote Syncthing
 
-The simplest way is to run it over SSH on the other computer. It can also
-connect directly. Keep the API key in a file that only you can read:
+The easiest way is to run the TUI on the other computer over SSH. It can also
+connect directly. For that, keep the API key in a file that only you can read:
 
 ```bash
 chmod 600 ~/.config/syncthing-api-key
@@ -161,9 +162,9 @@ syncshell-tui -endpoint https://host.example:8384 \
 
 ## Settings
 
-You don't like the logo at the start, or want other tabs first? Then make a
-settings file. It also has the theme, the icons, the mouse, and a read-only
-mode. This writes one with every setting explained:
+If you don't want the logo at the start, or prefer a different order of tabs,
+create a settings file. You can also set the theme, the icons, the mouse, and a
+read-only mode there. This creates a file with all settings explained:
 
 ```bash
 mkdir -p ~/.config/syncshell
@@ -172,7 +173,7 @@ syncshell-tui -default-config > ~/.config/syncshell/tui.toml
 
 ## Update or remove
 
-With `apt` and `dnf`, updates come with those of the system. Otherwise:
+With `apt` and `dnf`, the TUI is updated together with your system. Otherwise:
 
 ```bash
 mise upgrade github:syncshell/syncshell-tui
@@ -180,7 +181,7 @@ brew upgrade syncshell-tui
 scoop update syncshell-tui
 ```
 
-To remove it, use the line for how you installed it:
+To remove it, use the command that matches how you installed it:
 
 ```bash
 mise unuse -g github:syncshell/syncshell-tui
@@ -190,13 +191,12 @@ brew uninstall syncshell-tui
 scoop uninstall syncshell-tui
 ```
 
-Your settings stay in `~/.config/syncshell`, delete them if you like. Syncthing
-and your files are not touched.
+Your settings stay in `~/.config/syncshell`, and you can delete them too.
+Syncthing and your files stay as they are.
 
 ## Good to know
 
-All systems have the same features, except that resolving conflicts works on
-Linux only. The TUI uses the colors of your terminal and follows them when they
-change, for example with an Omarchy theme. The
-[README](https://github.com/syncshell/syncshell-tui#readme) has all options, and
-the [project overview](/docs/) lists the other interfaces.
+Resolving conflicts only works on Linux for now. Everything else works on all
+systems. The TUI uses the colors of your terminal and follows them when they
+change, for example with an Omarchy theme. The other interfaces are in the
+[project overview](/docs/).

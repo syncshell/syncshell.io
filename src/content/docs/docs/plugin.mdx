@@ -68,21 +68,21 @@ import DemoVideos from "../../../components/DemoVideos.astro"
 - **Devices:** who is connected, and what they share.
 - **Problems:** errors of folders, and what is out of sync.
 
-Each one uses the controls and colors of its shell, and all of them share one
-core, so a status means the same everywhere. On Waybar it is an icon with the
-status, without a panel.
+Each plugin uses the controls and colors of its shell. They all share the same
+core, so a status means the same in every shell. On Waybar, you get an icon with
+the status, but no panel.
 
 ## Demo
 
 ### Videos
 
-Four short ones, each about one thing.
+Four short videos, one for each topic.
 
 <DemoVideos />
 
 ### The Web UI
 
-**Web UI** in the panel opens one of three pages, you choose which in the settings.
+The **Web UI** button in the panel opens one of three pages. You choose which one in the settings.
 
 <DemoPictures />
 
@@ -126,8 +126,8 @@ Keys in the panel: `r` rescans all folders, `w` opens the Web UI, `p` starts or
 stops Syncthing, `s` opens the settings.
 
 The switch at the top starts and stops Syncthing if it runs as your own user
-service. If something else starts it, the panel works all the same, only without
-the switch.
+service. If something else starts it, the panel still works, but without the
+switch.
 
 ### Manage folders and devices from the panel
 
@@ -157,8 +157,8 @@ The colors tell you what happens to a file:
 - **Red:** it was deleted.
 - **Green:** another device is downloading it from this one.
 
-A file you rename or move shows up as deleted and added. Syncthing does not say
-that the two belong together, and the plugin does not guess.
+A file you rename or move shows up as deleted and added, because Syncthing
+reports it that way.
 
 ## Settings
 
