@@ -1,0 +1,73 @@
+/* The list beside the page: that of the start page (PageNav) and that of the
+   docs (Starlight) share their rows. Only the page or part one is at is bright;
+   a closed tool stands in for its page. */
+:root {
+  --row-space: 0.6rem;
+  --row-size: 1rem;
+}
+
+:is(.page-nav a, nav.sidebar ul a, nav.sidebar summary) {
+  padding: var(--row-space) 0.6rem;
+  border-inline-start: 2px solid transparent;
+  border-radius: 0;
+  color: var(--text-weak);
+  font-size: var(--row-size);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+:is(.page-nav a, nav.sidebar ul a, nav.sidebar summary):hover,
+nav.sidebar details:not([open]):has([aria-current]) > summary {
+  color: var(--foreground);
+}
+
+:is(.page-nav, nav.sidebar ul) a[aria-current] {
+  border-color: var(--foreground);
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+/* Starlight: its lists have lines and indents of their own */
+nav.sidebar :is(ul, li) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+nav.sidebar ul ul,
+nav.sidebar ul ul li + li {
+  margin-top: 0.25rem;
+}
+
+nav.sidebar ul ul ul {
+  margin-left: 1rem;
+}
+
+nav.sidebar summary .large {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+nav.sidebar summary .caret {
+  height: calc(var(--row-size) * 1.4);
+}
+
+/* "Interfaces" is a heading */
+nav.sidebar .top-level > li > details > summary {
+  margin-top: 0.75rem;
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+@media (width >= 50rem) {
+  :root {
+    --row-space: 0.3rem;
+    --row-size: 0.875rem;
+  }
+  .page-nav,
+  .sidebar-content {
+    padding: 1.5rem 1rem 1.5rem 1.5rem;
+  }
+}

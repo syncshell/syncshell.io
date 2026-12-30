@@ -1,22 +1,24 @@
 ---
 import type { Video } from "../../content.config"
+
 interface Props {
   video: Video
-  label?: string
 }
-const { video, label } = Astro.props
+const { src, poster, title, width, height } = Astro.props.video
 ---
 
-<video
-  controls
-  muted
-  playsinline
-  poster={video.poster}
-  preload="none"
-  width={video.width}
-  height={video.height}
-  aria-label={label}
->
-  <source src={video.src} type="video/mp4" />
-  <a href={video.src}><slot>Open the {video.title} video</slot></a>
+<video controls muted playsinline poster={poster} preload="none" width={width} height={height} aria-label={title}>
+  <source src={src} type="video/mp4" />
+  <a href={src}>Open the video: {title}</a>
 </video>
+
+<style>
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    background: var(--media-background);
+    object-fit: contain;
+  }
+</style>

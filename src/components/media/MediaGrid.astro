@@ -1,0 +1,51 @@
+---
+interface Props {
+  /** How many figures it holds, which decides how they are laid out. */
+  count: number
+}
+const { count } = Astro.props
+const layout = count === 1 ? "single" : count === 5 ? "five" : count % 3 === 0 ? "threes" : "twos"
+---
+
+<div class:list={["media-grid", "not-content", layout]}>
+  <slot />
+</div>
+
+<style>
+  .media-grid {
+    display: grid;
+    gap: 1px;
+    margin-top: 1.5rem;
+    border: 1px solid var(--border);
+    background: var(--border);
+  }
+  /* three in a row, also on a phone, for looks to compare */
+  .threes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (width > 48rem) {
+    .twos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* two, then three */
+    .five {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .five > :global(*) {
+      grid-column: span 2;
+    }
+    .five > :global(:nth-child(-n + 2)) {
+      grid-column: span 3;
+    }
+  }
+  @media (width <= 48rem) {
+    .threes :global(figcaption) {
+      padding: 0.4rem;
+      font-size: 0.55rem;
+      letter-spacing: 0;
+    }
+    .threes :global(.description) {
+      display: none;
+    }
+  }
+</style>

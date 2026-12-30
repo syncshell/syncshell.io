@@ -1,5 +1,6 @@
 ---
 import { SITE } from "../config/site.mjs"
+
 const groups = [
   {
     title: "Interfaces",
@@ -37,5 +38,53 @@ const groups = [
       </nav>
     ))
   }
-  <p class="footer-note">An independent project, not part of Syncthing. MIT licensed, the Web UI under MPL-2.0.</p>
+  <p class="note">An independent project, not part of Syncthing. MIT licensed, the Web UI under MPL-2.0.</p>
 </footer>
+
+<style>
+  .site-footer {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem 3rem;
+    margin: 0 1rem 1rem;
+    padding: 2.5rem 3rem;
+    border: 1px solid var(--border);
+  }
+  strong {
+    color: var(--foreground);
+    font-weight: 500;
+  }
+  p {
+    margin: 0.4rem 0 0;
+    max-width: 18rem;
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  h2 {
+    margin: 0 0 0.3rem;
+    color: var(--text-weak);
+    font: 0.75rem var(--font-mono);
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .note {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin: 0;
+    color: var(--text-weak);
+  }
+  @media (width <= 34rem) {
+    .site-footer {
+      grid-template-columns: 1fr 1fr;
+      margin: 0 0.5rem 0.5rem;
+      padding: 1.5rem;
+    }
+    .site-footer > div {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

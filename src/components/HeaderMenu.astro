@@ -1,29 +1,68 @@
 ---
 // The same on the start page and in the docs, only the first link changes.
 import { Icon } from "@astrojs/starlight/components"
-import HouseIcon from "./HouseIcon.astro"
-import ThemeSwitch from "./ThemeSwitch.astro"
 import { SITE } from "../config/site.mjs"
+import House from "../icons/house.svg"
+import ThemeSwitch from "./ThemeSwitch.astro"
+
 interface Props {
   to: "home" | "docs"
 }
 const { to } = Astro.props
+const iconSize = "1.15rem"
 ---
 
-<nav class="header-meta" aria-label="Primary navigation">
+<nav class="header-menu" aria-label="Primary navigation">
   {
     to === "docs" ? (
       <a href="/docs/">
-        <Icon name="open-book" size="1.15rem" />
+        <Icon name="open-book" size={iconSize} />
         <span>Docs</span>
       </a>
     ) : (
       <a href="/">
-        <HouseIcon size="1.15rem" />
+        <House width={iconSize} height={iconSize} aria-hidden="true" />
         <span>Home</span>
       </a>
     )
   }
-  <a href={SITE.source}><Icon name="github" size="1.15rem" /><span>GitHub</span></a>
+  <a href={SITE.source}><Icon name="github" size={iconSize} /><span>GitHub</span></a>
   <ThemeSwitch />
 </nav>
+
+<style>
+  .header-menu {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-weak);
+    line-height: 1;
+  }
+  /* Home is a little wider than Docs, the icon stays where it is */
+  a:first-child {
+    min-width: 4.5rem;
+  }
+  a:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  @media (width <= 34rem) {
+    .header-menu {
+      gap: 1rem;
+      font-size: 0.75rem;
+    }
+  }
+  @media (width <= 23rem) {
+    a :global(svg) {
+      display: none;
+    }
+  }
+</style>

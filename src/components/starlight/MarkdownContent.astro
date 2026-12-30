@@ -1,10 +1,11 @@
 ---
 import DefaultMarkdownContent from "@astrojs/starlight/components/MarkdownContent.astro"
 import InterfaceDetails from "../InterfaceDetails.astro"
-const data = Astro.locals.starlightRoute.entry.data
+
+const { order, statusNote, screenshots } = Astro.locals.starlightRoute.entry.data
 ---
 
 <DefaultMarkdownContent>
-  {data.order !== undefined && <InterfaceDetails {...data} />}
+  {order !== undefined && <InterfaceDetails statusNote={statusNote} screenshots={screenshots} />}
   <slot />
 </DefaultMarkdownContent>

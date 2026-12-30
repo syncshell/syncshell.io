@@ -1,16 +1,46 @@
 ---
 import { Icon } from "@astrojs/starlight/components"
-import TagIcon from "./TagIcon.astro"
 import { latestVersion } from "../config/releases.mjs"
+import Tag from "../icons/tag.svg"
+
 interface Props {
   sourceUrl: string
   releaseUrl: string
 }
 const { sourceUrl, releaseUrl } = Astro.props
+const iconSize = "1.1rem"
 ---
 
-<div class="interface-meta">
-  <a href={sourceUrl}><Icon name="github" size="1.1rem" />Source on GitHub</a>
-  <a href={releaseUrl}><TagIcon size="1.1rem" />Tagged releases</a>
-  <span>Latest: <a class="version-badge" href={`${releaseUrl}/latest`}>{latestVersion(releaseUrl)}</a></span>
+<div class="project-links label">
+  <a href={sourceUrl}><Icon name="github" size={iconSize} />Source on GitHub</a>
+  <a href={releaseUrl}><Tag width={iconSize} height={iconSize} aria-hidden="true" />Tagged releases</a>
+  <span>Latest: <a class="version" href={`${releaseUrl}/latest`}>{latestVersion(releaseUrl)}</a></span>
 </div>
+
+<style>
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: 1.25rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text);
+  }
+  a:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+  }
+  .version {
+    margin-left: 0.35rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--brand-accent);
+    text-transform: none;
+  }
+</style>

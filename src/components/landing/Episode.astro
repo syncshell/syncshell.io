@@ -1,0 +1,61 @@
+---
+// An episode of LINUX Unplugged: what is in it, and its video on YouTube.
+interface Props {
+  number: number
+  title: string
+  youtubeId: string
+  videoTitle: string
+}
+const { number, title, youtubeId, videoTitle } = Astro.props
+---
+
+<div>
+  <h3><a href={`https://linuxunplugged.com/${number}`}>{number}: {title}</a></h3>
+  <p><slot /></p>
+</div>
+<a class="video" href={`https://www.youtube.com/watch?v=${youtubeId}`}>
+  <img
+    src={`/media/press/linux-unplugged-${number}.webp`}
+    alt={`Episode ${number} on YouTube: ${videoTitle}`}
+    width="480"
+    height="270"
+    loading="lazy"
+  />
+</a>
+
+<style>
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .video {
+    position: relative;
+    align-self: start;
+  }
+  /* a play sign on the picture, so that it reads as a video */
+  .video::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.75rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: rgb(0 0 0 / 0.75)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath fill='white' d='M0 0l10 6-10 6z'/%3E%3C/svg%3E")
+      55% 50% / 0.8rem no-repeat;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+  .video:hover::after {
+    background-color: var(--brand-blue);
+  }
+  .video:hover img {
+    border-color: var(--brand-accent);
+  }
+  @media (width <= 48rem) {
+    .video {
+      max-width: 20rem;
+    }
+  }
+</style>

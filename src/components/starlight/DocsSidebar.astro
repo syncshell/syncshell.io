@@ -3,4 +3,21 @@ import DefaultSidebar from "@astrojs/starlight/components/Sidebar.astro"
 ---
 
 <DefaultSidebar />
-<p class="sidebar-note">Built around <a href="https://syncthing.net/">Syncthing</a>.</p>
+<p>Built around <a href="https://syncthing.net/">Syncthing</a>.</p>
+
+<style>
+  p {
+    margin: 0 0 2rem;
+    padding-inline-start: 0.7rem;
+    color: var(--text);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    opacity: 0.65;
+    white-space: nowrap;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

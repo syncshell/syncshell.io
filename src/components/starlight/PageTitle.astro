@@ -6,5 +6,15 @@ const { description, sourceUrl, releaseUrl } = Astro.locals.starlightRoute.entry
 ---
 
 <DefaultPageTitle />
-{description && <p class="docs-page-description">{description}</p>}
+{description && <p>{description}</p>}
 {sourceUrl && releaseUrl && <ProjectLinks sourceUrl={sourceUrl} releaseUrl={releaseUrl} />}
+
+<style>
+  p {
+    max-width: 45rem;
+    margin: 1rem 0 0;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+  }
+</style>

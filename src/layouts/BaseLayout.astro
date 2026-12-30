@@ -1,12 +1,12 @@
 ---
-import "../styles/custom.css"
+import "../styles/global.css"
+import SiteHead from "../components/SiteHead.astro"
 import ThemeProvider from "../components/starlight/ThemeProvider.astro"
 import { SITE } from "../config/site.mjs"
 
-const { description, socialImage: image } = SITE
+const { description } = SITE
 const title = `${SITE.name} | GUI, TUI and Web UI for Syncthing`
 const canonicalUrl = new URL(Astro.url.pathname, SITE.origin).href
-const imageUrl = new URL(image, SITE.origin).href
 const websiteJsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -21,33 +21,23 @@ const websiteJsonLd = JSON.stringify({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content="en" />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:alt" content="Syncshell" />
-    <meta property="og:image:width" content={String(SITE.socialImageWidth)} />
-    <meta property="og:image:height" content={String(SITE.socialImageHeight)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imageUrl} />
-    <meta name="twitter:image:alt" content="Syncshell" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#0891d1" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#141111" />
-    <meta name="msapplication-config" content="/browserconfig.xml" />
-    <title>{title}</title>
+    <SiteHead
+      title={title}
+      description={description}
+      robots="index,follow,max-image-preview:large,max-video-preview:-1"
+    />
     <ThemeProvider />
     <script is:inline type="application/ld+json" set:html={websiteJsonLd} />
   </head>
@@ -56,3 +46,19 @@ const websiteJsonLd = JSON.stringify({
     <slot />
   </body>
 </html>
+
+<style>
+  .skip-link {
+    position: fixed;
+    z-index: 100;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.75rem;
+    background: var(--foreground);
+    color: var(--background);
+    transform: translateY(-150%);
+  }
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+</style>

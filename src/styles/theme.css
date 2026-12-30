@@ -9,6 +9,7 @@
   --interactive: hsl(62, 100%, 90%);
   --brand-blue: #0891d1;
   --brand-accent: var(--brand-blue);
+  --media-background: #0e0e14;
   --sidebar-width: 15rem;
   --header-height: 4.5rem;
   --docs-content-start: 2.5rem;
@@ -66,6 +67,7 @@ body {
 a {
   color: var(--foreground);
   text-decoration: none;
+  text-underline-offset: 4px;
 }
 
 a:focus-visible,
@@ -75,17 +77,13 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-.eyebrow {
-  margin: 0 0 0.5rem;
-  color: var(--text-weak);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+/* a box of the start page */
+.panel {
+  padding: 2.5rem 3rem;
+  border: 1px solid var(--border);
 }
 
-.section-heading h2 {
+.panel h2 {
   margin: 0;
   color: var(--foreground);
   font-size: 1.375rem;
@@ -93,8 +91,8 @@ button:focus-visible {
   line-height: 1.25;
 }
 
-.card-version,
-.interface-meta {
+/* small capitals beside a title */
+.label {
   color: var(--text-weak);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -102,9 +100,18 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
-@media (max-width: 48rem) {
+@media (width <= 48rem) {
   :root {
     --header-height: 4rem;
+  }
+  .panel {
+    padding: 2rem;
+  }
+}
+
+@media (width <= 34rem) {
+  .panel {
+    padding: 1.5rem;
   }
 }
 
