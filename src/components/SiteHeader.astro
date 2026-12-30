@@ -19,7 +19,7 @@ import HeaderMenu from "./HeaderMenu.astro"
     height: var(--header-height);
     align-items: center;
     justify-content: space-between;
-    padding: 1.5rem;
+    padding-inline: var(--header-pad);
     border-bottom: 1px solid var(--border);
     background: var(--background);
   }
@@ -40,11 +40,6 @@ import HeaderMenu from "./HeaderMenu.astro"
   @media (width <= 68rem) {
     .subtitle {
       display: none;
-    }
-  }
-  @media (width <= 34rem) {
-    .site-header {
-      padding: 1rem;
     }
   }
 </style>
