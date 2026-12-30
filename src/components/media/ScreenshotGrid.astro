@@ -1,6 +1,9 @@
 ---
 import type { Screenshot as Image } from "../../content.config"
+import Figure from "./Figure.astro"
+import MediaGrid from "./MediaGrid.astro"
 import Screenshot from "./Screenshot.astro"
+
 interface Props {
   images: Image[]
   /** Only the titles, for a glimpse. */
@@ -9,16 +12,12 @@ interface Props {
 const { images, short = false } = Astro.props
 ---
 
-<div class:list={["demo-screenshot-grid", { "is-threes": images.length % 3 === 0, "is-five": images.length === 5 }]}>
+<MediaGrid count={images.length}>
   {
     images.map((image) => (
-      <figure class="demo-figure">
+      <Figure title={image.caption} description={short ? undefined : image.description}>
         <Screenshot image={image} />
-        <figcaption>
-          <span class="demo-caption-title">{image.caption}</span>
-          {!short && image.description && <span class="demo-caption-description">{image.description}</span>}
-        </figcaption>
-      </figure>
+      </Figure>
     ))
   }
-</div>
+</MediaGrid>

@@ -1,0 +1,32 @@
+---
+// What start page and docs have in common in their head.
+import mono from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url"
+import monoBold from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2?url"
+import { SITE } from "../config/site.mjs"
+
+interface Props {
+  title: string
+  description: string
+  robots?: string
+}
+const { title, description, robots = "index,follow,max-image-preview:large" } = Astro.props
+const imageUrl = new URL(SITE.socialImage, SITE.origin).href
+const imageAlt = "Syncshell. Best in class open source interfaces to Syncthing"
+---
+
+<meta name="robots" content={robots} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:image:width" content={String(SITE.socialImageWidth)} />
+<meta property="og:image:height" content={String(SITE.socialImageHeight)} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#0891d1" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#141111" />
+<meta name="msapplication-config" content="/browserconfig.xml" />
+{[mono, monoBold].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}

@@ -1,18 +1,17 @@
 ---
+import Figure from "./media/Figure.astro"
+import MediaGrid from "./media/MediaGrid.astro"
 import Video from "./media/Video.astro"
+
 const { videos = [] } = Astro.locals.starlightRoute.entry.data
 ---
 
-<div class="demo-video-grid">
+<MediaGrid count={videos.length}>
   {
     videos.map((video) => (
-      <figure class="demo-figure">
+      <Figure title={video.title} description={video.description}>
         <Video video={video} />
-        <figcaption>
-          <span class="demo-caption-title">{video.title}</span>
-          <span class="demo-caption-description">{video.description}</span>
-        </figcaption>
-      </figure>
+      </Figure>
     ))
   }
-</div>
+</MediaGrid>

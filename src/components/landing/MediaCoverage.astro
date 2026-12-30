@@ -1,0 +1,77 @@
+---
+import Episode from "./Episode.astro"
+import TextSection from "./TextSection.astro"
+---
+
+<TextSection title="Media" id="media-coverage">
+  <div class="row">
+    <p>
+      <a href="https://linuxunplugged.com/">LINUX Unplugged</a>, a weekly podcast about Linux, keeps coming back to
+      Syncthing, and in August 2026 Syncshell made it onto the show. Two episodes worth hearing:
+    </p>
+    <a class="cover" href="https://linuxunplugged.com/">
+      <img
+        src="/media/press/linux-unplugged-2026-12.webp"
+        alt="Cover of the podcast LINUX Unplugged"
+        width="360"
+        height="360"
+        loading="lazy"
+      />
+    </a>
+  </div>
+  <div class="row">
+    <Episode number={682} title="Oops! All Shells!" youtubeId="NEPholqm5M4" videoTitle="Quickshell rising">
+      How Quickshell lets you build your own desktop out of small parts. Chris Fisher finds Syncshell among the Omarchy
+      plugins (<a href="https://linuxunplugged.com/682?t=1085">from 18:05</a>). Also a tip from a listener: let all your
+      devices sync with one that is always on, and you get fewer conflicts (<a
+        href="https://linuxunplugged.com/682?t=2627">from 43:47</a
+      >).
+    </Episode>
+  </div>
+  <div class="row">
+    <Episode
+      number={681}
+      title="Ain't Nothing But a Syncthing"
+      youtubeId="PzMjD2CQnDc"
+      videoTitle="Syncthing saves the day"
+    >
+      Not about us, but worth hearing if you want to leave Dropbox. Chris moves to Syncthing and tells what is
+      different: there is no account, your devices know each other by their keys, and you can see which device has which
+      file (<a href="https://linuxunplugged.com/681?t=2026">from 33:46</a>).
+    </Episode>
+  </div>
+  <p class="credit">
+    Pictures: <a href="https://www.jupiterbroadcasting.com/">Jupiter Broadcasting</a>,{" "}<a
+      href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a
+    >
+  </p>
+</TextSection>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 13rem;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .row :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+  }
+  .cover {
+    width: 6rem;
+  }
+  .credit,
+  .credit a {
+    color: var(--text-weak);
+    font-size: 0.75rem;
+  }
+  @media (width <= 48rem) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+</style>

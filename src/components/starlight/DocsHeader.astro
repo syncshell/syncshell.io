@@ -6,6 +6,39 @@ import HeaderMenu from "../HeaderMenu.astro"
 
 <div class="docs-header">
   <Brand />
-  <div class="docs-search"><Search /></div>
-  <HeaderMenu to="home" />
+  <div class="search"><Search /></div>
+  <div class="menu"><HeaderMenu to="home" /></div>
 </div>
+
+<style>
+  .docs-header {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    /* The search field starts where the text of the page does. */
+    grid-template-columns:
+      calc(var(--sidebar-width) + var(--docs-content-start) - var(--header-pad) - 1.5rem)
+      minmax(12rem, 22rem) 1fr;
+    gap: 1.5rem;
+  }
+  .search {
+    min-width: 0;
+  }
+  .menu {
+    justify-self: end;
+  }
+  /* From here on the docs have their round menu button on the right. */
+  @media (width < 50rem) {
+    .docs-header {
+      grid-template-columns: 1fr auto auto;
+      gap: 0.75rem;
+    }
+    .search {
+      justify-self: end;
+    }
+    .menu :global(a) {
+      display: none;
+    }
+  }
+</style>

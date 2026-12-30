@@ -4,8 +4,42 @@ import HeaderMenu from "./HeaderMenu.astro"
 ---
 
 <header class="site-header">
-  <div class="brand-cluster">
-    <Brand /><span class="brand-subtitle">Open source quality of life tooling for Syncthing</span>
+  <div class="name">
+    <Brand /><span class="subtitle">Open source quality of life tooling for Syncthing</span>
   </div>
   <HeaderMenu to="docs" />
 </header>
+
+<style>
+  .site-header {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    display: flex;
+    height: var(--header-height);
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--header-pad);
+    border-bottom: 1px solid var(--border);
+    background: var(--background);
+  }
+  /* The line beside the name stands on the same line as its letters. */
+  .name {
+    display: flex;
+    min-width: 0;
+    align-items: baseline;
+    gap: 1.25rem;
+  }
+  .subtitle {
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 0;
+    white-space: nowrap;
+  }
+  @media (width <= 68rem) {
+    .subtitle {
+      display: none;
+    }
+  }
+</style>

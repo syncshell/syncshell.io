@@ -1,14 +1,70 @@
 ---
-import logo from "../assets/sync-logo.svg?raw"
-import name from "../assets/wordmark.svg?raw"
-
-// Both cut to what is drawn, so that they are equally tall: from the top of the
-// l to the baseline. The y hangs below.
-const symbol = logo.replace('viewBox="0 0 64 64"', 'viewBox="7 7 50 50"')
-const wordmark = name
-  .replace(/<svg[^>]*>/, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.96 15.56 265.1 41.44" aria-hidden="true">')
-  .replaceAll("#f2eded", "currentColor")
-  .replaceAll("#0891d1", "var(--brand-blue)")
+import Logo from "../assets/sync-logo.svg"
+import Wordmark from "../assets/wordmark.svg"
 ---
 
-<a class="brand" href="/" aria-label="Syncshell home"><Fragment set:html={symbol} /><Fragment set:html={wordmark} /></a>
+{/* Inline, so that a round goes on from the last page before the first paint. */}
+<script is:inline>
+  // The logo in the header moves while somebody scrolls, clicks or types. It
+  // always finishes its round, also on the next page, and then rests.
+  {
+    const root = document.documentElement
+    const round = 4480
+    let last = 0
+    let started = Number(sessionStorage.logoStarted)
+    const move = () => {
+      root.style.setProperty("--sync-logo-delay", `${started - Date.now()}ms`)
+      root.dataset.syncing = ""
+      const untilEnd = () => round - ((Date.now() - started) % round)
+      const end = () => {
+        if (Date.now() - last < 1000) return setTimeout(end, untilEnd())
+        started = 0
+        sessionStorage.removeItem("logoStarted")
+        delete root.dataset.syncing
+      }
+      setTimeout(end, untilEnd())
+    }
+    const wake = () => {
+      last = Date.now()
+      if (started) return
+      started = last
+      sessionStorage.logoStarted = started
+      move()
+    }
+    if (started) move()
+    for (const type of ["scroll", "pointerdown", "keydown"])
+      addEventListener(type, wake, { capture: true, passive: true })
+  }
+</script>
+<a class="brand" href="/" aria-label="Syncshell home">
+  {/* Both cut to what is drawn, from the top of the l to the baseline, so that they are equally tall. */}
+  <Logo viewBox="7 7 50 50" />
+  <Wordmark viewBox="3.96 15.56 265.1 41.44" width={undefined} height={undefined} aria-hidden="true" />
+</a>
+
+<style>
+  .brand {
+    --brand-height: 1.85rem;
+    --sync-accent: var(--brand-blue);
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    gap: 0.6rem;
+    color: var(--foreground);
+  }
+  /* Drawn letters instead of text, so that no font loads and nothing flickers. */
+  svg {
+    display: block;
+    height: var(--brand-height);
+    overflow: visible;
+  }
+  svg :global([fill="#f2eded"]) {
+    fill: currentColor;
+  }
+  @media (width <= 34rem) {
+    .brand {
+      --brand-height: 1.1rem;
+      gap: 0.4rem;
+    }
+  }
+</style>

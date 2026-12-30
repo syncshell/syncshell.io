@@ -1,22 +1,32 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content"
-import type { InterfaceData } from "../content.config"
+import MediaCoverage from "../components/landing/MediaCoverage.astro"
+import TextSection from "../components/landing/TextSection.astro"
+import Figure from "../components/media/Figure.astro"
+import MediaGrid from "../components/media/MediaGrid.astro"
 import Screenshot from "../components/media/Screenshot.astro"
 import ScreenshotGrid from "../components/media/ScreenshotGrid.astro"
 import Video from "../components/media/Video.astro"
-import SiteHeader from "../components/SiteHeader.astro"
 import PageNav from "../components/PageNav.astro"
 import SiteFooter from "../components/SiteFooter.astro"
-import { SITE } from "../config/site.mjs"
-import BaseLayout from "../layouts/BaseLayout.astro"
+import SiteHeader from "../components/SiteHeader.astro"
 import { latestVersion } from "../config/releases.mjs"
+import { SITE } from "../config/site.mjs"
+import type { InterfaceData } from "../content.config"
+import BaseLayout from "../layouts/BaseLayout.astro"
+
 type InterfacePage = CollectionEntry<"docs"> & { data: InterfaceData }
-const docs = await getCollection("docs")
-const interfaces = docs
+const interfaces = (await getCollection("docs"))
   .filter((page): page is InterfacePage => page.data.order !== undefined)
   .sort((a, b) => a.data.order - b.data.order)
-const video = interfaces.find((page) => page.id === "docs/plugin")?.data.videos?.[0]
-const screenshot = interfaces.find((page) => page.id === "docs/web")?.data.screenshots?.[0]
+const dataOf = (id: string) => interfaces.find((page) => page.id === id)?.data
+
+const pluginVideo = dataOf("docs/plugin")?.videos?.[0]
+const webPicture = dataOf("docs/web")?.screenshots[0]
+const desktopPictures = dataOf("docs/desktop")?.screenshots
+if (!pluginVideo || !webPicture || !desktopPictures)
+  throw new Error("The start page needs a plugin video, a Web UI picture and desktop pictures")
+
 const values = [
   ["Private", "None of your data is ever stored anywhere else other than on your computers."],
   ["Encrypted", "All communication is secured using TLS."],
@@ -27,13 +37,10 @@ const values = [
   ],
   ["Open development", "Any bugs found are immediately visible for anyone to browse, no hidden flaws."],
 ]
-const desktop = interfaces.find((page) => page.id === "docs/desktop")?.data.screenshots
-if (!video || !screenshot || !desktop)
-  throw new Error("The homepage requires a plugin video, a Web UI screenshot and desktop screenshots")
 ---
 
 <BaseLayout>
-  <div class="site-shell landing-shell">
+  <div class="shell">
     <SiteHeader />
     <PageNav
       items={[
@@ -43,189 +50,254 @@ if (!video || !screenshot || !desktop)
         ["Media coverage", "media-coverage"],
       ]}
     />
-    <main id="main" class="landing-main">
-      <div class="home-page">
-        <section class="section-block about-block" id="mission-and-values" aria-labelledby="what-title">
-          <h2 id="what-title">What</h2>
-          <div>
-            <blockquote cite="https://syncthing.net/">
-              <a href="https://syncthing.net/">Syncthing</a> is a continuous file synchronization program. It synchronizes
-              files between two or more computers in real time, safely protected from prying eyes. Your data is your data
-              alone and you deserve to choose where it is stored, whether it is shared with some third party, and how it's
-              transmitted over the internet.
-            </blockquote>
-            <p>
-              <a href={SITE.source}>Syncshell</a> provides best in class open source tooling around that synchronization engine:
-            </p>
-            <ul>
-              <li>Interfaces: desktop (GUI), terminal, browser, Linux shell plugins and tray icons</li>
-              <li>Server integration: syncshell-server <span class="soon">coming soon</span></li>
-              <li>Safe agentic tooling: MCP server and friends <span class="soon">coming soon</span></li>
-            </ul>
-          </div>
-        </section>
-        <section class="section-block about-block" aria-labelledby="values-title">
-          <h2 id="values-title">Values</h2>
-          <div>
-            <p>Our values strongly align with the <a href="https://syncthing.net/">Syncthing project</a>:</p>
-            <dl>
-              {
-                values.map(([name, text]) => (
-                  <div>
-                    <dt>{name}</dt>
-                    <dd>{text}</dd>
-                  </div>
-                ))
-              }
-            </dl>
-          </div>
-        </section>
-        <section class="section-block about-block" aria-labelledby="mission-title">
-          <h2 id="mission-title">Mission</h2>
-          <div>
-            <p>
-              We believe that tooling and interfaces must evolve continuously and change with the needs of the broader
-              community: power users, and people who don't spend all their time programming against an API. We seek to
-              provide additional quality of life tooling that
-            </p>
-            <ul>
-              <li>is easy to set up and use</li>
-              <li>looks polished</li>
-              <li>is fast and reliable</li>
-              <li>works cross platform</li>
-              <li>is built on UI primitives that others can build on top of</li>
-            </ul>
-          </div>
-        </section>
-        <section class="hero" id="best-in-class-ui" aria-labelledby="hero-title">
-          <div class="hero-content">
-            <h1 class="landing-heading" id="hero-title">Best in class interfaces for Syncthing</h1>
-            <p class="hero-description">
-              Syncshell brings Syncthing controls to your desktop shell and your browser. <br class="desktop-break" />
-              If you live in a terminal, there is a TUI. If you hate TUIs, there is a GUI :)
-            </p>
-            <a class="hero-link" href="/docs/">Explore the project <span aria-hidden="true">&#8599;</span></a>
-          </div>
-        </section>
-        <section class="section-block" aria-labelledby="demo-title">
-          <div class="section-heading landing-demo-heading">
-            <h2 id="demo-title">See Syncshell</h2>
-            <span class="section-note">The shell plugin and the Web UI</span>
-          </div>
-          <div class="showcase-grid">
-            <figure class="demo-figure">
-              <Video video={video} label={video.title}>Open the file activity video</Video>
-              <figcaption>
-                <a class="demo-caption-title" href="/docs/plugin/"
-                  >Quickshell plugins <span aria-hidden="true">&#8599;</span></a
-                ><span class="demo-caption-description">File activity from the bar.</span>
-              </figcaption>
-            </figure>
-            <figure class="demo-figure">
-              <Screenshot image={screenshot} />
-              <figcaption>
-                <a class="demo-caption-title" href="/docs/web/">Web UI <span aria-hidden="true">&#8599;</span></a><span
-                  class="demo-caption-description">Every file with its state, folders, and devices.</span
-                >
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-        <section class="section-block" aria-labelledby="desktop-title">
-          <div class="section-heading landing-demo-heading">
-            <h2 id="desktop-title"><a href="/docs/desktop/">Desktop app</a></h2>
-            <span class="section-note">For Linux, macOS and Windows</span>
-          </div>
-          <ScreenshotGrid images={desktop} short />
-        </section>
-        <section class="section-block" id="choose-your-interface" aria-labelledby="interfaces-title">
-          <div class="section-heading">
-            <h2 id="interfaces-title">Choose your interface</h2>
-          </div>
-          <div class="interface-grid">
-            {
-              interfaces.map((page) => (
-                <a class="interface-card" href={`/${page.id}/`}>
-                  <div class="interface-card-heading">
-                    <h3>{page.data.title}</h3>
-                    <span class="card-direction" aria-hidden="true">
-                      &#8599;
-                    </span>
-                  </div>
-                  <p>{page.data.summary}</p>
-                  <span class="card-version">{latestVersion(page.data.releaseUrl)}</span>
-                </a>
-              ))
-            }
-          </div>
-        </section>
-        <section class="section-block about-block" id="media-coverage" aria-labelledby="media-title">
-          <h2 id="media-title">Media</h2>
-          <div class="press">
-            <div class="press-row">
-              <p>
-                <a href="https://linuxunplugged.com/">LINUX Unplugged</a>, a weekly podcast about Linux, keeps coming
-                back to Syncthing, and in August 2026 Syncshell made it onto the show. Two episodes worth hearing:
-              </p>
-              <a class="press-cover" href="https://linuxunplugged.com/">
-                <img
-                  src="/media/press/linux-unplugged-2026-12.webp"
-                  alt="Cover of the podcast LINUX Unplugged"
-                  width="360"
-                  height="360"
-                  loading="lazy"
-                />
-              </a>
-            </div>
-            <div class="press-row">
+    <main id="main">
+      <TextSection title="What" id="mission-and-values">
+        <blockquote cite="https://syncthing.net/">
+          <a href="https://syncthing.net/">Syncthing</a> is a continuous file synchronization program. It synchronizes files
+          between two or more computers in real time, safely protected from prying eyes. Your data is your data alone and
+          you deserve to choose where it is stored, whether it is shared with some third party, and how it's transmitted over
+          the internet.
+        </blockquote>
+        <p>
+          <a href={SITE.source}>Syncshell</a> provides best in class open source tooling around that synchronization engine:
+        </p>
+        <ul>
+          <li>Interfaces: desktop (GUI), terminal, browser, Linux shell plugins and tray icons</li>
+          <li>Server integration: syncshell-server <span class="soon">coming soon</span></li>
+          <li>Safe agentic tooling: MCP server and friends <span class="soon">coming soon</span></li>
+        </ul>
+      </TextSection>
+      <TextSection title="Values">
+        <p>Our values strongly align with the <a href="https://syncthing.net/">Syncthing project</a>:</p>
+        <dl>
+          {
+            values.map(([name, text]) => (
               <div>
-                <h3><a href="https://linuxunplugged.com/682">682: Oops! All Shells!</a></h3>
-                <p>
-                  How Quickshell lets you build your own desktop out of small parts. Chris Fisher finds Syncshell among
-                  the Omarchy plugins (<a href="https://linuxunplugged.com/682?t=1085">from 18:05</a>). Also a tip from
-                  a listener: let all your devices sync with one that is always on, and you get fewer conflicts (<a
-                    href="https://linuxunplugged.com/682?t=2627">from 43:47</a
-                  >).
-                </p>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
               </div>
-              <a class="press-video" href="https://www.youtube.com/watch?v=NEPholqm5M4">
-                <img
-                  src="/media/press/linux-unplugged-682.webp"
-                  alt="Episode 682 on YouTube: Quickshell rising"
-                  width="480"
-                  height="270"
-                  loading="lazy"
-                />
+            ))
+          }
+        </dl>
+      </TextSection>
+      <TextSection title="Mission">
+        <p>
+          We believe that tooling and interfaces must evolve continuously and change with the needs of the broader
+          community: power users, and people who don't spend all their time programming against an API. We seek to
+          provide additional quality of life tooling that
+        </p>
+        <ul>
+          <li>is easy to set up and use</li>
+          <li>looks polished</li>
+          <li>is fast and reliable</li>
+          <li>works cross platform</li>
+          <li>is built on UI primitives that others can build on top of</li>
+        </ul>
+      </TextSection>
+      <section class="panel" id="best-in-class-ui" aria-labelledby="hero-title">
+        <h1 id="hero-title">Best in class interfaces for Syncthing</h1>
+        <p class="hero-text">
+          Syncshell brings Syncthing controls to your desktop shell and your browser. <br class="wide-only" />
+          If you live in a terminal, there is a TUI. If you hate TUIs, there is a GUI :)
+        </p>
+        <a class="hero-link" href="/docs/">Explore the project <span aria-hidden="true">&#8599;</span></a>
+      </section>
+      <section class="panel" aria-labelledby="demo-title">
+        <div class="heading">
+          <h2 id="demo-title">See Syncshell</h2>
+          <span class="note">The shell plugin and the Web UI</span>
+        </div>
+        <MediaGrid count={2}>
+          <Figure title="Quickshell plugins" href="/docs/plugin/" description="File activity from the bar.">
+            <Video video={pluginVideo} />
+          </Figure>
+          <Figure title="Web UI" href="/docs/web/" description="Every file with its state, folders, and devices.">
+            <Screenshot image={webPicture} />
+          </Figure>
+        </MediaGrid>
+      </section>
+      <section class="panel" aria-labelledby="desktop-title">
+        <div class="heading">
+          <h2 id="desktop-title"><a href="/docs/desktop/">Desktop app</a></h2>
+          <span class="note">For Linux, macOS and Windows</span>
+        </div>
+        <ScreenshotGrid images={desktopPictures} short />
+      </section>
+      <section class="panel" id="choose-your-interface" aria-labelledby="interfaces-title">
+        <h2 id="interfaces-title">Choose your interface</h2>
+        <div class="cards">
+          {
+            interfaces.map(({ id, data }) => (
+              <a class="card" href={`/${id}/`}>
+                <div class="card-heading">
+                  <h3>{data.title}</h3>
+                  <span class="arrow" aria-hidden="true">
+                    &#8599;
+                  </span>
+                </div>
+                <p>{data.summary}</p>
+                <span class="card-version label">{latestVersion(data.releaseUrl)}</span>
               </a>
-            </div>
-            <div class="press-row">
-              <div>
-                <h3><a href="https://linuxunplugged.com/681">681: Ain't Nothing But a Syncthing</a></h3>
-                <p>
-                  Not about us, but worth hearing if you want to leave Dropbox. Chris moves to Syncthing and tells what
-                  is different: there is no account, your devices know each other by their keys, and you can see which
-                  device has which file (<a href="https://linuxunplugged.com/681?t=2026">from 33:46</a>).
-                </p>
-              </div>
-              <a class="press-video" href="https://www.youtube.com/watch?v=PzMjD2CQnDc">
-                <img
-                  src="/media/press/linux-unplugged-681.webp"
-                  alt="Episode 681 on YouTube: Syncthing saves the day"
-                  width="480"
-                  height="270"
-                  loading="lazy"
-                />
-              </a>
-            </div>
-            <p class="press-credit">
-              Pictures: <a href="https://www.jupiterbroadcasting.com/">Jupiter Broadcasting</a>,{" "}<a
-                href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a
-              >
-            </p>
-          </div>
-        </section>
-      </div>
+            ))
+          }
+        </div>
+      </section>
+      <MediaCoverage />
     </main>
     <SiteFooter />
   </div>
 </BaseLayout>
+
+<style>
+  .shell {
+    min-height: 100vh;
+  }
+  main {
+    min-width: 0;
+    padding: 1rem;
+  }
+  main > :global(section + section) {
+    margin-top: 1rem;
+  }
+  main > :global(section[id]) {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+
+  h1 {
+    max-width: 48rem;
+    margin: 0;
+    color: var(--foreground);
+    font-size: clamp(1.8rem, 3.3vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+  }
+  .hero-text {
+    max-width: 43rem;
+    margin: 1.1rem 0 1.5rem;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .hero-link {
+    color: var(--brand-accent);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+  .hero-link:hover {
+    text-decoration: underline;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+  }
+  dt {
+    color: var(--foreground);
+  }
+  .soon {
+    margin-left: 0.4rem;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text-weak);
+    font: 0.72rem var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .note {
+    color: var(--text-weak);
+    font: 0.75rem var(--font-mono);
+  }
+
+  .cards {
+    display: grid;
+    margin-top: 2rem;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card {
+    display: flex;
+    min-width: 0;
+    min-height: 10rem;
+    flex-direction: column;
+    padding: 1.5rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .card:hover {
+    background: var(--surface);
+  }
+  .card-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .card h3 {
+    margin: 0 0 0.65rem;
+    color: var(--foreground);
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  .card p {
+    max-width: 30rem;
+    margin: 0;
+    color: var(--text);
+  }
+  .card-version {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    color: var(--brand-accent);
+    text-transform: none;
+  }
+  .arrow {
+    color: var(--text-weak);
+  }
+
+  @media (width >= 72rem) {
+    .shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+    }
+    .shell > :global(header) {
+      grid-column: 1 / -1;
+    }
+    .shell > :global(nav) {
+      grid-row: 2 / span 2;
+    }
+    .shell > :global(footer) {
+      grid-column: 2;
+    }
+  }
+  @media (width <= 48rem) {
+    dl {
+      display: grid;
+      gap: 0.75rem;
+    }
+    dl > div {
+      grid-template-columns: 1fr;
+    }
+    .heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .wide-only {
+      display: none;
+    }
+  }
+  @media (width <= 34rem) {
+    main {
+      padding: 0.5rem;
+    }
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

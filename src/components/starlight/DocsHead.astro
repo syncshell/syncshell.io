@@ -1,0 +1,14 @@
+---
+import DefaultHead from "@astrojs/starlight/components/Head.astro"
+import { SITE } from "../../config/site.mjs"
+import SiteHead from "../SiteHead.astro"
+
+const { entry } = Astro.locals.starlightRoute
+---
+
+<DefaultHead />
+<SiteHead
+  title={`${entry.data.title} | ${SITE.name}`}
+  description={entry.data.description ?? SITE.description}
+  robots={entry.id === "404" ? "noindex,follow" : undefined}
+/>

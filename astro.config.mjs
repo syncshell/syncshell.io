@@ -21,9 +21,9 @@ export default defineConfig({
       tableOfContents: false,
       credits: false,
       expressiveCode: { plugins: [latestInCode] },
-      customCss: ["./src/styles/custom.css"],
+      customCss: ["./src/styles/global.css"],
       components: {
-        Head: "./src/components/starlight/SeoHead.astro",
+        Head: "./src/components/starlight/DocsHead.astro",
         Header: "./src/components/starlight/DocsHeader.astro",
         MarkdownContent: "./src/components/starlight/MarkdownContent.astro",
         PageTitle: "./src/components/starlight/PageTitle.astro",

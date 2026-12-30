@@ -1,0 +1,72 @@
+---
+// The title stands above the picture or video.
+interface Props {
+  title: string
+  description?: string
+  /** Makes the title a link to the page it is about. */
+  href?: string
+}
+const { title, description, href } = Astro.props
+---
+
+<figure>
+  <slot />
+  <figcaption class:list={{ linked: href }}>
+    {
+      href ? (
+        <a class="title" href={href}>
+          {title} <span aria-hidden="true">&#8599;</span>
+        </a>
+      ) : (
+        <span class="title">{title}</span>
+      )
+    }
+    {description && <span class="description">{description}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  figure {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    margin: 0;
+    background: var(--background);
+  }
+  figcaption {
+    order: -1;
+    flex: 1;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-weak);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .title,
+  .description {
+    display: block;
+  }
+  .description {
+    margin-top: 0.35rem;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: normal;
+    line-height: 1.4;
+    text-transform: none;
+  }
+  .linked {
+    padding: 0.85rem 1rem;
+  }
+  .linked .title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    color: var(--foreground);
+  }
+  .linked .title:hover {
+    color: var(--brand-accent);
+  }
+</style>

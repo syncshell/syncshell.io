@@ -1,11 +1,13 @@
 ---
+interface Props {
+  /** Label and id of each part of the page. */
+  items: [label: string, id: string][]
+}
 const { items } = Astro.props
 ---
 
 <nav class="page-nav" aria-label="On this page">
-  <div>
-    {items.map(([label, id]: [string, string]) => <a href={`#${id}`}>{label}</a>)}
-  </div>
+  {items.map(([label, id]) => <a href={`#${id}`}>{label}</a>)}
 </nav>
 <script>
   const links = [...document.querySelectorAll<HTMLAnchorElement>(".page-nav a")]
@@ -23,3 +25,22 @@ const { items } = Astro.props
   addEventListener("resize", mark)
   mark()
 </script>
+
+<style>
+  /* The rows look like those of the docs, see side-nav.css. */
+  .page-nav {
+    position: sticky;
+    top: var(--header-height);
+    display: flex;
+    height: calc(100vh - var(--header-height));
+    flex-direction: column;
+    gap: 0.25rem;
+    border-right: 1px solid var(--border);
+    font-family: var(--font-mono);
+  }
+  @media (width < 72rem) {
+    .page-nav {
+      display: none;
+    }
+  }
+</style>
