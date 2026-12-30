@@ -4,7 +4,7 @@ description: Syncthing activity and everyday folder controls in your desktop she
 summary: Follow file activity, manage folders and devices, and open the Web UI from
   your bar. For Quickshell desktops, and for Noctalia and Waybar.
 order: 1
-statusNote: Stable on Omarchy, Dux Shell and Noctalia, in beta on the other shells.
+statusNote: Stable on Omarchy, Dux Shell and Noctalia, in beta or alpha on the others.
 sourceUrl: https://github.com/syncshell/syncshell
 releaseUrl: https://github.com/syncshell/syncshell/releases
 videos:
@@ -61,6 +61,7 @@ screenshots:
 
 import DemoPictures from "../../../components/DemoPictures.astro"
 import DemoVideos from "../../../components/DemoVideos.astro"
+import ScreenshotGrid from "../../../components/media/ScreenshotGrid.astro"
 
 ## What it shows
 
@@ -80,6 +81,58 @@ Four short videos, one for each topic.
 
 <DemoVideos />
 
+### In every shell
+
+The same panel in the look of each shell, and as an app for other Linux
+desktops.
+
+<ScreenshotGrid
+  images={[
+    {
+      src: "/media/plugin/shell-caelestia-2026-12-30.webp",
+      alt: "Add folder in the panel on Caelestia",
+      caption: "Caelestia",
+      width: 1200,
+      height: 900,
+    },
+    {
+      src: "/media/plugin/shell-illogical-2026-12-30.webp",
+      alt: "The panel with Add folder on Illogical Impulse",
+      caption: "Illogical Impulse",
+      width: 1200,
+      height: 900,
+    },
+    {
+      src: "/media/plugin/shell-dux-2026-12-30.webp",
+      alt: "The panel with Add folder on Dux Shell",
+      caption: "Dux Shell",
+      width: 1200,
+      height: 900,
+    },
+    {
+      src: "/media/plugin/shell-noctalia-2026-12-30.webp",
+      alt: "Add folder in the panel on Noctalia",
+      caption: "Noctalia",
+      width: 1200,
+      height: 900,
+    },
+    {
+      src: "/media/plugin/shell-ubuntu-2026-12-30.webp",
+      alt: "The Linux app with Add folder on Ubuntu, light",
+      caption: "Linux app, light (Ubuntu)",
+      width: 1200,
+      height: 900,
+    },
+    {
+      src: "/media/plugin/shell-mint-2026-12-30.webp",
+      alt: "The Linux app with Add folder on Linux Mint, dark",
+      caption: "Linux app, dark (Linux Mint)",
+      width: 1200,
+      height: 900,
+    },
+  ]}
+/>
+
 ### The Web UI
 
 The **Web UI** button in the panel opens one of three pages. You choose which one in the settings.
@@ -88,15 +141,19 @@ The **Web UI** button in the panel opens one of three pages. You choose which on
 
 ## Install
 
-| Shell             | Built on   | Status  |
-| ----------------- | ---------- | ------- |
-| Omarchy           | Quickshell | Stable  |
-| Dux Shell (DMS)   | Quickshell | Stable  |
-| Caelestia         | Quickshell | Beta    |
-| Illogical Impulse | Quickshell | Beta    |
-| Noctalia          | Its own    | Stable  |
-| Waybar            | Its own    | Beta    |
-| Ambxst, iNiR      | Quickshell | Planned |
+| Shell or desktop          | Built on      | Status  |
+| ------------------------- | ------------- | ------- |
+| Omarchy                   | Quickshell    | Stable  |
+| Dux Shell (DMS)           | Quickshell    | Stable  |
+| Noctalia                  | Its own       | Stable  |
+| Illogical Impulse         | Quickshell    | Beta    |
+| Caelestia                 | Quickshell    | Beta    |
+| Waybar                    | Its own       | Alpha   |
+| GNOME and KDE, on Wayland | The Linux app | Alpha   |
+| Cinnamon, on X11          | The Linux app | Alpha   |
+| Ambxst, iNiR              | Quickshell    | Planned |
+
+The Linux app cannot be downloaded yet.
 
 **Omarchy**, with one command:
 
@@ -206,6 +263,16 @@ omarchy-restart-shell
 To remove it, select **Cleanly remove Syncthing plugin** in its settings.
 Syncthing, its settings, and your files stay as they are, and you get
 Syncthing's own Web UI back.
+
+## What comes next
+
+- Illogical Impulse and Caelestia out of beta
+- Noctalia's plugin store
+- the Linux app for GNOME, KDE and Cinnamon, ready to install
+- plugins for Ambxst and iNiR
+
+What changed in each release is in the
+[changelog](https://github.com/syncshell/syncshell/blob/main/CHANGELOG.md).
 
 ## Good to know
 
