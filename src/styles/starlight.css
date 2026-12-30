@@ -1,13 +1,3 @@
-.sidebar-note {
-  /* as far from the list as Overview is from Interfaces */
-  margin: -0.325rem 0 2rem;
-  padding-inline-start: 0.5rem;
-  color: var(--text);
-  font-size: 0.875rem;
-  opacity: 0.65;
-  line-height: 1.5;
-}
-
 body > .page {
   font-family: var(--font-mono);
 }
@@ -20,33 +10,6 @@ body > .page > header {
 body > .page .sidebar-pane {
   border-color: var(--border);
   background: var(--background);
-}
-
-body > .page nav.sidebar a {
-  color: var(--text);
-  font-size: 0.875rem;
-  opacity: 0.65;
-}
-
-body > .page nav.sidebar .sidebar-note a {
-  opacity: 1;
-}
-
-body > .page nav.sidebar a:hover,
-body > .page nav.sidebar a[aria-current="page"] {
-  color: var(--foreground);
-  opacity: 1;
-}
-
-body > .page nav.sidebar a[aria-current="page"] {
-  border-inline-start: 2px solid var(--foreground);
-  background: var(--surface);
-  font-weight: 600;
-}
-
-body > .page nav.sidebar summary {
-  color: var(--foreground);
-  font-size: 0.875rem;
 }
 
 body > .page .content-panel {
@@ -86,70 +49,92 @@ body > .page .sl-markdown-content h3 {
   font-size: 1rem;
 }
 
-/* the look of the start page: no line, no round corners, more room */
+/* the look of the start page, the same on every screen. Only the page you are
+   on is bright; a closed tool stands in for its page */
+body > .page nav.sidebar {
+  --row-space: 0.6rem;
+  --row-size: 1rem;
+}
+
+body > .page nav.sidebar ul,
+body > .page nav.sidebar li {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+body > .page nav.sidebar ul ul {
+  margin-top: 0.25rem;
+}
+
+body > .page nav.sidebar ul ul li + li {
+  margin-top: 0.25rem;
+}
+
+body > .page nav.sidebar ul ul ul {
+  margin-left: 1rem;
+}
+
+body > .page nav.sidebar :is(ul a, summary) {
+  padding: var(--row-space) 0.6rem;
+  border-inline-start: 2px solid transparent;
+  border-radius: 0;
+  color: var(--text-weak);
+  font-size: var(--row-size);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+body > .page nav.sidebar summary .large {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+body > .page nav.sidebar summary .caret {
+  height: calc(var(--row-size) * 1.4);
+}
+
+body > .page nav.sidebar :is(ul a, summary):hover,
+body > .page nav.sidebar details:not([open]):has([aria-current="page"]) > summary {
+  color: var(--foreground);
+}
+
+body > .page nav.sidebar ul a[aria-current="page"] {
+  border-color: var(--foreground);
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+body > .page nav.sidebar .top-level > li > details > summary {
+  margin-top: 0.75rem;
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.sidebar-note {
+  /* as far from the list as Overview is from Interfaces */
+  margin: 0 0 2rem;
+  padding-inline-start: 0.7rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0.65;
+  white-space: nowrap;
+}
+
+.sidebar-note a {
+  color: inherit;
+}
+
 @media (min-width: 50rem) {
   body > .page .sidebar-content {
     padding: 1.5rem 1rem 1.5rem 1.5rem;
   }
-  body > .page nav.sidebar ul,
-  body > .page nav.sidebar li {
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-  body > .page nav.sidebar ul ul {
-    margin-top: 0.25rem;
-  }
-  body > .page nav.sidebar ul ul li + li {
-    margin-top: 0.25rem;
-  }
-  body > .page nav.sidebar a {
-    padding: 0.3rem 0.6rem;
-    border-inline-start: 2px solid transparent;
-    border-radius: 0;
-    color: var(--text-weak);
-    line-height: 1.4;
-    opacity: 1;
-  }
-  body > .page nav.sidebar a:hover,
-  body > .page nav.sidebar a[aria-current="page"] {
-    color: var(--foreground);
-  }
-  body > .page nav.sidebar a[aria-current="page"] {
-    border-color: var(--foreground);
-  }
-  body > .page nav.sidebar :is(.large, .sidebar-note a) {
-    font-size: 0.875rem;
-  }
-  body > .page nav.sidebar summary {
-    padding: 0.3rem 0.6rem 0.3rem calc(0.6rem + 2px);
-    margin-top: 0.75rem;
-  }
-  /* a tool with pages of its own looks like the other tools */
-  body > .page nav.sidebar ul ul summary {
-    margin-top: 0;
-    line-height: 1.4;
-  }
-  body > .page nav.sidebar ul ul summary .large {
-    color: var(--text-weak);
-    font-weight: 400;
-  }
-  body > .page nav.sidebar ul ul :is(summary:hover, details[open] > summary) .large {
-    color: var(--foreground);
-  }
-  body > .page nav.sidebar ul ul ul {
-    margin-left: 1rem;
-  }
-  body > .page nav.sidebar .sidebar-note a {
-    padding: 0;
-    border: 0;
-    color: inherit;
-    font-size: inherit;
-  }
-  body > .page nav.sidebar .sidebar-note {
-    padding-inline-start: 0.7rem;
-    margin-top: 0;
-    white-space: nowrap;
+  body > .page nav.sidebar {
+    --row-space: 0.3rem;
+    --row-size: 0.875rem;
   }
 }
 
