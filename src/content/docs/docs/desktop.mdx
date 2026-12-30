@@ -146,6 +146,16 @@ install -Dm755 "syncshell-gui-linux-$(uname -m)" ~/.local/bin/syncshell-gui
 
 ### macOS
 
+With [Homebrew](https://brew.sh):
+
+```bash
+brew install syncshell/tap/syncshell-gui
+```
+
+Then `syncshell-gui` starts it in a terminal.
+
+Or by hand:
+
 ```bash
 url=https://github.com/syncshell/syncshell-gui/releases/latest/download
 curl -fL "$url/syncshell-gui-macos-$(uname -m)" -o syncshell-gui
@@ -157,8 +167,15 @@ macOS refuses to open it at first.
 
 ### Windows
 
-Download `syncshell-gui-windows-x86_64.exe` from the release and start it. It is
-not signed either, so Windows warns before the first start.
+With [Scoop](https://scoop.sh), which also puts it into the start menu:
+
+```powershell
+scoop bucket add syncshell https://github.com/syncshell/scoop-bucket
+scoop install syncshell-gui
+```
+
+Or download `syncshell-gui-windows-x86_64.exe` from the release and start it. It
+is not signed either, so Windows warns before the first start.
 
 ### Look around first
 
@@ -200,8 +217,8 @@ The menu at the top left opens the settings of Syncthing. The tabs **Web UI**
 and **TUI** are for what the app opens, see below. The app keeps its own
 settings in `syncshell-gui/settings.json` in your configuration directory.
 
-On Omarchy, the colors follow the active theme while the app runs. Elsewhere it
-is light or dark, like your desktop.
+**General**, **Appearance** is for light, dark, or the colors of your system. On
+Omarchy, those are the ones of the active theme.
 
 The app speaks the language of your system, and **Settings**, **General** has all
 of them: Arabic, Belarusian, Bengali, Chinese (simplified and traditional),
@@ -242,15 +259,16 @@ Then `my-web-ui` is in the list. It talks to the same
 
 ## Update or remove
 
-On Debian and Ubuntu, `apt` keeps it up to date and removes it. With mise:
+`apt`, `dnf`, Homebrew and Scoop keep it up to date and remove it, each like any
+other program. With mise:
 
 ```bash
 mise upgrade github:syncshell/syncshell-gui
 mise unuse -g github:syncshell/syncshell-gui
 ```
 
-On macOS and Windows, download the new version over the old one. To remove the
-app, delete the file and the directory `syncshell-gui` in your configuration
+Installed by hand, download the new version over the old one. To remove the app,
+delete the file and the directory `syncshell-gui` in your configuration
 directory. Syncthing and your files are not touched.
 
 ## Good to know
