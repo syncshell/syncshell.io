@@ -58,8 +58,8 @@ import DemoVideos from "../../../components/DemoVideos.astro"
 
 ## What it shows
 
-- **File Tree:** what is in sync, down to the single file. Hover over a dot to
-  read what it means.
+- **File Tree:** which files are in sync. Hover over a dot to read what it
+  means.
 - **Folders and devices:** add, share, pause, and remove them.
 - **Activity:** running downloads and the latest changes.
 - **Conflicts:** conflict copies in all folders.
@@ -82,10 +82,10 @@ One click opens a picture in full size. The app follows your desktop, so some ar
 
 ## Install
 
-Everything is a single file from the
-[latest release](https://github.com/syncshell/syncshell-gui/releases/latest). It
-finds the Syncthing of your user by itself. If none has ever run, it offers to
-start it.
+Install it with your package manager, or download a single file from the [latest
+release](https://github.com/syncshell/syncshell-gui/releases/latest). The app
+finds your Syncthing on its own. If you have never started Syncthing, the app
+offers to do it for you.
 
 ### Debian and Ubuntu
 
@@ -177,16 +177,6 @@ scoop install syncshell-gui
 Or download `syncshell-gui-windows-x86_64.exe` from the release and start it. It
 is not signed either, so Windows warns before the first start.
 
-### Look around first
-
-`syncshell-gui -read-only` refuses every change to Syncthing. To remove the app,
-delete the file and the directory `syncshell-gui` in your configuration
-directory. Syncthing and your files stay as they are.
-
-Every release is started on Ubuntu, Debian, Fedora, Arch, openSUSE, macOS and
-Windows beside a real Syncthing. Only Linux on x86_64 is in daily use. To build
-it yourself, with Go, Node.js, GTK and WebKitGTK: `make wails`.
-
 ## How to use it
 
 Select a folder for its details. Its name or a double click leads to its files,
@@ -194,8 +184,8 @@ and `Ctrl` with a click opens it in your file browser.
 
 ### Keybindings
 
-The app can be used without a mouse, with arrows or with the keys of Neovim.
-Press `?` for this list.
+You can use the app without a mouse, with the arrow keys or Neovim key bindings.
+Press `?` in the app to see this list.
 
 | Key                       | Action                                         |
 | ------------------------- | ---------------------------------------------- |
@@ -209,16 +199,16 @@ Press `?` for this list.
 | `Ctrl+O`, `Ctrl+I`        | back, forward. Also `Alt` with left, right     |
 | `Shift` with `j`, `k`     | take several folders or devices                |
 | `Ctrl+B`                  | hide or show the sidebar                       |
-| `Ctrl` with `+`, `-`, `0` | everything larger, smaller, as usual           |
+| `Ctrl` with `+`, `-`, `0` | zoom in, zoom out, reset                       |
 
 ## Settings
 
-The menu at the top left opens the settings of Syncthing. The tabs **Web UI**
-and **TUI** are for what the app opens, see below. The app keeps its own
+The menu at the top left opens the settings of Syncthing. In the tabs **Web UI**
+and **TUI**, you choose what the app opens, see below. The app keeps its own
 settings in `syncshell-gui/settings.json` in your configuration directory.
 
-**General**, **Appearance** is for light, dark, or the colors of your system. On
-Omarchy, those are the ones of the active theme.
+Under **General**, **Appearance**, choose light, dark, or the colors of your
+system. On Omarchy, the app follows your theme.
 
 The app speaks the language of your system, and **Settings**, **General** has all
 of them: Arabic, Belarusian, Bengali, Chinese (simplified and traditional),
@@ -267,14 +257,31 @@ mise upgrade github:syncshell/syncshell-gui
 mise unuse -g github:syncshell/syncshell-gui
 ```
 
-Installed by hand, download the new version over the old one. To remove the app,
-delete the file and the directory `syncshell-gui` in your configuration
-directory. Syncthing and your files are not touched.
+If you installed it by hand, download the new version over the old one, or
+delete the file to remove it.
+
+The app's own settings are in the `syncshell-gui` folder in your configuration
+directory, and you can delete that too. Syncthing and your files stay as they
+are.
 
 ## Good to know
 
 The app is not signed by Apple or Microsoft. Windows warns before the first
 start, and macOS refuses it if you download it with a browser instead of `curl`.
 
-It speaks 17 languages. `syncshell-gui -read-only` starts it without the right
-to change anything, to look around first.
+It speaks 17 languages.
+
+### Try it without changing anything
+
+Start it with `syncshell-gui -read-only`. You can look at everything, but the
+app won't change anything in Syncthing.
+
+### Tests and building it yourself
+
+We test that each release starts on Ubuntu, Debian, Fedora, Arch, openSUSE,
+macOS and Windows. We only use it every day on Linux (x86_64), so please [tell
+us](https://github.com/syncshell/syncshell-gui/issues) if something is wrong
+elsewhere.
+
+To build it yourself, you need Go, Node.js, GTK and WebKitGTK. Then run
+`make wails`.
