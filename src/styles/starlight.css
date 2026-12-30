@@ -9,6 +9,21 @@
   background: var(--background);
 }
 
+/* a plain icon like the search beside it, dark or light with the page */
+.sl-menu-button,
+.sl-menu-button:has(~ :popover-open) {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  color: var(--sl-color-gray-1);
+  box-shadow: none;
+}
+
+.sl-menu-button svg {
+  font-size: 1.25rem;
+}
+
 .content-panel {
   border-color: var(--border);
 }
