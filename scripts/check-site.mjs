@@ -8,6 +8,8 @@ const routes = [
   "/",
   "/docs/",
   "/docs/plugin/",
+  "/docs/plugin/reference/",
+  "/docs/plugin/releases/",
   "/docs/web/",
   "/docs/web/comparison/",
   "/docs/tui/",

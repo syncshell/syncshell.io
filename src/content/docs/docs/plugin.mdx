@@ -192,64 +192,8 @@ The switch at the top starts and stops Syncthing if it runs as your own user
 service. If something else starts it, the panel still works, but without the
 switch.
 
-### Manage folders and devices from the panel
-
-- The **link/unlink icon** resumes or pauses a folder without changing its path
-  or sharing.
-- **FORGET** removes an unlinked folder's configuration, keeping its files.
-- **+** adds a local folder with a generated Folder ID. Missing directories
-  require confirmation; overlapping paths are rejected. Select devices to share
-  with, or leave it local only.
-- Under **Folders**, use the **share icon** to choose the selected folder's
-  devices.
-- Under **Devices**, use the **folder icon** to review or remove existing
-  shares.
-
-Incoming unencrypted folder offers can fill in the setup form for you. Shared
-folders need the same Folder ID on every device, so accept an offer rather than
-generate a new ID. For encrypted sharing, untrusted devices, or more advanced
-options, use the Web UI. See Syncthing's
-[folder guide](https://docs.syncthing.net/intro/gui.html) for more on setting up
-shared folders.
-
-### File activity
-
-The colors tell you what happens to a file:
-
-- **Blue:** it is syncing, or it was added.
-- **Red:** it was deleted.
-- **Green:** another device is downloading it from this one.
-
-A file you rename or move shows up as deleted and added, because Syncthing
-reports it that way.
-
-## Settings
-
-The gear or `s` opens the settings. Pick an icon in Syncthing's colors or in
-those of your theme, and what **Web UI** opens: Syncthing's own page, ours
-(called `modern`), or ours in the colors of your desktop. There are
-[more flavors](/docs/web/comparison/#flavors).
-
-### Settings on Omarchy
-
-Settings opens `~/.config/omarchy/ilyazar.syncthing/settings.toml` in your
-editor. Saves are validated; invalid edits show an error and leave the session's
-last valid settings active.
-
-Older settings offer **Auto-port**, **Manual port** and **Cancel**. Auto-port
-previews the migration to schema `2`, preserves valid preferences and comments,
-and keeps an exact backup beside the original. Unrecognized or invalid settings
-need manual correction.
-
-- `style.icon_style = "themed"` follows the bar foreground. Use `"branded"` for
-  the classic Syncthing icon.
-- `style.web_ui_theme = "default"` uses Syncthing's own Web UI.
-- `style.web_ui_theme = "modern"` uses the bundled Syncshell Web UI.
-- `style.web_ui_theme = "omarchy"` applies the Omarchy palette to that same UI.
-  This is the default.
-
-Omarchy theme changes apply live. Reload the page when switching Web UI
-profiles; `modern` keeps its own appearance.
+All keys, colors and settings are under
+[Keys and settings](/docs/plugin/reference/).
 
 ## Update or remove
 
@@ -266,13 +210,8 @@ Syncthing's own Web UI back.
 
 ## What comes next
 
-- Illogical Impulse and Caelestia out of beta
-- Noctalia's plugin store
-- the Linux app for GNOME, KDE and Cinnamon, ready to install
-- plugins for Ambxst and iNiR
-
-What changed in each release is in the
-[changelog](https://github.com/syncshell/syncshell/blob/main/CHANGELOG.md).
+What is planned, and what every release brought, is under
+[Roadmap and releases](/docs/plugin/releases/).
 
 ## Good to know
 
