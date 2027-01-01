@@ -36,7 +36,15 @@ export default defineConfig({
         {
           label: "Interfaces",
           items: [
-            { label: "Quickshell plugins", slug: "docs/plugin" },
+            {
+              label: "Quickshell plugins",
+              collapsed: true,
+              items: [
+                { label: "Overview", slug: "docs/plugin" },
+                { label: "Keys and settings", slug: "docs/plugin/reference" },
+                { label: "Roadmap and releases", slug: "docs/plugin/releases" },
+              ],
+            },
             {
               label: "Web UI",
               collapsed: true,

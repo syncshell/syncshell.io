@@ -11,7 +11,7 @@ interface Props {
 }
 const { title, description, robots = "index,follow,max-image-preview:large" } = Astro.props
 const imageUrl = new URL(SITE.socialImage, SITE.origin).href
-const imageAlt = "Syncshell. Best in class open source interfaces to Syncthing"
+const imageAlt = "Syncshell. Open source interfaces to Syncthing"
 ---
 
 <meta name="robots" content={robots} />
