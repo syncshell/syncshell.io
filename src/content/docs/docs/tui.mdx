@@ -110,7 +110,11 @@ sudo dnf install syncshell-tui
 brew install syncshell/tap/syncshell-tui
 ```
 
-**Windows**, with Scoop:
+**Windows**, with winget or Scoop:
+
+```powershell
+winget install Syncshell.SyncshellTUI
+```
 
 ```powershell
 scoop bucket add syncshell https://github.com/syncshell/scoop-bucket
@@ -178,6 +182,7 @@ With `apt` and `dnf`, the TUI is updated together with your system. Otherwise:
 ```bash
 mise upgrade github:syncshell/syncshell-tui
 brew upgrade syncshell-tui
+winget upgrade Syncshell.SyncshellTUI
 scoop update syncshell-tui
 ```
 
@@ -188,6 +193,7 @@ mise unuse -g github:syncshell/syncshell-tui
 sudo apt remove syncshell-tui
 sudo dnf remove syncshell-tui
 brew uninstall syncshell-tui
+winget uninstall Syncshell.SyncshellTUI
 scoop uninstall syncshell-tui
 ```
 
