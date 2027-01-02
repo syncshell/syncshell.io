@@ -168,7 +168,15 @@ macOS refuses to open it at first.
 
 ### Windows
 
-With [Scoop](https://scoop.sh), which also puts it into the start menu:
+With winget, which is part of Windows:
+
+```powershell
+winget install --exact --id Syncshell.SyncshellGUI
+```
+
+Then `syncshell-gui` starts it in a new terminal.
+
+Or with [Scoop](https://scoop.sh), which also puts it into the start menu:
 
 ```powershell
 scoop bucket add syncshell https://github.com/syncshell/scoop-bucket
@@ -250,8 +258,8 @@ Then `my-web-ui` is in the list. It talks to the same
 
 ## Update or remove
 
-You update and remove it like any other program from `apt`, `dnf`, Homebrew, or
-Scoop. With mise:
+You update and remove it like any other program from `apt`, `dnf`, Homebrew,
+winget, or Scoop. With mise:
 
 ```bash
 mise upgrade github:syncshell/syncshell-gui
